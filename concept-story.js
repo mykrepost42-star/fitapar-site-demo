@@ -1,0 +1,12 @@
+document.querySelectorAll('[data-concept-carousel]').forEach(root=>{
+ const tabs=[...root.querySelectorAll('[data-concept-tab]')],panels=[...root.querySelectorAll('[data-concept-panel]')];
+ if(!tabs.length||tabs.length!==panels.length)return;
+ let index=0,storedIndex=0;const storageKey='fitapar:tab:'+location.pathname+':'+root.id;try{storedIndex=Number(sessionStorage.getItem(storageKey))||0}catch{}
+ const hydrate=panel=>{panel.querySelectorAll('[data-panel-src]').forEach(img=>{if(img.dataset.panelSrcset){img.srcset=img.dataset.panelSrcset;delete img.dataset.panelSrcset;}img.src=img.dataset.panelSrc;delete img.dataset.panelSrc;});};
+ function select(next,focus=false){index=(next+tabs.length)%tabs.length;tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});hydrate(panels[index]);try{sessionStorage.setItem(storageKey,String(index))}catch{}const count=root.querySelector('[data-concept-count]');if(count)count.textContent=String(index+1).padStart(2,'0')+' / '+String(tabs.length).padStart(2,'0');if(focus)tabs[index].focus({preventScroll:true});const nav=tabs[index].parentElement;nav.scrollTo({left:Math.max(0,tabs[index].offsetLeft-nav.offsetLeft-12),behavior:'auto'});}
+ tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=index+1;if(e.key==='ArrowLeft')n=index-1;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();select(n,true);}});});
+ root.querySelector('[data-concept-prev]')?.addEventListener('click',()=>select(index-1));
+ root.querySelector('[data-concept-next]')?.addEventListener('click',()=>select(index+1));
+ let start;root.addEventListener('touchstart',e=>{if(!e.target.closest('figure'))return;start=e.changedTouches[0];},{passive:true});root.addEventListener('touchend',e=>{if(!start)return;const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;start=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)select(index+(dx<0?1:-1));},{passive:true});
+ const fromHash=()=>{const hash=decodeURIComponent(location.hash.slice(1));const found=panels.findIndex(p=>p.id===hash||p.querySelector('[id="'+CSS.escape(hash)+'"]'));if(found>=0)select(found);};select(storedIndex>=0&&storedIndex<tabs.length?storedIndex:0);fromHash();window.addEventListener('hashchange',fromHash);const controls=root.querySelector('.concept-controls');if(controls)controls.hidden=false;
+});

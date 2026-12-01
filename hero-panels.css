@@ -1,0 +1,99 @@
+
+/* Одна полупрозрачная плашка для всех первых экранов, включая главную и одежду. */
+:root{--hero-panel-tint:rgba(250,248,243,.62);--hero-panel-blur:blur(3px);--hero-panel-size:min(760px,calc(46vw - var(--gutter,40px)))}
+.hero-full.hero-full--scene .hero-full-copy,
+.page-hero .page-hero-copy,
+.clothing-studio-hero .page-hero .clothing-studio-hero-copy{
+ box-sizing:border-box;background:var(--hero-panel-tint)!important;
+ -webkit-backdrop-filter:var(--hero-panel-blur)!important;backdrop-filter:var(--hero-panel-blur)!important;
+ padding:16px 24px 18px!important
+}
+@media(min-width:1101px){
+ .hero-full.hero-full--scene .hero-full-copy,
+ .page-hero .page-hero-copy,
+ .clothing-studio-hero .page-hero .clothing-studio-hero-copy{
+  width:var(--hero-panel-size)!important;max-width:calc(100% - 2 * var(--gutter))!important;
+  height:280px;display:flex;flex-direction:column;justify-content:center
+ }
+ .hero-full.hero-full--scene .hero-full-copy>*,.page-hero .page-hero-copy>*{flex-shrink:0}
+ .page-hero .hero-points{margin:10px 0 0;gap:6px 10px}
+ .page-hero .hero-points li{padding:3px 8px;font-size:12px;line-height:1.4;background:transparent}
+}
+@media(max-width:1100px){
+ .hero-full.hero-full--scene .hero-full-copy,
+ .page-hero .page-hero-copy,
+ .clothing-studio-hero .page-hero .clothing-studio-hero-copy{
+  position:static;width:calc(100% - 2 * var(--gutter,20px))!important;
+  max-width:none!important;margin:16px var(--gutter,20px)!important;height:auto;min-height:0
+ }
+}
+
+@media(max-width:1100px){.page-hero-stage{min-height:0}.page-hero .page-hero-copy{flex:none!important}}
+
+/* Компактный общий размер по образцу главной, уточнение Нади. */
+@media(min-width:1101px){
+ .hero-full.hero-full--scene .hero-full-copy,.page-hero .page-hero-copy,.clothing-studio-hero .page-hero .clothing-studio-hero-copy{
+  padding:14px 24px 16px!important
+ }
+ .hero-full.hero-full--scene .hero-full-copy h1,.page-hero .page-hero-copy h1,.clothing-studio-hero .page-hero .clothing-studio-hero-copy>h1{
+  font-size:clamp(28px,2.7vw,42px)!important;line-height:1.08!important
+ }
+ .hero-full.hero-full--scene .hero-full-intro,.page-hero .page-hero-copy .hero-deck{
+  font-size:14px!important;line-height:1.45!important;margin-top:8px!important
+ }
+ .page-hero .page-hero-stages{margin-bottom:8px;font-size:10px}
+ .hero-full.hero-full--scene .hero-full-actions,.page-hero .page-hero-copy .hero-actions,.clothing-studio-hero .page-hero .clothing-studio-hero-copy>.actions{
+  margin-top:12px!important;gap:10px 18px!important
+ }
+ .hero-full.hero-full--scene .hero-full-actions .button,.page-hero .page-hero-copy .hero-actions .button{
+  padding:10px 14px!important;font-size:13px!important
+ }
+ .hero-full.hero-full--scene .hero-full-actions .text-link,.page-hero .page-hero-copy .hero-actions .text-link{font-size:13px!important}
+ .page-hero .hero-points{margin:8px 0 0;gap:4px 8px}
+ .page-hero .hero-points li{font-size:11px;padding:2px 6px;line-height:1.3}
+ .page-hero .page-hero-copy .hero-brand-motto{margin-top:8px;font-size:12px}
+}
+
+/* Общая подача плашек; старый grid одежды не управляет текстом. */
+.hero-full.hero-full--scene .hero-full-copy,.page-hero .page-hero-copy,.clothing-studio-hero .page-hero .clothing-studio-hero-copy{align-items:flex-start;text-align:left!important;column-gap:0;row-gap:0}
+.clothing-studio-hero .page-hero .clothing-studio-hero-copy{margin:0;justify-items:start}
+.clothing-studio-hero .page-hero .clothing-studio-hero-copy>*{grid-column:auto!important;grid-row:auto!important;max-width:100%;margin-left:0;margin-right:0;text-align:left!important}
+.page-hero .page-hero-copy h1{width:100%}
+.page-hero--clothing .page-hero-frame>img:first-child{width:100%;height:100%;object-fit:cover}
+.page-hero--clothing .page-hero-frame .hero-real-people{position:absolute;right:3%;top:var(--people-top);width:auto!important;height:var(--people-height)!important;max-width:none;object-fit:contain!important;transform:none!important;animation:none!important;pointer-events:none}
+.page-hero--clothing.has-hero-motion .page-hero-frame.is-active img{animation:none!important;transform:none!important}
+@media(max-width:1100px){.page-hero--clothing .page-hero-media{aspect-ratio:4/3!important;height:auto!important}.page-hero--clothing .page-hero-frames{aspect-ratio:4/3}.page-hero--clothing .page-hero-frame .hero-real-people{right:calc(50% - 30%);max-width:none}.clothing-studio-hero .page-hero .clothing-studio-hero-copy{display:flex!important;flex-direction:column}}
+
+.page-hero--clothing .page-hero-frame:has(.hero-real-people[src*="light-robes-pair"])::after,.page-hero--clothing .page-hero-frame:has(.hero-real-people[src*="archive-red-pair"])::after{content:"";position:absolute;right:12%;bottom:3.5%;width:24%;height:2.5%;border-radius:50%;background:rgba(30,20,12,.22);filter:blur(9px);z-index:0;pointer-events:none}.page-hero--clothing .page-hero-frame .hero-real-people{z-index:1}
+
+/* Цельные кадры: люди и пол масштабируются вместе, без обрезки ступней. */
+.page-hero--clothing .page-hero-frame[data-hero-fit="contain"]>img:first-child{object-fit:contain!important;width:100%!important;height:100%!important}
+
+/* Full-width clothing scenes share their native wide proportions: no side gutters. */
+.page-hero--clothing .page-hero-stage{height:auto!important;min-height:0}
+.page-hero--clothing .page-hero-media{display:block;height:auto!important;width:100%;aspect-ratio:auto!important}
+.page-hero--clothing .page-hero-frames{width:100%;height:auto!important;aspect-ratio:16/9!important}
+.page-hero--clothing .page-hero-frame[data-hero-fit="contain"]>img:first-child{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%}
+
+/* Подлинный студийный комплект целиком, без обрезки голов, рук и ног. */
+.page-hero--clothing .page-hero-frame[data-hero-kind="product-photo"]{justify-content:flex-end;background:var(--product-background,#E8E4DE)}
+.page-hero--clothing .page-hero-frame[data-hero-kind="product-photo"]>img:first-child{width:52%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+@media(max-width:1100px){.page-hero--clothing .page-hero-frame[data-hero-kind="product-photo"]>img:first-child{width:100%!important}}
+
+/* News: compact shared panel in the clear space above the group. */
+@media(min-width:1101px){
+ .page-hero--news .page-hero-copy{
+  top:24px;bottom:auto;left:auto;right:var(--gutter);
+  height:auto;min-height:0;justify-content:flex-start;
+  background:rgba(250,248,243,.48)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+ }
+}
+@media(max-width:1100px){
+ .page-hero--news .page-hero-frames{aspect-ratio:auto}
+ .page-hero--news .page-hero-frame.is-active{height:auto}
+ .page-hero--news .page-hero-frame img{height:auto;object-fit:contain}
+}
+
+/* Long equipment title remains a whole word on narrow phones. */
+@media(max-width:440px){.page-equipment .page-hero-copy h1{font-size:clamp(28px,8vw,35px)!important;overflow-wrap:normal!important;word-break:normal!important}}

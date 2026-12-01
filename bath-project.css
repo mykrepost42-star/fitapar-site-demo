@@ -1,0 +1,33 @@
+/* A catalogue-based appearance reference and a separate configurable bath plan. */
+.bc-views.bc-views--project{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;padding:0;background:none;gap:clamp(22px,3vw,44px)}
+.bc-reference{min-width:0;margin:0;background:var(--paper-raised,#eef1eb)}
+.bc-reference-head{padding:20px 24px 16px}
+.bc-reference-head h3{margin:0;font:400 clamp(27px,2.8vw,40px)/1.2 var(--serif)}
+.bc-reference-main{display:block;position:relative;text-decoration:none;color:var(--ink);overflow:hidden}
+.bc-reference-main>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.bc-reference-main>span{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:24px;background:rgba(250,248,243,.94);border:1px solid var(--gold,#C8AF73);padding:11px 16px;font:500 13px/1.4 var(--sans)}
+.bc-reference-main b{font-size:22px;font-weight:400}
+.bc-reference-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 24px}
+.bc-reference-detail{min-width:0;color:var(--ink);text-decoration:none;font:500 12px/1.5 var(--sans)}
+.bc-reference-thumb{display:block;overflow:hidden;aspect-ratio:3/2;margin-bottom:6px;background:#e8ece4}
+.bc-reference-thumb img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--detail-scale,1));transform-origin:var(--detail-x,50%) var(--detail-y,50%)}
+.bc-reference a:focus-visible{outline:3px solid var(--gold-text,#826530);outline-offset:3px}
+.bc-views--project .bc-reference figcaption{padding:0 24px 24px;display:block;font-size:13px;line-height:1.65;color:var(--muted)}
+.bc-reference figcaption p{margin:0 0 9px}
+.bc-reference figcaption a{color:var(--gold-text)}
+.bc-views--project .bc-plan-view{margin:0;padding:20px 24px 24px;background:#FBF8F2}
+.bc-views--project .bc-plan-view figcaption{margin-top:14px}
+.bc-views--project .bc-plan-view figcaption strong{font-size:clamp(20px,1.8vw,27px)}
+.bc-views--project .bc-plan-view svg{min-height:0;max-height:none}
+.bc-views--project>.bc-source{grid-column:1/-1;margin:0;padding:16px 0 0;border-top:1px solid var(--line);font-size:13px;line-height:1.65}
+@media(max-width:1050px){.bc-views.bc-views--project{grid-template-columns:1fr}.bc-views--project .bc-plan-view{max-width:780px;width:100%;justify-self:center}.bc-reference-main>img{max-height:76svh}}
+@media(max-width:560px){.bc-reference-head{padding:16px}.bc-reference-details{gap:9px;padding:12px 16px}.bc-views--project .bc-reference figcaption{padding:0 16px 18px}.bc-reference-main>span{right:10px;bottom:10px;padding:8px 11px;font-size:12px;gap:12px}.bc-views--project .bc-plan-view{padding:16px}.bc-reference-detail{font-size:11px}}
+
+/* Состав расчёта занимает свободное место справа под эскизом, рядом с видами бани. */
+.bc-project-copy{min-width:0;display:grid;gap:20px;align-content:start}
+.bc-project-copy .bc-included--compact{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:20px}
+.bc-included--compact h4{font-size:19px;line-height:1.25}
+.bc-included--compact ul{font-size:13px;line-height:1.55;padding-left:17px}
+.bc-included--compact li+li{margin-top:5px}
+@media(max-width:1050px){.bc-project-copy{max-width:780px;width:100%;justify-self:center}}
+@media(max-width:560px){.bc-project-copy .bc-included--compact{grid-template-columns:1fr;gap:20px}}

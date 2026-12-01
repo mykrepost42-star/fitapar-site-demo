@@ -1,0 +1,131 @@
+/* Единые шапки разделов на всех страницах (правка Нади 24.11.2026).
+   Образец – «Чтобы гости приходили снова» на главной: надзаголовок в левой колонке,
+   заголовок и подзаголовок с правой колонки, один размер заголовка по всему сайту.
+   Файл подключается последним, поэтому перекрывает частные варианты шапок. */
+
+:root{--head-cols:calc((min(var(--max),100vw - 2 * var(--gutter)) - var(--s5)) / 4) minmax(0,1fr)}
+/* Левая колонка шапки считается от ширины страницы, поэтому заголовок начинается с одной линии и в узких блоках. */
+.wrap>:is(.team-story,.construction-review){padding-inline:0}
+
+/* 1. Стандартная шапка и её частные варианты (команда, комната отдыха, концепция одежды, ткани, заказ). */
+main .section-head{display:grid!important;grid-template-columns:var(--head-cols)!important;column-gap:var(--s5)!important;row-gap:var(--s3);max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+main .section-head>*{grid-column:2;min-width:0;max-width:none!important;margin-left:0!important}
+main .section-head>.eyebrow{grid-column:1;grid-row:1/span 4;align-self:start;padding-top:14px}
+main .section-head>.home-section-heading{display:contents}
+main .section-head>.home-section-heading>.eyebrow{grid-column:1;grid-row:1/span 4;align-self:start;padding-top:14px}
+main .section-head>.home-section-heading>h2{grid-column:2}
+
+/* 2. Шапки с той же структурой (надзаголовок + заголовок + строка), собранные другой разметкой. */
+main :is(.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead){display:grid!important;grid-template-columns:var(--head-cols)!important;column-gap:var(--s5)!important;row-gap:var(--s3);align-items:start;max-width:none!important;margin-bottom:var(--s5)}
+main :is(.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead)>*{grid-column:2;min-width:0;max-width:none!important;margin-left:0!important}
+main :is(.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead)>.eyebrow{grid-column:1;grid-row:1/span 4;padding-top:14px}
+
+/* Разделы, где заголовок – прямой потомок секции (коллекция одежды, концепции парных, история бренда, разбор объекта). */
+main :is(.brand-story,.brand-object-link,.launch-index,.clothing-catalogue){display:grid;grid-template-columns:var(--head-cols);column-gap:var(--s5)}
+main :is(.brand-story,.brand-object-link,.launch-index,.clothing-catalogue)>*{grid-column:1/-1;min-width:0}
+main :is(.brand-story,.brand-object-link,.launch-index,.clothing-catalogue)>.eyebrow{grid-column:1;grid-row:1;padding-top:14px;margin:0}
+main :is(.brand-story,.brand-object-link,.launch-index,.clothing-catalogue)>h2{grid-column:2;grid-row:1;margin-bottom:var(--s5)}
+main :is(.brand-object-link)>p:not(.eyebrow),main :is(.brand-object-link)>a{grid-column:2}
+
+/* 3. Один размер заголовка раздела. Особые композиции (идея главной, эпизоды на фото, партия с фото, анкета) – только размер. */
+main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead,.batch-lead-copy,.business-diagnostic-heading,.home-proof-main) h2,main .home-proof>.section-head h2,
+main :is(.brand-story,.brand-object-link,.launch-index,.clothing-catalogue)>h2,
+main .home-idea-lead>h2{font:400 var(--fs-h2)/1.08 var(--serif)!important;letter-spacing:-.02em;max-width:none}
+
+@media (max-width:1000px){
+  main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead,.brand-story,.brand-object-link,.launch-index,.clothing-catalogue){grid-template-columns:minmax(0,1fr)!important;row-gap:var(--s2)}
+  main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead,.brand-story,.brand-object-link,.launch-index,.clothing-catalogue)>*,main .section-head>.home-section-heading>*{grid-column:1!important;grid-row:auto!important}
+  main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead) .eyebrow{padding-top:0}
+  main :is(.brand-story,.brand-object-link,.launch-index,.clothing-catalogue)>.eyebrow{padding-top:0}
+}
+
+/* Панель «Фактура и оттенки» с внутренним отступом: вычитаем его, чтобы заголовок встал на общую линию. */
+@media (min-width:1001px){
+  main .clothing-catalogue>.fabric-section .section-head{grid-template-columns:calc((min(var(--max),100vw - 2 * var(--gutter)) - var(--s5)) / 4 - clamp(24px,3vw,40px)) minmax(0,1fr)!important}
+}
+
+/* Доработка 24.11.2026 (вечер): заголовки в одну строку, где помещаются; меньше пустоты; надзаголовок слева и во вложенной разметке. */
+:root{--fs-section-h2:clamp(30px,3.5vw,52px)}
+main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead,.batch-lead-copy,.business-diagnostic-heading,.home-proof-main) h2,
+main :is(.brand-story,.brand-object-link,.launch-index,.clothing-catalogue)>h2,
+main .home-idea-lead>h2{font-size:var(--fs-section-h2)!important;line-height:1.08!important;text-wrap:balance;max-width:none!important}
+/* Вложенная обёртка с надзаголовком: её дети встают в общую сетку шапки. */
+main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead)>div:has(>.eyebrow){display:contents}
+main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead)>div:has(>.eyebrow)>*{grid-column:2;min-width:0;max-width:none;margin-left:0}
+main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead)>div:has(>.eyebrow)>.eyebrow{grid-column:1;grid-row:1/span 4;padding-top:14px}
+/* Меньше белого: отступ раздела и расстояние от шапки до содержимого. */
+main .section{padding-block:clamp(40px,4.5vw,64px)}
+main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead){margin-bottom:clamp(20px,2.2vw,32px)!important;row-gap:12px}
+main :is(.section-head,.archive-story-head,.story-head) .section-intro{margin-top:0}
+@media (max-width:1000px){
+  main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.faq-strip-head,.bath-fans-head,.business-offer-header,.interior-section-heading,.archive-story-head,.application-lead)>div:has(>.eyebrow)>*{grid-column:1!important;grid-row:auto!important}
+  main :is(.section-head,.archive-story-head)>div:has(>.eyebrow)>.eyebrow{padding-top:0}
+}
+
+/* Правка Нади 24.11.2026: вертикальная золотая черта у пояснения под заголовком, как в блоке «Концепция ФИТАpar» на главной. */
+main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.bath-fans-head,.business-offer-header,.archive-story-head,.application-lead) .section-intro,
+main :is(.section-head,.archive-story-head,.steam-heading,.bath-fans-head)>p:not(.eyebrow),
+main :is(.section-head,.archive-story-head)>div:has(>.eyebrow)>p:not(.eyebrow):not([class*="link"]){border-left:2px solid var(--gold-line,#A28C60);padding-left:clamp(14px,1.2vw,20px);margin-top:4px}
+main :is(.section-head,.archive-story-head,.business-offer-header,.application-lead,.batch-lead-copy,.faq-strip-head,.steam-heading,.bath-fans-head) h2+p:not(.eyebrow),
+main :is(.brand-story,.brand-object-link)>h2+p,
+main .launch-index>h2+p{border-left:2px solid var(--gold-line,#A28C60);padding-left:clamp(14px,1.2vw,20px);margin-top:4px}
+main .archive-story-head>div:not(:has(>.eyebrow))>p:first-child{border-left:2px solid var(--gold-line,#A28C60);padding-left:clamp(14px,1.2vw,20px)}
+main .archive-story-head>div:not(:has(>.eyebrow)){display:contents}
+main .archive-story-head>div:not(:has(>.eyebrow))>*{grid-column:2;max-width:70ch}
+
+/* На телефоне обе вложенные колонки шапки переходят в один поток. */
+@media (max-width:1000px){
+ main .archive-story-head>div:not(:has(>.eyebrow))>*{grid-column:1!important;grid-row:auto!important;min-width:0;max-width:100%}
+}
+
+/* Правка Нади 25.11.2026: заголовок над всем блоком, роли и направления рядом с иллюстрацией. */
+.ai-chain--compact .ai-chain-top{align-items:start;row-gap:16px}
+.ai-chain--compact .ai-chain-top>.ai-chain-head{grid-column:1/-1;grid-row:1;margin-bottom:4px!important}
+.ai-chain--compact .ai-chain-top>.ai-role-carousel{grid-column:1;grid-row:2;align-self:start}
+.ai-chain--compact .ai-chain-top>.ai-chain-illustration{grid-column:2;grid-row:2/span 2;align-self:start}
+.ai-chain--compact .ai-chain-top>.ai-chain-switch{grid-column:1;grid-row:3;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;overflow:visible}
+.ai-chain--compact .ai-chain-switch label>span{min-height:40px;padding:7px 8px;font-size:12px;white-space:normal}
+.ai-chain--compact .ai-chain-top>.ai-chain-demo-note{grid-column:2;grid-row:4;margin:0;font-size:12px}
+@media(min-width:1001px){
+ main .ai-chain--compact .ai-chain-head>.eyebrow{grid-row:1;align-self:center;padding-top:0}
+ main .ai-chain--compact .ai-chain-head h2{white-space:nowrap;font-size:clamp(30px,3.5vw,52px)!important;text-wrap:normal}
+}
+@media(max-width:700px){
+ .ai-chain--compact .ai-chain-top{grid-template-columns:minmax(0,1fr);gap:16px}
+ .ai-chain--compact .ai-chain-top>.ai-chain-head{grid-column:1;grid-row:1}
+ .ai-chain--compact .ai-chain-top>.ai-role-carousel{grid-column:1;grid-row:2}
+ .ai-chain--compact .ai-chain-top>.ai-chain-switch{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ai-chain--compact .ai-chain-top>.ai-chain-illustration{grid-column:1;grid-row:4;width:min(100%,320px);justify-self:start}
+ .ai-chain--compact .ai-chain-top>.ai-chain-demo-note{grid-column:1;grid-row:5}
+}
+
+/* Единые заголовки разделов по образцу «Рассчитайте стоимость бани», 25.11.2026. */
+:root{--fs-h2:var(--fs-section-h2);--section-heading-line:1.08}
+main :is(h1,h2){font-family:var(--serif)!important;font-weight:400!important}
+main h2:not(:where(.news-card h2,.news-post-body h2,.news-sources h2,dialog h2)){
+ font:400 var(--fs-section-h2)/var(--section-heading-line) var(--serif)!important;
+ letter-spacing:-.02em!important;white-space:normal!important;text-wrap:pretty;max-width:none
+}
+main .episode-heading{grid-column:1/-1}
+main .episode-heading h2{margin:0}
+main .episode-heading .section-intro{max-width:none;margin-bottom:0}
+main .episode-heading>.eyebrow{margin:0}
+main .episode-actions{min-width:0}
+main .episode-actions .equip-instruction{margin-top:0}
+main .episode-body:has(>.episode-heading){row-gap:24px}
+main .episode-heading h2+.section-intro{border-left:2px solid var(--gold-line,#A28C60);padding-left:clamp(14px,1.2vw,20px);margin-top:4px}
+
+/* Один шрифт и естественный перенос для всех уровней, на всех страницах. */
+:root{--site-heading-family:Prata,Georgia,"Times New Roman",serif;--site-heading-weight:400}
+main :is(h1,h2,h3,h4,h5,h6){font-family:var(--site-heading-family)!important;font-weight:var(--site-heading-weight)!important;font-style:normal!important;font-variant-caps:normal!important;text-transform:none!important;letter-spacing:-.02em!important;white-space:normal!important;text-wrap:wrap!important}
+main :is(h1,h2,h3,h4,h5,h6) br{display:none}
+main :is(h1,h2,h3,h4,h5,h6) .hero-title-line{display:inline!important;white-space:normal!important}
+main :is(.section-head,.ai-chain-head,.story-head,.steam-heading,.business-offer-header) h2{width:100%!important;max-width:none!important}
+
+/* Одинаковый межстрочный интервал h1, включая мобильные первые экраны. */
+main h1{line-height:1.08!important}
+
+/* Главная: заголовок команды слева, описание справа; отменяет display:contents только здесь. */
+#home-team .section-head>.home-section-heading{display:block;grid-column:1;grid-row:1}
+#home-team .section-head>.section-intro{grid-column:2;grid-row:1;align-self:end;margin-bottom:4px}
+@media(max-width:900px){#home-team .section-head>.home-section-heading,#home-team .section-head>.section-intro{grid-column:1;grid-row:auto}}

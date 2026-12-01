@@ -1,0 +1,67 @@
+/* Final brief: natural surfaces and original photographs. Hero layout lives in page-hero.css. */
+:root{--paper:#FAFAF8;--paper-raised:#F0F1EE;--champagne:#EFE8DA;--moss:#E9EBE5;--ink:#282C29;--muted:#606660;--line:#D6DAD3}
+body{background:var(--paper)}
+.hero-album-cover{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;color:inherit}
+.hero-album-cover:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.album-stage img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.zh-albums{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.zh-albums .zh-album{display:block;width:100%;height:auto;min-height:0;padding:22px 0;border:0;border-block:1px solid var(--line);background:transparent;border-radius:0;text-align:left}
+.zh-albums .zh-album-copy{padding:0}
+.zh-albums .zh-album-title{font-size:clamp(25px,2.8vw,38px)}
+@media(max-width:760px){.zh-albums{grid-template-columns:1fr;gap:16px}}
+.clothing-studio-hero .clothing-studio-hero-copy{display:grid;grid-template-columns:1.15fr 1fr;column-gap:7vw;align-items:end;padding-block:30px 34px}
+.clothing-studio-hero .clothing-studio-hero-copy>.eyebrow{grid-column:1/-1;margin:0 0 16px}
+.clothing-studio-hero .clothing-studio-hero-copy>h1{grid-column:1;grid-row:2/4;font:400 clamp(38px,4.2vw,64px)/1.13 var(--serif);max-width:none;margin:0;letter-spacing:-.025em}
+.clothing-studio-hero .clothing-studio-hero-copy>.intro{grid-column:2;grid-row:2;font-size:16px;line-height:1.6;max-width:44ch;margin:0}
+.clothing-studio-hero .clothing-studio-hero-copy>.actions{grid-column:2;grid-row:3;margin-top:20px;gap:18px}
+@media(max-width:760px){.clothing-studio-hero .clothing-studio-hero-copy{display:block;padding-block:26px}.clothing-studio-hero .clothing-studio-hero-copy>h1{font-size:clamp(34px,8.6vw,46px)}.clothing-studio-hero .clothing-studio-hero-copy>.intro{font-size:15px;margin-top:16px}.clothing-studio-hero .clothing-studio-hero-copy>.actions{margin-top:20px}.clothing-studio-hero figure img{height:auto;max-height:none}}
+.brand-name{font-variant-caps:normal;text-transform:none}
+.bc-chip input:checked+span{background:var(--champagne);border-color:var(--gold);color:var(--ink)}
+.bc-result{background:#F2EEE5;color:var(--ink);border:1px solid #D8D1C1;border-radius:0}
+.bc-result-k,.bc-rooms-k{color:var(--gold-text);text-transform:none;letter-spacing:.02em}
+.bc-range,.bc-note{color:var(--muted)}
+.bc-lines{border-top:1px solid #D8D1C1}
+.bc-lines div{border-bottom:1px solid #D8D1C1}
+.bc-result .bc-cta{background:var(--paper);color:var(--ink);border:1px solid var(--gold-line)}
+.bc-plan-wrap{border:0;border-radius:0;background:#F3F0E9}
+.bc-plan-wrap::before{display:none}
+.bc-chip span,.bc-level span,.bc-who button,.bc-formats article,.bc-links a{border-radius:0}
+.direction-copy .direction-caption,.news-cover-mark{font-variant-caps:normal;text-transform:none}
+.construction-formats{border-top:1px solid var(--line)}
+.construction-format{border-bottom:1px solid var(--line)}
+.construction-format summary{display:grid;grid-template-columns:64px 1fr 28px;align-items:center;gap:20px;cursor:pointer;padding:24px 0;font:400 clamp(24px,3.1vw,40px)/1.3 var(--serif);list-style:none}
+.construction-format summary::-webkit-details-marker{display:none}
+.construction-format summary>span:last-child{font:400 26px/1 var(--sans);justify-self:end}
+.construction-format[open] summary>span:last-child{transform:rotate(45deg)}
+.construction-number{font:400 12px/1.5 var(--sans);color:var(--gold-text)}
+.construction-format>div{max-width:780px;margin:0 48px 28px 84px}
+.construction-format p{color:var(--muted);line-height:1.7}
+.construction-format .construction-result{color:var(--ink)}
+.construction-service-line,.construction-technology-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.construction-service-line article{border-top:1px solid var(--pine);padding-top:20px}
+.construction-service-line h3,.construction-technology-list h3{font-size:clamp(23px,2.3vw,32px)}
+.construction-service-line p,.construction-technology p{font-size:15px;line-height:1.7;color:var(--muted)}
+.construction-technology{margin-top:28px;padding:20px 0;border-block:1px solid var(--line)}
+.construction-technology>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.construction-technology-list{margin-top:20px}
+.construction-technology-list .eyebrow{font-size:11px}
+.construction-review-scenario{margin:0 0 32px}
+.construction-review-scenario img{display:block;width:100%;height:auto;object-fit:contain}
+.construction-review-scenario figcaption{font-size:12px;line-height:1.6;color:var(--muted);padding:10px 0;max-width:76em}
+.archive-motion{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);gap:clamp(28px,7vw,110px);align-items:center;border-block:1px solid var(--line)}
+.archive-motion h2{font-size:clamp(34px,4vw,62px);line-height:1.15}
+.archive-motion-copy>p:not(.eyebrow){max-width:40em;color:var(--muted);line-height:1.7}
+.archive-motion .archive-motion-meta{font-size:12px;margin-block:24px}
+.archive-motion figure{margin:0;max-width:380px;justify-self:center}
+.archive-motion video{display:block;max-width:100%;width:auto;height:min(68svh,650px);object-fit:contain;background:var(--paper-raised)}
+.archive-motion figcaption{font-size:12px;line-height:1.6;color:var(--muted);padding-top:12px}
+@media(max-width:760px){.archive-motion{grid-template-columns:1fr;gap:26px}.archive-motion figure{max-width:320px}.archive-motion video{max-height:68svh;width:100%;height:auto}}
+@media(max-width:760px){.construction-format summary{grid-template-columns:28px 1fr 22px;gap:12px;padding:20px 0;font-size:25px}.construction-format>div{margin:0 0 24px 40px}.construction-service-line,.construction-technology-list{grid-template-columns:1fr;gap:20px;margin-top:28px}.construction-service-line h3,.construction-technology-list h3{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.construction-format summary>span:last-child{transition:none}}
+
+/* Надя 22.11.2026: видео одежды крупнее и премиальнее – тихий цикл без панели управления на светлой полосе. */
+.archive-motion--clothing{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);padding-inline:clamp(24px,5vw,80px);background:var(--champagne,#EFE8DA);border:0}
+.archive-motion--clothing figure{max-width:none;justify-self:stretch}
+.archive-motion--clothing video,.archive-motion--steam video{height:min(86svh,860px);width:auto;max-width:100%;margin-inline:auto;background:transparent}
+.archive-motion--clothing h2{font-size:clamp(40px,5vw,76px)}
+@media(max-width:760px){.archive-motion--clothing{grid-template-columns:1fr;padding-inline:20px}.archive-motion--clothing video,.archive-motion--steam video{height:auto;width:100%;max-height:80svh}}

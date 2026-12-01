@@ -1,0 +1,39 @@
+/* Three short role descriptions stay visible; names select the leading role. */
+.ai-role-carousel{grid-column:1;grid-row:2;min-width:0}
+.ai-role-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ai-role-slide{min-width:0;padding:16px;border:1px solid var(--line);background:var(--paper-raised)}
+.ai-role-slide h3{margin:0;font:600 clamp(16px,1.3vw,20px)/1.3 var(--sans);letter-spacing:-.01em}
+.ai-role-task{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ai-role-carousel.is-ready .ai-role-slide{grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);transition:opacity 260ms ease,transform 260ms ease,visibility 0s linear 260ms}
+.ai-role-carousel.is-ready .ai-role-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
+.ai-role-carousel.is-ready .ai-role-slide.is-active[data-role-slot="1"]{grid-area:1/2}
+.ai-role-carousel.is-ready .ai-role-slide.is-active[data-role-slot="2"]{grid-area:1/3}
+.ai-role-controls{display:flex;align-items:start;gap:12px;margin-top:10px}
+.ai-role-choices{display:flex;flex-wrap:wrap;gap:2px 12px;flex:1;min-width:0}
+.ai-role-choice{padding:4px 0;border:0;border-bottom:1px solid transparent;background:none;color:var(--muted);font:inherit;font-size:12px;line-height:1.5;cursor:pointer}
+.ai-role-choice.is-active{border-color:var(--gold-line);color:var(--ink)}
+.ai-role-choice:hover{color:var(--ink)}
+.ai-role-choice:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+.ai-role-footer{display:flex;justify-content:flex-end}
+.ai-role-toggle{padding:0;min-height:28px;font-size:12px;background:none}
+.ai-chain--compact .ai-chain-top{grid-template-columns:minmax(0,1fr) 320px;gap:18px 28px}
+.ai-chain--compact .ai-chain-illustration{width:320px}
+.ai-chain--compact .ai-chain-switch{display:grid}
+.ai-chain-demo-note{margin:0 0 12px;font-size:12px;color:var(--muted)}
+@media(max-width:1000px){.ai-chain--compact .ai-chain-top{grid-template-columns:minmax(0,1fr) 240px}.ai-chain--compact .ai-chain-illustration{width:240px}.ai-role-slide{padding:12px}}
+@media(max-width:700px){
+ .ai-chain--compact .ai-chain-top{grid-template-columns:minmax(0,1fr) 128px;gap:14px}
+ .ai-chain--compact .ai-chain-illustration{width:128px}
+ .ai-role-carousel{grid-column:1/-1;grid-row:2}
+ .ai-role-stage{grid-template-columns:1fr;gap:8px}
+ .ai-role-slide{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1fr);gap:12px;padding:12px}
+ .ai-role-task{margin:0;font-size:13px}
+ .ai-role-carousel.is-ready .ai-role-slide.is-active[data-role-slot="1"]{grid-area:2/1}
+ .ai-role-carousel.is-ready .ai-role-slide.is-active[data-role-slot="2"]{grid-area:3/1}
+}
+@media(prefers-reduced-motion:reduce){.ai-role-carousel.is-ready .ai-role-slide{transition:none;transform:none}}
+
+/* Both the role carousel and five-step rail shrink inside the page grid. */
+.ai-chain--visual{grid-template-columns:minmax(0,1fr)}
+.ai-chain--visual>*,.ai-chain-top>*,.ai-chain-examples,.ai-chain-example{min-width:0;max-width:100%}
+.ai-chain-flow{max-width:100%;min-width:0}

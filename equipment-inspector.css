@@ -1,0 +1,101 @@
+/* Full original composition on every screen; four subjects keep their anchors. */
+#equip .episode-media .bleed-img{height:auto;aspect-ratio:auto;object-fit:contain}
+#equip .equip-photo-credit{margin:0;padding:12px var(--gutter);background:var(--paper);color:var(--muted);font-size:12px;line-height:1.5}
+#equip .hotspot[aria-pressed=true]{background:var(--gold);color:var(--ink);box-shadow:0 0 0 8px rgba(200,175,115,.3)}
+#equip .equip-instruction{font-size:14px;color:var(--gold-text);max-width:35ch}
+.equip-list li{display:block;min-width:0}
+.equip-choice{display:flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;font-size:14px;line-height:1.4;color:var(--ink)}
+.equip-choice .equip-n{flex:0 0 30px}
+.equip-explorer.is-ready .equip-list{gap:8px;margin-bottom:22px}
+.equip-explorer.is-ready .equip-list li{border:0;padding:0}
+.equip-explorer.is-ready .equip-choice{height:100%;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);transition:border-color var(--fast),background var(--fast)}
+.equip-choice[aria-pressed=true]{background:var(--champagne)!important;border-color:var(--gold-line)!important}
+.equip-detail-stage{min-width:0}
+.equip-detail{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:22px;padding:22px;background:var(--paper-raised);border:1px solid var(--line);border-radius:4px}
+.equip-detail figure{min-width:0;align-self:start}
+.equip-detail img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.equip-detail h3{font:400 24px/1.2 var(--serif);margin-bottom:10px}
+.equip-detail p{font-size:13px!important;line-height:1.65;margin:0 0 16px!important}
+.equip-detail dl{display:grid;gap:12px;margin:18px 0 22px}
+.equip-detail dt{font-size:11px;font-weight:600;color:var(--gold-text);margin-bottom:3px}
+.equip-detail dd{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
+.equip-detail .button{padding:12px 14px;width:100%;font-size:12px;line-height:1.4;gap:10px;text-align:left;justify-content:space-between}
+.equip-detail .equip-detail-note{font-size:11px!important;margin-top:14px!important;color:var(--muted)}
+.equip-explorer:not(.is-ready) .equip-detail{margin-block:16px 32px}
+.equip-explorer:not(.is-ready) .equip-list{display:block}
+@media(max-width:1150px){#equip .episode-body{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px}.equip-detail{grid-template-columns:1fr}.equip-detail img{aspect-ratio:16/9;max-height:280px;object-fit:contain}.equip-detail dl{grid-template-columns:1fr 1fr;gap:16px}.equip-detail dl>div:last-child{grid-column:1/-1}}
+@media(max-width:760px){#equip .hotspot{display:none}#equip .episode-body{grid-template-columns:1fr;padding-top:36px;gap:28px}#equip .episode-media .bleed-img{height:auto;aspect-ratio:auto;object-fit:contain}.equip-explorer.is-ready .equip-list{grid-template-columns:1fr 1fr}.equip-detail{padding:18px}.equip-detail dl{grid-template-columns:1fr}.equip-detail dl>div:last-child{grid-column:auto}.equip-choice{font-size:12px;gap:8px}.equip-choice .equip-n{width:26px;height:26px;flex-basis:26px}.equip-detail .button{font-size:13px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){.equip-choice{transition:none}}
+/* Правка Нади 23.11.2026: меньше текста — крупное фото, одна строка и варианты метками */
+.equip-detail{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+.equip-detail img{aspect-ratio:4/5}
+.equip-detail h3{font-size:clamp(26px,2.2vw,34px)}
+.equip-detail p{font-size:15px!important}
+.equip-options{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.equip-options li{padding:6px 12px;border:1px solid var(--gold-line);border-radius:999px;font-size:13px;line-height:1.3;background:#fff}
+.equip-more{display:inline-flex;margin-top:14px;font-size:14px}
+@media(max-width:1150px){.equip-detail{grid-template-columns:1fr}.equip-detail img{aspect-ratio:4/3;max-height:none;object-fit:cover}}
+/* Правка Нади 23.11.2026: выбор предметов — компактная строка со стрелками под карточкой */
+.equip-explorer.is-ready .equip-nav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.equip-explorer.is-ready .equip-nav .equip-list{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex:1;justify-content:center}
+.equip-explorer.is-ready .equip-nav .equip-choice{min-height:34px;padding:5px 12px 5px 6px;border-radius:999px;font-size:13px;gap:8px}
+.equip-explorer.is-ready .equip-nav .equip-choice .equip-n{flex:0 0 22px;width:22px;height:22px;font-size:11px}
+.equip-nav-arrow{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--gold-line);border-radius:50%;background:var(--paper);color:var(--gold-text);font-size:16px;cursor:pointer;transition:background var(--fast)}
+.equip-nav-arrow:hover,.equip-nav-arrow:focus-visible{background:var(--champagne)}
+@media(max-width:760px){.equip-explorer.is-ready .equip-nav .equip-list{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.equip-explorer.is-ready .equip-nav .equip-list::-webkit-scrollbar{display:none}.equip-explorer.is-ready .equip-nav .equip-choice{white-space:nowrap}}
+
+
+/* Intrinsic widths must stay within the mobile grid; chips scroll inside it. */
+#equip .episode-body>*{min-width:0;max-width:100%}
+.equip-explorer,.equip-nav{min-width:0;max-width:100%}
+.equip-explorer.is-ready .equip-nav .equip-list{min-width:0;flex:1 1 0}
+.equip-explorer.is-ready .equip-nav .equip-list li{flex:0 0 auto}
+@media(max-width:760px){#equip .episode-body{grid-template-columns:minmax(0,1fr)}}
+
+/* Restore the explanations and selection parameters within each item. */
+#equip .equip-detail{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#equip .equip-detail>div{min-width:0}
+#equip .equip-detail p{font-size:17px!important;line-height:1.65}
+#equip .equip-detail img{object-fit:contain;aspect-ratio:4/5}
+#equip .equip-specs{margin-top:18px;border-block:1px solid var(--line)}
+#equip .equip-specs summary{padding:14px 0;cursor:pointer;font-size:16px}
+#equip .equip-specs dl{margin:8px 0 18px;gap:16px}
+#equip .equip-specs dt{font-size:14px}
+#equip .equip-specs dd{font-size:15px;line-height:1.65}
+#equip .equip-specs .equip-more{margin:0 0 16px}
+@media(max-width:1150px){#equip .equip-detail{grid-template-columns:minmax(0,1fr)}#equip .equip-detail img{aspect-ratio:4/3;max-height:360px}}
+@media(max-width:760px){#equip .equip-detail p{font-size:16px!important}}
+
+/* 26.11.2026: the home scene uses the same compact selection state as equipment zones. */
+#equip .equip-detail button[data-equip-add]{display:inline-flex;width:auto;min-height:38px;padding:7px 12px;border:1px solid var(--gold-line);border-radius:999px;background:transparent;color:var(--ink);font:400 13px/1.4 var(--sans);white-space:nowrap;cursor:pointer}
+#equip .equip-detail button[data-equip-add][aria-pressed=true]{background:var(--champagne);border-color:var(--gold)}
+#equip .equip-detail button[data-equip-add]:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+
+/* Owner correction 26.11: compact home equipment card; full description stays in native details. */
+#equip .episode-body{padding-block:24px}
+#equip .equip-detail{grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px;align-items:start}
+#equip .equip-detail figure{margin:0}
+#equip .equip-detail img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+#equip .equip-detail figure figcaption{font-size:10px;line-height:1.4;margin-top:6px}
+#equip .equip-detail h3{font-size:23px;line-height:1.2;margin:0 0 8px}
+#equip .equip-detail p{font-size:14px!important;line-height:1.5;margin:0 0 10px!important}
+#equip .equip-options{gap:5px;margin:0 0 10px}
+#equip .equip-options li{font-size:11.5px;line-height:1.35;padding:4px 8px}
+#equip .equip-detail button[data-equip-add]{min-height:32px;padding:5px 10px;font-size:12px}
+#equip .equip-specs{margin-top:10px}
+#equip .equip-specs summary{font-size:13px;line-height:1.4;padding:9px 0}
+#equip .equip-specs .equip-full-description{margin-top:12px!important}
+#equip .equip-specs dt{font-size:12px}
+#equip .equip-specs dd{font-size:13px;line-height:1.5}
+#equip .equip-explorer.is-ready .equip-nav{gap:7px;margin-top:8px}
+#equip .equip-explorer.is-ready .equip-nav .equip-list{gap:5px}
+#equip .equip-explorer.is-ready .equip-nav .equip-choice{min-height:30px;padding:4px 7px 4px 5px;font-size:11.5px;gap:5px}
+#equip .equip-explorer.is-ready .equip-nav .equip-choice .equip-n{width:18px;height:18px;flex-basis:18px;font-size:10px}
+#equip .equip-nav-arrow{width:30px;height:30px;font-size:14px}
+#equip [data-equip-status]:empty{display:none}
+@media(max-width:1150px){#equip .equip-detail{grid-template-columns:130px minmax(0,1fr)}}
+@media(max-width:760px){#equip .episode-body{gap:20px;padding-block:20px}#equip .equip-detail{grid-template-columns:110px minmax(0,1fr);padding:14px;gap:12px}#equip .equip-detail h3{font-size:21px}}
+@media(max-width:420px){#equip .equip-detail{grid-template-columns:90px minmax(0,1fr);gap:10px;padding:12px}#equip .equip-detail h3{font-size:20px}#equip .equip-detail p{font-size:13px!important}}
+
+#equip .episode-copy .section-intro{font-size:16px;line-height:1.6;margin-bottom:16px}
+#equip .equip-detail .protected-image-download{font-size:11px;line-height:1.4;margin:6px 0 0;padding:4px 0}

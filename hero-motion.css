@@ -1,0 +1,126 @@
+/* One full-width scene, a local reading panel, and the complete source frame. */
+.page-hero{--hero-panel-width:clamp(340px,41vw,680px);--hero-panel-pad:clamp(24px,2.4vw,40px);--hero-stage-height:max(560px,92svh);background:var(--launch-mist,#C9CAC6);color:var(--launch-ink,#22221F);margin:0;isolation:isolate}
+.page-hero-stage{position:relative;height:var(--hero-stage-height);min-width:0}
+.page-hero-media{position:relative;display:grid;grid-template-rows:minmax(0,1fr);height:100%;margin:0;background:var(--launch-mist,#C9CAC6)}
+.page-hero-frames{position:relative;min-height:0;overflow:hidden}
+.page-hero-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.page-hero-frame[hidden]{display:none}
+.page-hero-frame.is-active{opacity:1;z-index:1}
+.page-hero-frame img{display:block;width:94%;height:94%;max-width:none;object-fit:contain;object-position:var(--hero-image-position,50% 50%);transform:scale(1);transform-origin:var(--hero-image-position,50% 50%)}
+.page-hero-frame[data-hero-kind="visualization"][data-hero-fit="cover"] img{width:100%;height:100%;object-fit:cover}
+.page-hero--clothing,.page-hero--clothing .page-hero-media{background:var(--product-background,#E8E4DE)}
+.page-hero-copy{position:absolute;z-index:3;left:var(--gutter,40px);bottom:80px;width:var(--hero-panel-width);max-width:calc(100% - 2 * var(--gutter,40px));padding:var(--hero-panel-pad);background:rgba(250,250,248,.88);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-sizing:border-box}
+.page-hero[data-copy-position="top-left"] .page-hero-copy{top:var(--gutter,40px);bottom:auto}
+.page-hero[data-copy-position="bottom-right"] .page-hero-copy{left:auto;right:var(--gutter,40px)}
+.page-hero-copy h1{font:400 max(40px,min(var(--launch-h1,clamp(40px,5.5vw,96px)),calc((var(--hero-panel-width) - 2 * var(--hero-panel-pad)) / var(--hero-title-units))))/1.12 var(--serif);letter-spacing:-.025em;margin:0;text-transform:none;font-variant-caps:normal;overflow-wrap:break-word}
+.page-hero-copy .hero-title-line{white-space:normal}
+.page-hero-copy .hero-deck{max-width:46ch;margin:20px 0 0;font:400 clamp(15px,1.1vw,18px)/1.6 var(--sans);color:var(--launch-ink,#22221F)}
+.page-hero-copy .hero-actions{gap:16px 24px;margin-top:24px}
+.page-hero-copy .hero-actions .button{font-size:15px;padding:15px 20px;background:var(--launch-paper,#FAFAF8)}
+.page-hero-copy .hero-actions .text-link{font-size:15px}
+.page-hero-stages{font:400 11px/1.75 var(--sans);margin:0 0 24px;color:var(--muted,#64645E);text-transform:none;font-variant-caps:normal;letter-spacing:.015em}
+.page-hero-stages .is-current{color:var(--launch-ink,#22221F);text-decoration:underline;text-decoration-color:var(--gold-line,#BFAE7F);text-underline-offset:5px}
+.page-hero-stage-separator{color:var(--muted,#64645E)}
+.page-hero-caption{position:absolute;left:var(--gutter,40px);bottom:18px;max-width:calc(100% - 2 * var(--gutter,40px));z-index:2;min-height:0;margin:0;padding:7px 10px;font:400 11px/1.5 var(--sans);color:var(--muted,#64645E);background:var(--launch-paper,#FAFAF8)}
+.page-hero-controls{position:absolute;z-index:4;right:var(--gutter,40px);bottom:18px;display:flex;gap:18px;align-items:center;padding:4px 8px;background:rgba(250,250,248,.9);font:400 11px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.page-hero-controls[hidden]{display:none}
+.page-hero-controls button{min-height:36px;min-width:64px;padding:6px 10px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.page-hero-controls button:hover{border-color:var(--gold-line,#BFAE7F)}
+.page-hero-controls button:focus-visible{outline:2px solid var(--pine,#31483E);outline-offset:3px}
+.page-hero.has-hero-motion .page-hero-frame.is-active img{animation:page-hero-zoom 6s linear forwards;animation-play-state:paused}
+.page-hero.has-hero-motion.is-running .page-hero-frame.is-active img{animation-play-state:running}
+@keyframes page-hero-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.page-hero-demo{margin-top:24px;padding-top:16px;border-top:1px solid var(--gold-line,#BFAE7F);font:400 12px/1.5 var(--sans)}
+.page-hero-demo p{margin:0 0 8px;color:var(--muted,#64645E);font-size:10px}
+.page-hero-stage>.page-hero-demo{position:absolute;z-index:3;right:var(--gutter,40px);bottom:80px;width:clamp(240px,26vw,340px);margin:0;padding:16px 20px;border:0;background:rgba(250,250,248,.88)}
+.page-hero--ai .hero-actions{flex-wrap:nowrap;gap:16px}
+.page-hero--ai .hero-actions .text-link{flex:1;min-width:0;max-width:180px;line-height:1.4}
+.page-hero-demo-window{height:22px;overflow:hidden}
+.page-hero-demo-track{display:grid;grid-auto-rows:22px}
+.page-hero.has-hero-motion .page-hero-demo-track{animation:page-hero-demo 12s ease-in-out infinite;animation-play-state:paused}
+.page-hero.has-hero-motion.is-running .page-hero-demo-track{animation-play-state:running}
+.page-hero.is-static .page-hero-demo-track{animation:none}
+@keyframes page-hero-demo{0%,25%{transform:translateY(0)}35%,60%{transform:translateY(-22px)}70%,95%{transform:translateY(-44px)}100%{transform:translateY(0)}}
+.page-hero--news{--hero-stage-height:max(400px,60svh);margin-bottom:0}
+.page-hero--news .page-hero-copy{--hero-panel-width:clamp(300px,36vw,620px);bottom:64px}
+.page-hero--news h1{font-size:clamp(40px,5vw,72px)}
+.page-hero--news .hero-deck{font-size:16px}
+.clothing-studio-hero>.page-hero{margin-bottom:0}
+.clothing-studio-hero .page-hero .clothing-studio-hero-copy{display:block;width:var(--hero-panel-width);max-width:calc(100% - 2 * var(--gutter,40px));margin:0;padding:var(--hero-panel-pad)}
+.clothing-studio-hero .page-hero .clothing-studio-hero-copy>h1{font:400 max(40px,min(var(--launch-h1,clamp(40px,5.5vw,96px)),calc((var(--hero-panel-width) - 2 * var(--hero-panel-pad)) / var(--hero-title-units))))/1.12 var(--serif);max-width:none;margin:0}
+.clothing-studio-hero .page-hero .clothing-studio-hero-copy>.actions{margin-top:24px;gap:16px 24px}
+.clothing-studio-hero>.clothing-mosaic{margin-top:40px}
+@media(max-width:1100px){
+ .page-hero{--hero-stage-height:max(560px,100svh);margin-bottom:0}
+ .page-hero-stage{display:flex;flex-direction:column;height:auto;min-height:var(--hero-stage-height)}
+ .page-hero-media{order:0;flex:none;display:block;height:auto;width:100%}
+ .page-hero--ai .page-hero-frame img{width:100%;height:100%;object-fit:contain}
+ .page-hero-frames{aspect-ratio:var(--hero-frame-ratio);height:auto;width:100%}
+ .page-hero-frame[data-hero-kind="visualization"][data-hero-fit="cover"] img{width:94%;height:94%;object-fit:contain}
+ .page-hero-copy,.page-hero[data-copy-position] .page-hero-copy,.clothing-studio-hero .page-hero .clothing-studio-hero-copy{position:static;order:1;flex:1;width:100%;max-width:none;padding:32px var(--gutter,24px);background:var(--launch-paper,#FAFAF8);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .page-hero-copy h1,.clothing-studio-hero .page-hero .clothing-studio-hero-copy>h1{font-size:clamp(40px,6vw,68px)}
+ .page-hero-copy .hero-deck{max-width:56ch;font-size:16px}
+ .page-hero-stages{margin-bottom:20px}
+ .page-hero-stage>.page-hero-demo{position:static;order:2;width:100%;padding:8px var(--gutter,24px) 24px;background:var(--launch-paper,#FAFAF8);box-sizing:border-box}
+ .page-hero-controls{position:static;order:3;justify-content:flex-end;align-self:stretch;padding:8px var(--gutter,24px);background:var(--launch-paper,#FAFAF8)}
+ .page-hero--news{--hero-stage-height:max(400px,60svh)}
+ .page-hero--news .page-hero-copy{flex:1}
+}
+@media(max-width:600px){
+ .page-hero-copy h1{font-size:clamp(40px,10vw,52px)}
+ .page-hero-copy .hero-deck{font-size:15px;margin-top:16px}
+ .page-hero-copy .hero-actions{gap:16px;margin-top:24px;align-items:flex-start}
+ .page-hero-copy .hero-actions .button,.page-hero-copy .hero-actions .text-link{font-size:14px}
+ .page-hero--ai .hero-actions{flex-wrap:wrap}
+ .page-hero--ai .hero-actions .text-link{flex-basis:100%;max-width:none}
+ .page-hero-stages{font-size:10px;letter-spacing:0}
+ .page-hero-caption{font-size:10px;padding-block:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-hero-frame{transition:none}
+ .page-hero.has-hero-motion .page-hero-frame.is-active img,.page-hero-demo-track{animation:none;transform:none}
+}
+
+/* Правка Нади 24.11.2026: «Развитие бани» и «ИИ для бизнеса» – кадры на всю ширину окна, плашка как на главной: компактная и прозрачнее. */
+@media(min-width:1101px){
+ :is(.page-hero--growth,.page-hero--ai),:is(.page-hero--growth,.page-hero--ai) .page-hero-media{background:var(--launch-ink,#22221F)}
+ :is(.page-hero--growth,.page-hero--ai) .page-hero-frame img{width:100%;height:100%;object-fit:cover}
+ :is(.page-hero--growth,.page-hero--ai) .page-hero-copy{--hero-panel-width:clamp(420px,40vw,640px);--hero-panel-pad:24px;bottom:56px;padding:16px 24px 18px;background:rgba(250,250,248,.74)}
+ :is(.page-hero--growth,.page-hero--ai) .page-hero-copy h1{font-size:clamp(30px,2.8vw,44px);line-height:1.08}
+ :is(.page-hero--growth,.page-hero--ai) .page-hero-stages{margin-bottom:12px}
+ :is(.page-hero--growth,.page-hero--ai) .page-hero-copy .hero-deck{font-size:15px;line-height:1.5;margin-top:10px}
+ :is(.page-hero--growth,.page-hero--ai) .page-hero-copy .hero-actions{margin-top:14px}
+ :is(.page-hero--growth,.page-hero--ai) .page-hero-copy .hero-actions .button{padding:11px 18px;font-size:14px}
+
+}
+
+@media(min-width:1101px){.page-hero--ai .page-hero-stage>.page-hero-demo{bottom:56px;background:rgba(250,250,248,.74)}}
+
+/* Правка Нади 24.11.2026: плашка первого экрана во всех разделах того же размера, что на главной:
+   ширина ~46% окна, поля 16–24 px, заголовок 30–44 px, текст 15 px, полупрозрачный фон. Положение берётся из кадра, чтобы не закрывать людей. */
+@media(min-width:1101px){
+ .page-hero .page-hero-copy,.clothing-studio-hero .page-hero .clothing-studio-hero-copy{--hero-panel-width:calc(46vw - var(--gutter,40px));--hero-panel-pad:24px;width:var(--hero-panel-width);max-width:760px;padding:16px 24px 18px;background:rgba(250,248,243,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+ .page-hero .page-hero-copy h1,.clothing-studio-hero .page-hero .clothing-studio-hero-copy>h1{font-size:clamp(30px,2.8vw,44px);line-height:1.08}
+ .page-hero .page-hero-stages{margin-bottom:10px}
+ .page-hero .page-hero-copy .hero-deck{font-size:15px;line-height:1.5;margin-top:10px;max-width:none}
+ .page-hero .page-hero-copy .hero-actions,.clothing-studio-hero .page-hero .clothing-studio-hero-copy>.actions{margin-top:14px;gap:12px 22px}
+ .page-hero .page-hero-copy .hero-actions .button{padding:11px 18px;font-size:14px}
+ .page-hero .page-hero-copy .hero-actions .text-link{font-size:14px}
+ .page-hero .page-hero-copy .hero-brand-motto{margin-top:10px}
+}
+/* Правка Нади 24.11.2026: плашка первого экрана полупрозрачная, как у формы обращения; фото просвечивает. */
+.page-hero .page-hero-copy{background:rgba(250,248,243,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* AI hero: keep the copy fixed while the four background photographs move. */
+.page-hero--ai .page-hero-frame{transition:opacity 1.4s ease-in-out}
+.page-hero--ai.has-hero-motion .page-hero-frame.is-active img{animation-name:ai-background-drift;animation-duration:5s;animation-timing-function:ease-in-out;transform-origin:70% 50%}
+.page-hero--ai.has-hero-motion .page-hero-frame:nth-child(even).is-active img{animation-direction:reverse}
+@keyframes ai-background-drift{from{transform:scale(1.015) translateX(.4%)}to{transform:scale(1.105) translateX(-.8%)}}
+@media(max-width:1100px){.page-hero--ai .page-hero-frame img,.page-hero--ai .page-hero-frame[data-hero-kind="visualization"][data-hero-fit="cover"] img{width:100%;height:100%;object-fit:cover}}
+@media(prefers-reduced-motion:reduce){.page-hero--ai .page-hero-frame{transition:none}.page-hero--ai.has-hero-motion .page-hero-frame.is-active img{animation:none;transform:none}}
+
+/* Equipment photos fill the existing hero frame without changing its height. */
+.page-hero--equipment .page-hero-frame>img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--hero-image-position,50% 50%)}
+
+.page-hero--ai .page-hero-controls{gap:8px}
+.page-hero--ai .page-hero-controls [data-hero-prev],.page-hero--ai .page-hero-controls [data-hero-next]{min-width:36px;font-size:20px;color:#747873}

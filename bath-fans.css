@@ -1,0 +1,64 @@
+.bath-fans{scroll-margin-top:100px;color:var(--ink,#282828)}
+.bath-fans [hidden]{display:none!important}
+.bath-fans-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:32px}
+.bath-fans-head h2{font:400 clamp(32px,4vw,56px)/1.1 var(--serif,Georgia,serif);margin:0}
+.bath-fans-head>p{margin:0;max-width:36ch;color:var(--muted,#625E55)}
+.bath-fans-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.bath-fan-tile{min-width:0}
+.bath-fan-tile-photo{display:block;color:inherit;background:var(--product-background,#EFE8DA)}
+.bath-fan-tile-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.bath-fan-tile-copy{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px 24px;padding:22px 0 0}
+.bath-fan-tile-copy h3{font:400 clamp(25px,3vw,38px)/1.2 var(--serif,Georgia,serif);margin:0}
+.bath-fan-tile-copy p{font-size:13px;color:var(--muted,#625E55);margin:0}
+.bath-fan-tile-copy>a{grid-column:1/-1;justify-self:start;margin-top:8px}
+.bath-fan-status{font-size:13px;line-height:1.6;color:var(--muted,#625E55);margin:12px 0 0}
+.bath-fan-status:empty{display:none}
+.bath-fan-dialog{width:min(1080px,calc(100vw - 48px));max-width:calc(100vw - 48px);height:min(90svh,1050px);max-height:90svh;padding:24px;background:var(--paper,#FAF8F3);color:var(--ink,#282828);border:1px solid var(--line,#DDD6C9);border-radius:2px;box-sizing:border-box;overflow:hidden}
+.bath-fan-dialog[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:12px}
+.bath-fan-dialog::backdrop{background:rgba(20,20,18,.5)}
+.bath-fan-dialog header{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.bath-fan-dialog h2{font:400 clamp(24px,2.5vw,34px)/1.15 var(--serif,Georgia,serif);margin:0}
+.bath-fan-dialog button{font:inherit;color:inherit;cursor:pointer}
+.bath-fan-dialog header>button,.bath-fan-dialog-bar>button{min-width:44px;min-height:44px;border:1px solid var(--gold,#C8AF73);border-radius:2px;background:transparent;padding:8px 12px}
+.bath-fan-dialog header>button{font-size:24px;line-height:1}
+.bath-fan-dialog-colors{display:flex;gap:8px;flex-wrap:wrap}
+.bath-fan-dialog-colors button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid var(--line,#DDD6C9);background:transparent;border-radius:2px;font-size:13px}
+.bath-fan-dialog-colors button[aria-pressed=true]{border-color:var(--gold-text,#857044);background:var(--paper-raised,#EFE8DA)}
+.bath-fan-dialog-colors i{width:16px;height:16px;flex:none;border:1px solid #aaa69e;border-radius:50%;background:var(--fan-swatch)}
+.bath-fan-views{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.bath-fan-views button{flex:none;padding:8px 12px;min-height:40px;border:0;border-bottom:1px solid transparent;background:transparent;font-size:13px;white-space:nowrap}
+.bath-fan-views button[aria-pressed=true]{border-color:var(--gold-text,#857044)}
+.bath-fan-views button:disabled{opacity:.4;cursor:default}
+.bath-fan-dialog-stage{min-height:0;overflow:hidden;background:var(--product-background,#EFE8DA)}
+.bath-fan-slides{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-y}
+.bath-fan-slides::-webkit-scrollbar{display:none}
+.bath-fan-slide{flex:0 0 100%;width:100%;height:100%;min-width:0;min-height:0;margin:0;scroll-snap-align:start;overflow:hidden}
+.bath-fan-slide-inner{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0}
+.bath-fan-slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.bath-fan-dialog-stage.is-zoomed .bath-fan-slides{overflow:hidden;scroll-snap-type:none;touch-action:auto}
+.bath-fan-dialog-stage.is-zoomed .bath-fan-slide.is-current{overflow:auto;touch-action:pan-x pan-y}
+.bath-fan-dialog-stage.is-zoomed .bath-fan-slide.is-current .bath-fan-slide-inner{width:max-content;height:max-content;min-width:100%;min-height:100%;align-items:flex-start}
+.bath-fan-dialog-stage.is-zoomed .bath-fan-slide.is-current img{max-width:none;max-height:none}
+.bath-fan-dialog-bar{display:flex;align-items:center;gap:8px;font-size:12px}
+.bath-fan-dialog-bar>a{margin-left:auto;white-space:nowrap}
+.bath-fan-dialog footer{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.bath-fan-dialog footer>p{margin:0;font-size:12px;color:var(--muted,#625E55)}
+.bath-fan-dialog footer [data-fan-add-status]{flex-basis:100%}
+.bath-fans a:focus-visible,.bath-fans button:focus-visible,.bath-fan-dialog-stage:focus-visible{outline:2px solid var(--pine,#2F3D33);outline-offset:3px}
+.bath-fans-teaser-card{display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);color:inherit;text-decoration:none}
+.bath-fans-teaser-card figure{margin:0;background:var(--product-background,#EFE8DA)}
+.bath-fans-teaser-card img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}
+.bath-fans-teaser-card h2{font:400 clamp(30px,4vw,54px)/1.1 var(--serif,Georgia,serif);margin:0 0 16px}
+.bath-fans-teaser-card p{margin:0 0 24px;color:var(--muted,#625E55)}
+@media(max-width:760px){.bath-fans-head{display:block}.bath-fans-head>p{margin-top:16px}.bath-fans-tiles{grid-template-columns:1fr;gap:36px}.bath-fan-tile-copy{padding-top:18px}.bath-fan-dialog{width:100%;max-width:100%;height:90svh;max-height:90svh;margin:auto 0 0;padding:18px 14px calc(18px + env(safe-area-inset-bottom));border-bottom:0;border-radius:2px 2px 0 0}.bath-fan-dialog[open]{gap:10px}.bath-fan-dialog h2{font-size:24px}.bath-fan-dialog-colors{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.bath-fan-dialog-colors button{flex:none;font-size:12px;padding:8px 10px}.bath-fan-dialog-bar{flex-wrap:wrap}.bath-fan-dialog-bar>a{margin-left:0;font-size:11px}.bath-fan-dialog footer{gap:10px}.bath-fan-dialog footer .button{width:100%;justify-content:center}.bath-fan-dialog footer>p{font-size:11px}.bath-fans-teaser-card{grid-template-columns:1fr;gap:24px}.bath-fans-teaser-card img{max-height:430px}}
+@media(prefers-reduced-motion:reduce){.bath-fans *{scroll-behavior:auto!important}}
+
+/* Листание цветов веера по нажатию на фото (24.11.2026). */
+.bath-fan-cycle .bath-fan-tile-photo{display:block;width:100%;padding:0;border:0;background:var(--product-background,#E8E4DE);cursor:pointer}
+.bath-fan-cycle .bath-fan-tile-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.bath-fan-cycle .bath-fan-tile-photo img[hidden]{display:none}
+.bath-fan-cycle .bath-fan-tile-photo:focus-visible{outline:2px solid var(--pine,#31483E);outline-offset:3px}
+.bath-fan-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.bath-fan-swatches button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:var(--swatch);cursor:pointer;padding:0}
+.bath-fan-swatches button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:3px}
+.bath-fan-swatches span{margin-left:6px;font-size:13px;color:var(--muted)}

@@ -1,0 +1,110 @@
+/* Сменяющиеся кадры: без JS виден первый кадр. */
+.fade-slides{position:relative;display:flex;flex-direction:column;min-height:0}
+.fade-slides-track{position:relative;flex:1;min-height:0;overflow:hidden}
+.fade-slides [data-slide]{display:block;margin:0}
+.fade-slides [data-slide]~[data-slide]{display:none}
+.fade-slides.is-ready [data-slide]{position:absolute;inset:0;display:block;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.fade-slides.is-ready [data-slide].is-active{opacity:1;pointer-events:auto;z-index:1}
+.fade-slides [data-slide] img{display:block;width:100%;height:100%;object-fit:cover}
+.fade-slides [data-slide]>span,.fade-slides [data-slide]>figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font:400 13px/1.4 var(--sans);color:var(--ink);background:rgba(250,248,243,.82)}
+.fade-slides-controls{display:none;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;font:400 12px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
+.fade-slides.is-ready .fade-slides-controls{display:flex}
+.fade-slides-controls button{width:40px;height:40px;border:1px solid var(--gold-line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.fade-slides-controls button:hover{background:var(--paper-raised,#F4EFE5)}
+.fade-slides-controls button:focus-visible{outline:2px solid var(--pine,#31483E);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.fade-slides.is-ready [data-slide]{transition:none}}
+
+
+/* «ИИ для бизнеса»: слайды задач и проекты (24.11.2026). */
+.ai-uses-slides .fade-slides-track{min-height:clamp(420px,38vw,560px);background:var(--paper)}
+.ai-uses-slides .ai-use-slide,.ai-uses-slides.is-ready .ai-use-slide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+.ai-uses-slides .ai-use-media{margin:0;min-height:0}
+.ai-uses-slides .ai-use-media img{width:100%;height:100%;object-fit:cover}
+.ai-use-copy{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.ai-use-copy h3{margin:0;font:400 clamp(28px,2.6vw,40px)/1.1 var(--serif)}
+.ai-use-flow{display:grid;gap:10px}
+.ai-use-flow p{margin:0;padding:12px 14px;font-size:14px;line-height:1.5;background:var(--paper-raised,#F4EFE5);border-left:2px solid var(--gold-line)}
+.ai-use-flow p+p{background:#EFE8DA}
+.ai-use-flow span{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.04em;color:var(--gold-text);text-transform:none}
+.ai-use-copy .ai-uses-human{margin:0;font-size:14px;color:var(--muted)}
+.ai-use-copy .ai-context-link{align-self:flex-start}
+@media(max-width:900px){
+ .ai-uses-slides .fade-slides-track{min-height:0}
+ .ai-uses-slides.is-ready [data-slide]{position:relative;inset:auto;display:none}
+ .ai-uses-slides.is-ready .ai-use-slide.is-active{display:grid}
+ .ai-uses-slides.is-ready .ai-use-slide:not(.is-active){display:none}
+ .ai-uses-slides .ai-use-slide{grid-template-columns:1fr}
+ .ai-uses-slides .ai-use-media img{height:auto;aspect-ratio:4/3}
+}
+/* «От разбора к запуску» с картинками. */
+.business-services-grid--media .business-stage-media{margin:0 0 14px}
+.business-services-grid--media .business-stage-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+/* Текущие проекты: одинаковые карточки с картинкой и логотипом. */
+.current-work-grid article .current-work-media{position:relative;margin:calc(-1 * clamp(22px,3vw,42px)) calc(-1 * clamp(22px,3vw,42px)) 20px;overflow:hidden}
+.current-work-media>img:first-child{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;object-position:top}
+.current-work-title{display:flex;align-items:center;gap:18px}
+.current-work-title h3{margin:6px 0 0}
+.current-work-logo{flex:none;width:auto;height:64px;object-fit:contain}
+.current-work-link{display:inline-block;margin-top:14px}
+
+.ai-uses-slides .ai-use-media img{height:100%}
+.current-work-grid .current-work-status{text-align:left}
+.current-work-title{flex-wrap:wrap}.current-work-title h3{min-width:0;overflow-wrap:anywhere}@media(max-width:620px){.current-work-logo{height:44px}}
+
+/* ===== «Комплектация», правка Нади 24.11.2026 ===== */
+/* Вкладки зон и комнаты отдыха: без JS все панели подряд. */
+
+
+
+
+.is-tabbed [data-tab-panel][hidden]{display:none!important}
+/* Панель зоны: слева описание, в центре большое фото, справа варианты. */
+.zones.zone-panels{display:block}
+.zone.zone-story{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.6fr) minmax(0,.85fr);grid-template-rows:clamp(380px,34vw,540px);gap:clamp(16px,2vw,28px);align-items:stretch;margin:0 0 32px}
+.zone-story .zone-copy{display:flex;flex-direction:column;gap:12px;overflow:auto}
+.zone-story .zone-copy h3{margin:0;font:400 clamp(30px,2.8vw,44px)/1.05 var(--serif)}
+.zone-story .zone-copy ul{margin:0}
+.zone-story .zone-request{margin-top:auto;align-self:flex-start}
+.zone-story .zone-lead{margin:0;min-height:0;position:relative}
+.zone-story .zone-lead img{width:100%;height:100%;object-fit:cover}
+.zone-story .zone-lead figcaption{position:absolute;left:10px;bottom:10px;padding:3px 8px;font-size:11px;background:rgba(250,248,243,.8)}
+.zone-story .zone-slides [data-slide] img{object-fit:cover}
+@media(max-width:1000px){.zone.zone-story{grid-template-columns:1fr 1fr;grid-template-rows:auto clamp(300px,56vw,480px)}.zone-story .zone-copy{grid-column:1/-1;overflow:visible}}
+@media(max-width:620px){.zone.zone-story{grid-template-columns:1fr;grid-template-rows:auto auto clamp(300px,90vw,460px)}.zone-story .zone-lead img{height:auto;aspect-ratio:4/3}}
+
+/* Комната отдыха: описание слева, фото справа сразу под вкладками. */
+.interior-tabs
+.interior-direction--split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(20px,3vw,44px);align-items:start;margin:0 0 24px}
+.interior-direction--split .interior-direction-heading{display:block;margin:0 0 16px}
+.interior-direction--split .interior-direction-heading h3{margin:6px 0 12px}
+.interior-direction--split>figure,.interior-direction--split .interior-scene{margin:0;order:2}
+.interior-direction--split img{width:100%;height:auto}
+@media(max-width:900px){.interior-direction--split{grid-template-columns:1fr}.interior-direction--split>figure{order:-1}}
+
+/* Полоса «Как собираем комплектацию» на всю ширину окна. */
+.equip-process--band .equip-band{width:100vw;margin-inline:calc(50% - 50vw)}
+.equip-band .fade-slides-track{height:clamp(300px,28vw,460px)}
+.equip-band-slide img{width:100%;height:100%;object-fit:cover}
+.fade-slides .equip-band-copy{position:absolute;left:max(var(--gutter,24px),calc((100vw - var(--max,1320px))/2));top:50%;transform:translateY(-50%);width:min(440px,80vw);padding:18px 22px;background:rgba(250,248,243,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.equip-band-copy h3{margin:8px 0 8px;font:400 clamp(26px,2.4vw,38px)/1.1 var(--serif)}
+.equip-band-copy p{margin:0;font-size:15px;line-height:1.5}
+.equip-band-copy .equip-step-n{font:400 12px/1 var(--sans);color:var(--gold-text)}
+.equip-band .fade-slides-controls{width:min(var(--max,1320px),calc(100vw - 2 * var(--gutter,24px)));margin:0 auto}
+.equip-steps--index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:18px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.equip-steps--index li{border-top:1px solid var(--gold-line);padding-top:10px}
+.equip-steps--index .equip-step-n{display:block;font-size:11px;color:var(--gold-text);margin-bottom:4px}
+@media(max-width:760px){.equip-steps--index{display:none}.equip-band .fade-slides-track{height:clamp(380px,110vw,520px)}.fade-slides .equip-band-copy{top:auto;bottom:12px;transform:none;left:12px;right:12px;width:auto}}
+
+/* Увеличение картинки по нажатию. */
+.zoom-trigger{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom-trigger:focus-visible{outline:2px solid var(--pine,#31483E);outline-offset:3px}
+.zoom-dialog{max-width:min(1200px,94vw);max-height:92vh;padding:0;border:0;background:var(--paper)}
+.zoom-dialog::backdrop{background:rgba(20,16,13,.72)}
+.zoom-dialog img{display:block;max-width:100%;max-height:84vh;width:auto;height:auto;margin:0 auto}
+.zoom-dialog p{margin:0;padding:10px 16px;font-size:14px}
+.zoom-close{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(250,248,243,.9);font-size:22px;cursor:pointer}
+.equip-band .fade-slides-track{flex:none}.interior-concepts .interior-direction--split{padding-top:0}
+/* Комната отдыха: заголовок в одну строку и узкая полоса-картинка на всю ширину (24.11.2026). */
+.interior-section-heading--line{margin-bottom:20px}
+.interior-section-heading--line h2{font-size:clamp(34px,3.6vw,56px)}
+@media(min-width:1000px){.interior-section-heading--line h2{white-space:nowrap;font-size:min(3.4vw,52px)}}.page-equipment .clothing-batch--slides .batch-lead-copy h2{font-size:clamp(38px,4.2vw,64px)}

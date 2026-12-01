@@ -1,0 +1,60 @@
+.growth-visual-section{position:relative}
+.growth-visual-section .concept-tabs button[aria-selected=true]{background:transparent;color:var(--ink);border-bottom-color:var(--ink)}
+.growth-visual-section .concept-tabs button[aria-selected=true] span{color:var(--gold-text)}
+.growth-visual-section .concept-tabs button{flex-basis:170px;font-size:clamp(17px,1.55vw,23px);padding:18px 14px}
+.growth-visual-section .concept-tabs button:hover{background:transparent;color:var(--ink)}
+.growth-visual-section .concept-tabs button[aria-selected=true]:hover{background:transparent;color:var(--ink)}
+.growth-visual-section .concept-panel{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.growth-visual-section .concept-copy>p{max-width:48ch}
+.growth-key-points{padding-left:20px;margin:18px 0 24px;font-size:16px;line-height:1.65}.growth-key-points li+li{margin-top:8px}
+.growth-visual{min-width:0}.growth-visual-section .growth-visual figure{margin:0;background:#eeece5}
+.growth-visual-section .growth-visual figure img{width:100%;height:clamp(260px,28vw,430px);object-fit:contain;display:block;max-width:100%}
+.growth-visual-section .growth-visual figcaption{padding:8px 10px;background:var(--paper)}
+
+
+.growth-guide strong{font-weight:500;font-size:17px}.growth-guide p{margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.growth-demo{padding:20px 24px;background:#e8ece5;display:grid;gap:14px;color:#26372d;font-size:15px;line-height:1.5}
+.growth-demo>strong{font:400 clamp(20px,1.8vw,27px)/1.3 var(--serif)}
+.growth-demo p,.growth-demo small{margin:0}.growth-demo small{font-size:12px;color:#586358}
+.growth-demo-label{font-size:11px;letter-spacing:.04em;color:#596959}
+.growth-week,.growth-times{display:flex;gap:8px}.growth-week>span,.growth-times>span{padding:10px 15px;background:#faf8f3;border:1px solid #bcc7b9;flex:1;text-align:center}.growth-week>.is-chosen,.growth-times>.is-chosen{background:transparent;color:var(--ink)}
+.growth-program-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.growth-program-points span{padding:12px;background:#faf8f3;border-top:2px solid #9e8c61}
+.growth-metrics{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.growth-metrics>*{padding:9px 0;border-bottom:1px solid #c6cec1}.growth-metrics b{font-weight:500}
+.growth-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;list-style:none;counter-reset:flow}.growth-flow li{padding:12px;background:#faf8f3;border-top:2px solid #9e8c61;counter-increment:flow}.growth-flow li::before{content:counter(flow,decimal-leading-zero);display:block;color:#7b693e;font-size:12px;margin-bottom:8px}
+.growth-more{margin:16px 0 22px;border-block:1px solid var(--line);font-size:14px;line-height:1.6}.growth-more summary{padding:12px 0;cursor:pointer}.growth-more p{color:var(--muted)}
+.growth-anchor{position:absolute;top:0;scroll-margin-top:100px}
+@media(max-width:800px){.growth-visual-section .concept-panel{grid-template-columns:minmax(0,1fr)}.growth-visual-section .growth-visual{grid-row:1}.growth-visual-section .concept-tabs button{flex-basis:72vw}.growth-visual-section .growth-visual figure img{height:auto;max-height:360px;object-fit:contain}.growth-program-points,.growth-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.growth-demo{padding:18px}.growth-week>span,.growth-times>span{padding:8px 5px}.growth-metrics{font-size:13px}}
+
+.growth-visual-section .concept-tabs button{scroll-margin-top:100px}
+
+/* Guest visit uses the shared editorial tabs and full photographic composition. */
+#guest-experience .growth-visual figure img{height:auto;aspect-ratio:3/2;object-fit:contain}
+#guest-experience .growth-guide p{font-size:16px}
+#guest-experience .growth-key-points{font-size:17px;line-height:1.65}
+#guest-experience .concept-tabs button{font-size:clamp(19px,1.8vw,28px);min-height:80px}
+@media(max-width:800px){#guest-experience .concept-tabs button{min-height:66px}#guest-experience .growth-key-points{font-size:16px}}
+
+/* По просьбе Нади: навигация ближе к кадру. */
+#guest-experience > .concept-controls{margin-top:0}
+
+/* Фото определяет высоту своего окна: без боковых полей и внутренней рамки. */
+.growth-visual-section .growth-visual figure{padding:0;border:0;background:transparent}
+.growth-visual-section .growth-visual figure img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:cover;padding:0;border:0}
+.growth-program-points{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:800px){.growth-visual-section .growth-visual figure img{height:auto;max-height:none;object-fit:cover}}
+
+.growth-guide{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);max-width:940px;margin:38px 0 46px}.growth-guide img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain}.growth-guide strong{font:400 clamp(24px,2.4vw,34px)/1.3 var(--serif)}.growth-guide p{font-size:16px;line-height:1.8;max-width:44ch}.growth-program-reference{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:center;background:#faf8f3}.growth-program-reference img{width:100%;height:auto;max-height:480px;object-fit:contain}@media(max-width:800px){.growth-guide{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:20px}.growth-guide strong{font-size:21px}.growth-guide p{font-size:13px;line-height:1.7}.growth-program-reference{gap:8px}}@media(max-width:420px){.growth-guide{grid-template-columns:minmax(0,1fr)}.growth-guide img{width:min(62vw,250px)}.growth-guide p{font-size:15px}.growth-guide strong{font-size:25px}}
+
+.growth-visual-section .growth-program-reference img{max-height:480px;object-fit:contain}
+
+/* Плашка поясняет действие на фотографии, прямая правка Нади. */
+.growth-photo-stage{position:relative;isolation:isolate}
+.growth-photo-stage--overlay>img{min-height:520px;aspect-ratio:3/2;object-fit:cover}
+.growth-photo-stage>.growth-demo,.growth-photo-stage>.growth-program-card{position:absolute;z-index:1;left:24px;right:24px;bottom:24px;padding:20px 24px;background:rgba(250,248,243,.9);color:#28362d;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.6);gap:10px;max-height:calc(100% - 48px);overflow:auto}
+.growth-photo-stage .growth-demo>strong{font-size:clamp(23px,2vw,31px)}
+.growth-photo-stage .growth-program-points{gap:7px 16px;font-size:14px}
+.growth-photo-stage .growth-week,.growth-photo-stage .growth-times{gap:8px}
+.growth-photo-stage .growth-week span,.growth-photo-stage .growth-times span{padding:10px 8px}
+.growth-photo-stage .growth-demo-label{font-size:11px}
+.growth-photo-stage .growth-program-duration{font-size:13px}
+@media(max-width:800px){.growth-photo-stage--overlay>img{min-height:500px;aspect-ratio:4/5!important}.growth-photo-stage>.growth-demo,.growth-photo-stage>.growth-program-card{left:14px;right:14px;bottom:14px;padding:16px;max-height:calc(100% - 28px)}.growth-photo-stage .growth-program-points{font-size:13px}.growth-photo-stage .growth-demo>strong{font-size:25px}}

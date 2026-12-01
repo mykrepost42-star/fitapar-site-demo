@@ -1,0 +1,40 @@
+/* One product background across cards, combinations, thumbnails and enlarged views. */
+/* Надя 22.11.2026: плоский бежевый не премиальный – студийный фон: тёплый светло-серый, свет по центру, мягкая виньетка (ориентир Obliq). */
+:root{--product-background:#E8E4DE}
+[data-product-photo],
+.clothing-catalogue .catalogue-image,
+.clothing-catalogue .catalogue-photo-frame,
+.catalogue-dialog-photo-frame,
+.catalogue-gallery,
+.catalogue-gallery-stage,
+.catalogue-dialog-thumbs button,
+.catalogue-dialog-thumbs img,
+.catalogue-thumbnail,
+.catalogue-thumbnail img,
+.collection-frame,
+.bath-fan-main,
+.bath-fan-gallery img,
+.bath-fan-dialog-stage,
+.bath-fan-thumbs button,
+.bath-fan-dialog-thumbs button,
+.bath-fans-scale figure,
+.direction-product>img,
+.editorial-photo-link>img,
+.catalogue-headwear-sample-grid a,
+.catalogue-headwear-sample-grid img,
+.clothing-mosaic-tile--tall,
+.audience-card-media,
+.archive-story--home .archive-story-track a,
+.archive-story--clothing .archive-story-track a{background:var(--product-background)!important}
+[data-product-photo]{object-fit:contain!important}
+.audience-card-media img[data-product-photo]{object-fit:contain;object-position:50% 50%}
+.clothing-mosaic-tile--tall img[data-product-photo]{object-fit:contain;object-position:50% 100%}
+.product-photo-note{display:block;padding:10px 12px;font:400 12px/1.5 var(--sans,Arial,sans-serif);color:var(--muted);background:var(--product-background)}
+.product-photo-note a{display:inline-block;color:var(--gold-text)}
+#ramie-fabric-palette .fabric-sample-image{background:var(--product-background)!important}
+.archive-story--home .archive-story-track img,
+.archive-story--clothing .archive-story-track img{object-fit:contain}
+
+/* Студийный свет поверх кадра: мягкая виньетка к краям, как на съёмке в студии (Надя 22.11.2026, ориентир Obliq). */
+.clothing-catalogue .catalogue-photo-frame,.catalogue-headwear-sample-grid a,.bath-fan-main{position:relative}
+.clothing-catalogue .catalogue-photo-frame::after,.catalogue-headwear-sample-grid a::after,.bath-fan-main::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 30%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 45%,rgba(70,55,40,.10) 100%)}

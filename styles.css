@@ -1,0 +1,685 @@
+/* ФИТАpar · дизайн-система сайта, редакция 20.11.2026.
+   Направление «Банное издание»: светлая бумага, крупная фотография, Prata + Manrope,
+   золото – орнамент, хвоя – состояние действия. Заменяет прежние styles.css + brand-design.css.
+   Шрифты свои, лицензии SIL OFL в assets/fonts/. Порядок: токены → основа → каркас → компоненты → страницы. */
+
+@font-face{font-family:Prata;font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/prata-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Prata;font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/prata-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("assets/fonts/manrope-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("assets/fonts/manrope-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  /* Палитра владельца (AGENTS.md) + хвойный акцент из реальных тканей «Камуфляж», шалфей, веники. */
+  --paper:#FAF8F3;--paper-raised:#F4EFE5;--champagne:#EFE8DA;--moss:#E6E9DF;
+  --gold:#C8AF73;--gold-line:#9C8250;--gold-text:#7A6230;
+  --ink:#282828;--muted:#5E594F;--line:#DDD5C6;--pine:#2F3D33;
+  --accent:var(--gold-text); /* совместимость компонентов ИИ и событий */
+  --serif:Prata,Georgia,"Times New Roman",serif;--sans:Manrope,Arial,Helvetica,sans-serif;
+  /* Типографика: контраст масштабов вместо обилия весов. */
+  --fs-display:clamp(42px,6.2vw,92px);--fs-h2:clamp(32px,4vw,58px);--fs-h3:clamp(22px,1.9vw,28px);
+  --fs-lead:clamp(17px,1.25vw,19px);--fs-body:16px;--fs-small:14px;--fs-micro:12.5px;
+  /* Интервалы и ритм. */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:112px;
+  --section:clamp(40px,5vw,80px);--gutter:clamp(20px,4.4vw,64px);--max:1320px;
+  --ease:cubic-bezier(.2,.7,.2,1);--fast:160ms;--normal:260ms;
+}
+
+/* ---------- Основа ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.7 var(--sans);overflow-wrap:break-word;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+::selection{background:var(--champagne)}
+:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+.wrap{width:min(var(--max),calc(100% - 2 * var(--gutter)));margin-inline:auto}
+.skip{position:absolute;left:16px;top:-100px;z-index:30;background:var(--paper);padding:12px 16px;border:1px solid var(--gold-line)}
+.skip:focus{top:12px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Знак ФИТЫ: овал, пересечённый чертой (буква Ѳ). Единственный фирменный приём. ---------- */
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 13.5px/1.5 var(--sans);letter-spacing:.05em;color:var(--gold-text)}
+.eyebrow::before{content:"";flex:0 0 11px;width:11px;height:15px;border:1px solid var(--gold-line);border-radius:50%;background:linear-gradient(var(--gold-line),var(--gold-line)) center/100% 1px no-repeat}
+.fita{position:relative;isolation:isolate;margin:0}
+.fita::before{content:"";position:absolute;z-index:-1;left:-14%;right:-14%;top:50%;height:1px;background:var(--gold)}
+.fita>img,.fita>picture>img{width:100%;height:100%;object-fit:cover;clip-path:ellipse(50% 50% at 50% 50%)}
+
+/* ---------- Шапка ---------- */
+.site-header{border-bottom:1px solid var(--line);background:var(--paper)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:84px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.brand>img{width:64px;height:64px;flex:0 0 64px;object-fit:contain}
+.brand-meta{display:flex;flex-direction:column;min-width:0}
+.brand-name{font:400 26px/1 var(--serif);letter-spacing:.01em}
+.brand-caption{font-size:12px;line-height:1.4;color:var(--muted);margin-top:6px}
+.site-nav{display:flex;align-items:center;gap:clamp(14px,1.7vw,26px)}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;transition:color var(--fast),border-color var(--fast)}
+.site-nav a:hover{color:var(--pine);border-bottom-color:var(--gold)}
+.site-nav a[aria-current=page]{color:var(--pine);border-bottom-color:var(--pine)}
+.site-nav .nav-contact{padding:0 16px;margin-left:6px;border:1px solid var(--gold-line);font-weight:600}
+.site-nav .nav-contact:hover{background:var(--champagne);border-color:var(--pine)}
+.menu-toggle{display:none;min-height:44px;padding:8px 16px;border:1px solid var(--gold-line);background:var(--paper);font-size:14px;font-weight:600}
+.breadcrumbs{display:flex;gap:10px;flex-wrap:wrap;padding-top:var(--s3);font-size:13px;color:var(--muted)}
+.breadcrumbs a{text-decoration:none}.breadcrumbs a:hover{color:var(--pine);text-decoration:underline}
+
+/* ---------- Действия ---------- */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:54px;padding:14px 26px;border:1px solid var(--gold-line);border-radius:0;background:var(--champagne);color:var(--ink);font:600 15px/1.3 var(--sans);text-decoration:none;text-align:left;transition:background var(--fast),border-color var(--fast),color var(--fast),transform var(--fast) var(--ease)}
+.button:hover{background:#E8DFCB;border-color:var(--pine);color:var(--pine);transform:translateY(-1px)}
+.button:active{transform:none;background:#E2D7BF}
+.button .arrow{font-size:17px;color:var(--gold-text)}
+.button--quiet{background:var(--paper)}
+.text-link,.topic-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:15px;line-height:1.45;text-decoration:none;border-bottom:1px solid var(--gold);transition:color var(--fast),border-color var(--fast)}
+.text-link:hover,.topic-link:hover{color:var(--pine);border-bottom-color:var(--pine)}
+button.text-link,button.topic-link{padding:0;border:0;border-bottom:1px solid var(--gold);background:none}
+.status{display:inline-block;margin-top:var(--s3);padding:6px 12px;border:1px solid var(--gold-line);font-size:13px;color:var(--gold-text)}
+
+/* ---------- Первый экран страниц направлений ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:center;padding-block:clamp(40px,6vw,88px) clamp(48px,6vw,80px)}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(36px,5vw,76px);line-height:1.03;margin-block:var(--s3);overflow-wrap:normal}
+.hero .intro{font-size:var(--fs-lead);line-height:1.65;color:var(--muted);max-width:34em}
+.hero-photo{margin:0}
+.hero-photo img{width:100%;aspect-ratio:4/5;max-height:640px;object-fit:cover}
+.hero-photo figcaption,.source-caption{font-size:13px;line-height:1.6;color:var(--muted);margin-top:12px}
+.page-clothing .hero-photo img{aspect-ratio:3/4;max-height:720px;object-fit:contain;background:var(--paper)}
+.page-card .hero-photo img,.page-growth .hero-photo img,.page-spaces .hero-photo img,.page-ai .hero-photo img{aspect-ratio:4/3}
+.page-community .hero-photo img{aspect-ratio:3/2;object-fit:contain;background:var(--champagne)}
+.proof-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-block:1px solid var(--line);padding-block:18px;font-size:14px;color:var(--muted)}
+.proof-strip span::before{content:"Ѳ";font-family:var(--serif);color:var(--gold-text);margin-right:10px}
+.hero-brand-motto{font:400 clamp(22px,2.4vw,32px)/1.4 var(--serif);color:var(--gold-text);margin-top:var(--s3)}
+
+/* ---------- Главная: первый экран во всю ширину ---------- */
+.home-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);min-height:min(86vh,860px);border-bottom:1px solid var(--line)}
+.home-hero-copy{align-self:center;padding:clamp(40px,6vw,96px) clamp(24px,4vw,72px) clamp(40px,6vw,96px) max(var(--gutter),calc((100vw - var(--max)) / 2))}
+.home-hero h1{font-size:clamp(34px,4.3vw,66px);line-height:1.04;margin-block:var(--s3);overflow-wrap:normal;hyphens:manual}
+.home-hero .intro{font-size:var(--fs-lead);line-height:1.65;color:var(--muted);max-width:30em}
+.home-hero-photo{position:relative;margin:0;min-height:420px}
+.home-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center}
+.home-hero-photo figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:var(--paper);font-size:13px;color:var(--muted)}
+.home-hero .actions .button:first-child{min-width:min(100%,260px)}
+
+/* ---------- Разделы ---------- */
+.section{padding-block:var(--section);border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s3) var(--s5);margin-bottom:var(--s5)}
+.section-head>*{min-width:0}
+.section-head .eyebrow{align-self:start;padding-top:14px}
+.section-head h2,.split h2,.feature h2,.application-lead h2,.benefit-copy h2{font-size:var(--fs-h2);line-height:1.08}
+.section-intro{font-size:var(--fs-lead);line-height:1.65;color:var(--muted);max-width:40em;margin-top:var(--s3)}
+.section-foot{font-size:var(--fs-small);color:var(--muted);margin-top:var(--s4)}
+.number{font:400 17px/1 var(--serif);color:var(--gold-text);margin-bottom:var(--s2)}
+.clean-list{list-style:none;margin:0;padding:0;font-size:var(--fs-body);color:var(--muted)}
+.clean-list li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--line)}
+.clean-list li::before{content:"";position:absolute;left:0;top:21px;width:9px;height:12px;border:1px solid var(--gold-line);border-radius:50%}
+.clean-list a{color:var(--ink)}.clean-list a:hover{color:var(--pine)}
+
+/* ---------- Главная: четыре входа ---------- */
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--s3)}
+.path{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit}
+.path .fita{width:72%;aspect-ratio:3/4;margin:0 auto var(--s3)}
+.path .fita img{transition:transform var(--normal) var(--ease)}
+.path:hover .fita img{transform:scale(1.03)}
+.path-kicker{font-size:13px;letter-spacing:.06em;color:var(--gold-text)}
+.path h3{font-size:var(--fs-h3);line-height:1.2;margin:8px 0 12px}
+.path p{font-size:15px;line-height:1.7;color:var(--muted)}
+.path .path-go{margin-top:auto;padding-top:var(--s2);font-size:15px;font-weight:600;border-bottom:1px solid var(--gold);align-self:flex-start}
+.path:hover .path-go{color:var(--pine);border-color:var(--pine)}
+.path--business .path-kicker{color:var(--pine)}
+
+/* ---------- Главная: коллекция ---------- */
+.collection-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3);margin-bottom:var(--s5)}
+.collection-head h2{font-size:var(--fs-h2);line-height:1.06;margin-top:var(--s2)}
+.collection-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--s3)}
+.collection-item{min-width:0;text-decoration:none;color:inherit}
+.collection-item:first-child{grid-column:span 2;grid-row:span 2}
+.collection-frame{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--paper-raised)}
+.collection-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform var(--normal) var(--ease)}
+.collection-frame img[data-photo-framed]{inset:auto;left:var(--photo-left);top:var(--photo-top);width:var(--photo-width);height:var(--photo-height);max-width:none;object-fit:fill;clip-path:var(--photo-clip,none)}
+.collection-item:hover .collection-frame img{transform:scale(1.025)}
+.collection-copy{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:14px;border-top:1px solid var(--line);margin-top:14px}
+.collection-copy h3{font-size:clamp(19px,1.5vw,23px);line-height:1.25}
+.collection-item:first-child .collection-copy h3{font-size:clamp(24px,2.2vw,32px)}
+.collection-price{font-size:15px;font-weight:600;white-space:nowrap}
+.collection-price--ask{font-weight:400;color:var(--muted)}
+.collection-colors{display:flex;gap:6px;margin-top:10px}
+.collection-colors span{width:14px;height:14px;border-radius:50%;border:1px solid #28282830}
+.collection-note{font-size:var(--fs-small);color:var(--muted);margin-top:var(--s4);max-width:52em}
+
+/* ---------- Главная: сквозная идея «в хорошую баню возвращаются» (слова основателя) ---------- */
+/* Концепция ФИТАpar: цитата Нади и три главы. Фото в своих пропорциях, людей не обрезаем. */
+.home-idea-lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px) clamp(32px,6vw,96px);align-items:end}
+.home-idea-lead>.eyebrow{grid-column:1/-1}
+.home-idea h2{font-size:clamp(40px,4.6vw,72px);line-height:1.04;letter-spacing:-.02em}
+.home-idea-quote{margin:0;padding-left:clamp(18px,2vw,28px);border-left:2px solid var(--gold)}
+.home-idea-quote p{font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.45;color:var(--ink)}
+.home-idea-quote figcaption{margin-top:14px;font-size:var(--fs-small);color:var(--muted)}
+.home-idea-text{grid-column:2;font-size:var(--fs-lead);line-height:1.7;max-width:36em;color:var(--ink)}
+.idea-pillars{display:grid;gap:clamp(56px,8vw,120px);margin-top:clamp(56px,8vw,112px)}
+.idea-pillar{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.idea-pillar:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.idea-pillar:nth-child(even) .idea-pillar-media{order:2}
+.idea-pillar--portrait{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.idea-pillar--portrait:nth-child(even){grid-template-columns:minmax(0,6fr) minmax(0,4fr)}
+.idea-pillar-media{margin:0}
+.idea-pillar-media img{display:block;width:100%;height:auto}
+.idea-pillar--portrait .idea-pillar-media img{max-height:min(78vh,760px);width:auto;max-width:100%;margin-inline:auto}
+.idea-pillar-media figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.idea-pillar-n{font:500 13px/1 var(--sans);letter-spacing:.08em;color:var(--gold-text)}
+.idea-pillar h3{margin-top:14px;font:400 clamp(30px,3vw,46px)/1.12 var(--serif);letter-spacing:-.015em}
+.idea-pillar-verb{display:block;color:var(--pine)}
+.idea-pillar-copy>p:not(.idea-pillar-n):not(.idea-pillar-links){margin-top:20px;font-size:17px;line-height:1.7;max-width:34em;color:var(--ink)}
+.idea-pillar-links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px}
+.idea-pillar-links a{font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.idea-pillar-links a:hover,.idea-pillar-links a:focus-visible{color:var(--pine)}
+/* Заставка главы: крупный глагол, тонкая линия, одна строка. */
+/* Надя 22.11.2026: заставки глав одинаковые – полоса с фото одной высоты, слово одного размера. */
+.home-chapter{position:relative;margin-block:clamp(56px,7vw,104px) clamp(28px,3vw,44px);height:clamp(240px,30vw,400px);overflow:hidden;background:#3a3026;isolation:isolate}
+.home-chapter-media{position:absolute;inset:0;margin:0;z-index:-2}
+.home-chapter-media img{width:100%;height:100%;object-fit:cover}
+.home-chapter::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,19,14,.72) 0%,rgba(24,19,14,.35) 45%,rgba(24,19,14,0) 75%)}
+.home-chapter-copy{position:absolute;left:clamp(24px,4vw,64px);bottom:clamp(24px,3.4vw,48px);color:#FBF8F2}
+.home-chapter-n{margin:0 0 10px;font:500 13px/1 var(--sans);letter-spacing:.08em;color:#E9D9AE}
+.home-chapter-verb{margin:0;font:400 clamp(48px,6vw,88px)/1 var(--serif);letter-spacing:-.025em;color:#FFFDF8}
+.home-chapter-line{margin:12px 0 0;font-size:var(--fs-lead);line-height:1.5;color:#F3ECDF}
+@media (max-width:900px){
+  .home-idea-lead{grid-template-columns:minmax(0,1fr)}
+  .home-idea-text{grid-column:1}
+  .idea-pillar,.idea-pillar:nth-child(even),.idea-pillar--portrait,.idea-pillar--portrait:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .idea-pillar:nth-child(even) .idea-pillar-media{order:0}
+  .idea-pillar--portrait .idea-pillar-media img{max-height:70vh}
+}
+
+/* ---------- Главная: банная культура Кузбасса (реальные фото событий) ---------- */
+.culture-band{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--paper-raised);border-block:1px solid var(--line)}
+.culture-band figure{position:relative;margin:0;min-height:520px}
+.culture-band figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.culture-band figcaption{position:absolute;left:0;bottom:0;padding:8px 14px;background:var(--paper);font-size:13px;color:var(--muted)}
+.culture-copy{padding:clamp(32px,5vw,80px)}
+.culture-copy h2{font-size:var(--fs-h2);line-height:1.08;margin:var(--s3) 0}
+.culture-copy>p{color:var(--muted)}
+.culture-facts{margin:var(--s4) 0 0}
+.culture-facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s2);padding:14px 0;border-top:1px solid var(--line)}
+.culture-facts dt{font:400 18px/1.4 var(--serif);color:var(--gold-text)}
+.culture-facts dd{margin:0;font-size:15px;color:var(--muted)}
+
+/* ---------- Главная: направления как одна линия жизни бани; точки – знак ФИТЫ ---------- */
+.eco-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 var(--s3);position:relative}
+.eco-line::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--gold)}
+.eco-step{position:relative;min-width:0;padding-top:52px}
+.eco-mark{position:absolute;top:0;left:0;width:22px;height:30px;border:1px solid var(--gold-line);border-radius:50%;background:var(--paper) linear-gradient(var(--gold-line),var(--gold-line)) center/100% 1px no-repeat}
+.eco-step:hover .eco-mark{border-color:var(--pine);background-color:var(--moss)}
+.eco-n{font:400 15px/1 var(--serif);color:var(--gold-text);margin-bottom:10px}
+.eco-step h3{font-size:clamp(20px,1.6vw,24px);line-height:1.2;margin-bottom:12px}
+.eco-step h3 a{text-decoration:none;border-bottom:1px solid var(--gold)}
+.eco-step h3 a:hover{color:var(--pine);border-color:var(--pine)}
+.eco-step h3 a::after{content:"";position:absolute;inset:0}
+.eco-result{font-size:15px;line-height:1.65;color:var(--ink)}
+.eco-role{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.paths--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paths-more{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.paths-more li{border-bottom:1px solid var(--line)}
+.paths-more li+li{border-left:1px solid var(--line)}
+.paths-more a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;height:100%;padding:14px 18px;text-decoration:none;font-size:15px;line-height:1.4;transition:background var(--fast)}
+.paths-more a:hover{background:var(--champagne);color:var(--pine)}
+.paths-more a span{color:var(--gold-text)}
+
+/* ---------- Предложение комплексам (семантический цвет: «для бизнеса» = мох) ---------- */
+.complex-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding:clamp(28px,5vw,72px);background:var(--moss);border-left:2px solid var(--pine)}
+.complex-offer>*{min-width:0}
+.complex-offer h2{font-size:var(--fs-h2);line-height:1.08;margin:var(--s3) 0}
+.complex-offer .eyebrow{color:var(--pine)}
+.complex-offer p{color:var(--muted)}
+.complex-steps{list-style:none;counter-reset:step;margin:0;padding:0}
+.complex-steps li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--s2);padding:var(--s3) 0;border-top:1px solid #C9CFBF}
+.complex-steps li::before{content:counter(step,decimal-leading-zero);font:400 18px/1.3 var(--serif);color:var(--pine)}
+.complex-steps h3{font-size:var(--fs-h3);line-height:1.2;margin-bottom:6px}
+.complex-steps p{font-size:15px;line-height:1.7}
+
+/* ---------- Сценарии аудитории на страницах направлений ---------- */
+.audience-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.audience-split article{min-width:0;padding:var(--s4);background:var(--paper-raised);border-top:2px solid var(--gold)}
+.audience-split article:nth-child(2){background:var(--moss);border-top-color:var(--pine)}
+.audience-split h3{font-size:clamp(24px,2.2vw,32px);line-height:1.15;margin:var(--s2) 0}
+.audience-split p{color:var(--muted)}
+.audience-split .clean-list{margin-top:var(--s2)}
+.audience-split .clean-list li{border-color:#00000014}
+
+/* ---------- Доказательства на главной (кратко; архив – на странице бренда) ---------- */
+.proof-compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);margin-top:var(--s5)}
+.proof-compact .eyebrow{margin-bottom:var(--s3)}
+.proof-client>a{display:block}
+.proof-compact>*{min-width:0}
+.proof-clients{display:grid;gap:var(--s3)}
+.proof-client{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s2);align-items:center;padding-bottom:var(--s3);border-bottom:1px solid var(--line)}
+.proof-client img{width:120px;height:64px;object-fit:contain}
+.proof-client .client-logo--verba img,.client-logo--verba img{filter:brightness(.2)}
+.proof-client h3{font-size:22px;line-height:1.2}
+.proof-client p{font-size:14px;color:var(--muted)}
+.proof-awards{list-style:none;margin:var(--s3) 0 0;padding:0;font-size:15px}
+.proof-awards li{padding:10px 0;border-bottom:1px solid var(--line)}
+.proof-awards span{color:var(--gold-text);margin-right:10px;font-variant-numeric:tabular-nums}
+.proof-scope{font-size:14px;color:var(--muted);margin-top:var(--s3)}
+
+/* ---------- Основатель ---------- */
+.founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.founder>*{min-width:0}
+.founder-portrait{max-width:480px;width:100%;margin:0;justify-self:start}
+.founder-portrait picture{display:block}
+.founder-portrait img{display:block;width:100%;height:auto;object-fit:contain}
+.founder-copy{padding:clamp(24px,3.5vw,48px);background:var(--champagne)}
+.founder-copy h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;margin:var(--s2) 0 var(--s1)}
+.founder-role{font-size:14px;color:var(--gold-text);margin-bottom:var(--s3)}
+.founder-motto{font:600 14px/1.6 var(--sans);letter-spacing:.12em;color:var(--ink);margin-bottom:var(--s3)}
+.founder-copy p{color:var(--muted)}
+.founder-copy p+p{margin-top:var(--s2)}
+.founder-copy .actions{margin-top:var(--s3)}
+
+/* ---------- Общие блоки направлений ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.split>*{min-width:0}
+.split h2{margin-top:var(--s3)}
+.split p{color:var(--muted);margin-top:var(--s3)}
+.split .clean-list{align-self:center;padding:var(--s2) var(--s4);background:var(--paper-raised)}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.feature>*{min-width:0}
+.feature figure{margin:0}
+.feature img{width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover}
+.feature h2{margin-block:var(--s3)}
+.feature p{color:var(--muted)}.feature p+p{margin-top:var(--s2)}
+.feature .topic-link{margin-top:var(--s3)}
+.note{margin-block:var(--s5);padding:clamp(24px,3vw,40px);background:var(--champagne);border-left:2px solid var(--gold)}
+.note h3{font-size:clamp(24px,2.2vw,32px);line-height:1.2;margin-bottom:var(--s2)}
+.note p{color:var(--muted);max-width:52em}
+.note .topic-link{margin-top:var(--s2)}
+.process,.application-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.process article,.application-grid article{min-width:0;padding-top:var(--s3);border-top:1px solid var(--gold)}
+.process h3,.application-grid h3{font-size:var(--fs-h3);line-height:1.2;margin:var(--s2) 0 12px}
+.process p,.application-grid article>p:not(.number){color:var(--muted);font-size:15px}
+.application-lead{max-width:50em;margin-bottom:var(--s4)}
+.application-lead h2{margin-block:var(--s3)}
+.application-lead>p:not(.eyebrow){color:var(--muted);font-size:var(--fs-lead)}
+.directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.direction{display:flex;flex-direction:column;align-items:flex-start;padding:var(--s4) var(--s4) var(--s4) 0;border-bottom:1px solid var(--line)}
+.direction:nth-child(even){padding-left:var(--s4);border-left:1px solid var(--line)}
+.direction h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:var(--s2)}
+.direction p{color:var(--muted)}
+.direction-label{font-size:14px;color:var(--gold-text);margin-top:var(--s2)}
+.direction .topic-link{margin-top:auto;padding-top:var(--s3)}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5)}
+.role{padding-block:var(--s3);border-top:1px solid var(--line)}
+.role h3{font-size:var(--fs-h3);margin-bottom:12px}.role p{color:var(--muted)}
+.faq{max-width:900px;margin-left:auto}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{position:relative;display:flex;align-items:center;min-height:64px;padding:14px 48px 14px 0;font-size:17px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--gold-line);border-radius:50%;color:var(--gold-text);font:20px/1 var(--serif)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);padding-bottom:var(--s3);max-width:46em}
+
+/* Этапы со сценами-визуализациями */
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.journey article{min-width:0}
+.journey-scene-photo{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:var(--s2)}
+.journey-copy{border-top:1px solid var(--gold);padding-top:var(--s2)}
+.journey h3{font-size:var(--fs-h3);margin:8px 0}.journey p{font-size:15px;color:var(--muted)}
+
+/* Сценарии (вкладки) – используются на страницах, где нужен выбор задачи */
+.scenario-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:var(--s2)}
+.scenario-tab{min-height:56px;padding:14px 18px;text-align:left;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:15px}
+.scenario-tab:hover{background:var(--champagne)}
+.scenario-tab[aria-selected=true]{border-color:var(--pine);color:var(--ink);background:var(--champagne)}
+.scenario-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s5);padding:var(--s5);background:var(--paper-raised);border:1px solid var(--line)}
+.scenario-panel h3{font-size:clamp(26px,2.4vw,34px);line-height:1.2}.scenario-panel p{color:var(--muted);margin-top:var(--s2)}
+.scenario-choice-links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);margin-top:var(--s3)}
+.scenario-related{margin-top:var(--s2)}
+
+/* История бренда (страница «О бренде») */
+.brand-philosophy{font:400 clamp(22px,2.4vw,32px)/1.45 var(--serif);max-width:28em;margin-bottom:var(--s5)}
+.brand-chapters{display:grid;gap:var(--s6)}
+.brand-chapter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center;scroll-margin-top:24px}
+.brand-chapter:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.brand-chapter:nth-child(even) .chapter-visual{order:2}
+.chapter-visual{margin:0;min-width:0}
+.chapter-visual img{width:100%;aspect-ratio:4/5;max-height:520px;object-fit:cover;background:var(--champagne)}
+.chapter-visual figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.chapter-copy{min-width:0}
+.chapter-copy h2{font-size:clamp(40px,5vw,72px);line-height:1.02;margin-block:var(--s3)}
+.chapter-copy>p{color:var(--muted)}.chapter-copy>p+p{margin-top:var(--s2)}
+.chapter-copy>p.eyebrow{color:var(--gold-text)}
+.chapter-detail{margin-top:var(--s3);padding:var(--s3);background:var(--champagne);border-left:2px solid var(--gold);color:var(--ink)!important}
+.credibility-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:var(--s3);font-size:14px}
+.credibility-links a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border-bottom:1px solid var(--line)}
+.credibility-links a:hover{color:var(--pine);border-color:var(--pine)}
+
+/* ---------- Обращение и формы ---------- */
+.contact-section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start;margin-block:var(--section);padding:clamp(24px,4.5vw,64px);background:var(--champagne)}
+.contact-section>*{min-width:0}
+.contact-section h2{font-size:clamp(32px,3.6vw,52px);line-height:1.08;margin-block:var(--s3)}
+.contact-section p{color:var(--muted)}
+.contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:var(--s3)}
+.contact-links a{min-height:44px;display:inline-flex;align-items:center}
+.contact-links .phone{font:400 clamp(24px,2.4vw,30px)/1.2 var(--serif);text-decoration:none}
+.contact-links .phone:hover{color:var(--pine)}
+.contact-hint{font-size:14px!important;margin-top:var(--s3)}
+.brief-form,.quote-calculator{display:grid;gap:18px}
+.brief-form label,.quote-calculator label,.field-label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.brief-form input,.brief-form select,.brief-form textarea,.quote-calculator input,.quote-calculator select,.quote-calculator textarea{display:block;width:100%;min-width:0;min-height:50px;padding:12px 14px;border:1px solid #B9AD98;border-radius:0;background:var(--paper);font-size:16px;line-height:1.5;transition:border-color var(--fast)}
+.brief-form :is(input,select,textarea):hover,.quote-calculator :is(input,select,textarea):hover{border-color:var(--gold-line)}
+.brief-form :is(input,select,textarea):focus-visible,.quote-calculator :is(input,select,textarea):focus-visible{border-color:var(--pine);outline-offset:0}
+.brief-form textarea,.quote-calculator textarea{resize:vertical;min-height:120px}
+.brief-form .button{justify-self:start}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.brief-output{padding-top:var(--s2);border-top:1px solid #C8BCA5}
+.brief-output textarea{min-height:190px}
+.form-status{font-size:14px!important;min-height:22px;color:var(--pine)!important}
+.calculator-section{padding-block:var(--section)}
+.quote-calculator{padding:clamp(20px,3vw,36px);background:var(--paper-raised);border:1px solid var(--line)}
+.calculator-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.calculator-fields>*,.calculator-result,.calculator-actions{min-width:0}
+.calculator-result{padding:var(--s3);background:var(--paper);border-left:2px solid var(--gold)}
+.calculator-result textarea{min-height:200px}
+.calculator-note{font-size:14px;color:var(--muted)}
+.calculator-actions{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center}
+:is(.gallery-details,.calculator-disclosure){margin-top:var(--s3);border-top:1px solid var(--line)}
+:is(.gallery-details,.calculator-disclosure,.catalogue-purchase-details,.catalogue-fabric-preview,.catalogue-fallback)>summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:52px;padding-block:12px;list-style:none;cursor:pointer;font-size:15px;color:var(--ink)}
+:is(.gallery-details,.calculator-disclosure,.catalogue-purchase-details,.catalogue-fabric-preview,.catalogue-fallback)>summary::-webkit-details-marker{display:none}
+:is(.gallery-details,.calculator-disclosure,.catalogue-purchase-details,.catalogue-fabric-preview,.catalogue-fallback)>summary::after{content:"+";display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid var(--gold-line);border-radius:50%;color:var(--gold-text);font:20px/1 var(--serif)}
+:is(.gallery-details,.calculator-disclosure,.catalogue-purchase-details,.catalogue-fabric-preview,.catalogue-fallback)[open]>summary::after{content:"−"}
+.calculator-disclosure>summary{font-weight:600}
+.calculator-disclosure[open]>.quote-calculator{margin-top:10px}
+
+/* ---------- Подвал ---------- */
+.site-footer{border-top:1px solid var(--line);padding-block:var(--s4)}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:14px;color:var(--muted)}
+.footer-inner a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.footer-inner a:hover{color:var(--pine);text-decoration:underline}
+.footer-inner span{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width:1180px){
+  .header-inner{flex-wrap:wrap;gap:8px 16px}
+  .menu-toggle{display:inline-flex;align-items:center}
+  /* Closed from first paint; the header's noscript rule restores all links without JavaScript. */
+  .site-nav{display:none;width:100%;order:3;flex-wrap:wrap;gap:0 24px;padding-block:8px 12px;border-top:1px solid var(--line)}
+  .site-nav[data-enhanced=true]{display:none}
+  .site-nav[data-enhanced=true][data-open=true]{display:flex}
+  .site-nav .nav-contact{margin-left:0}
+  .paths:not(.paths--three){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collection-rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .collection-item:first-child{grid-column:span 1;grid-row:span 1}
+}
+@media (max-width:1000px){
+  .home-hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .home-hero-photo{order:-1;min-height:0;aspect-ratio:16/10}
+  .home-hero-copy{padding:var(--s4) var(--gutter) var(--s5)}
+  .section-head{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .section-head .eyebrow{padding-top:0}
+  .culture-band,.complex-offer,.proof-compact{grid-template-columns:minmax(0,1fr)}
+  .culture-band figure{min-height:0;aspect-ratio:3/2}
+  .eco-line{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s3)}
+  .eco-line::before{display:none}
+  .eco-step{padding-top:42px;border-top:1px solid var(--gold)}
+  .eco-mark{top:-16px}
+  .paths-more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paths-more li:nth-child(3){border-left:0}
+  .calculator-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .hero,.split,.feature,.founder,.contact-section,.audience-split,.scenario-panel,.brand-chapter,.brand-chapter:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .brand-chapter:nth-child(even) .chapter-visual{order:0}
+  .hero{gap:var(--s4)}
+  .hero-photo img{aspect-ratio:4/3;max-height:none}
+  .page-clothing .hero-photo img{aspect-ratio:4/5;max-height:70vh}
+  .process,.application-grid,.roles,.directions{grid-template-columns:minmax(0,1fr)}
+  .direction,.direction:nth-child(even){padding:var(--s3) 0;border-left:0}
+  .collection-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) 14px}
+  .collection-copy{flex-direction:column;gap:4px}
+  .founder-portrait{max-width:400px}
+  .form-row{grid-template-columns:minmax(0,1fr)}
+  .scenario-tabs{grid-template-columns:minmax(0,1fr)}
+  .culture-facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .eco-line{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .paths--three{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .header-inner{min-height:68px}
+  .brand>img{width:48px;height:48px;flex-basis:48px}
+  .brand-name{font-size:22px}
+  .brand-caption{display:none}
+  .home-hero-photo{aspect-ratio:16/9}
+  .home-hero-photo figcaption{font-size:12px;padding:6px 10px}
+  .home-hero-copy{padding-top:var(--s3)}
+  .home-hero .intro{font-size:16px}
+  .home-hero h1{margin-block:var(--s2)}
+  .home-hero .actions,.hero .actions{flex-direction:column;align-items:stretch}
+  .home-hero .actions .button,.hero .actions .button{width:100%;justify-content:space-between}
+  .home-hero .actions .text-link,.hero .actions .text-link{align-self:flex-start}
+  .paths{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .paths-more{grid-template-columns:minmax(0,1fr)}
+  .paths-more li+li{border-left:0}
+  .path{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:var(--s2);align-items:start}
+  .path .fita{width:96px;margin:0;grid-row:span 4}
+  .path .fita::before{left:-10%;right:-10%}
+  .collection-head{flex-direction:column;align-items:flex-start}
+  .proof-client{grid-template-columns:96px minmax(0,1fr)}
+  .proof-client img{width:96px}
+  .calculator-fields{grid-template-columns:minmax(0,1fr)}
+  .brief-form .button,.calculator-actions .button{width:100%}
+  .contact-section{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
+  .complex-offer{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
+  .faq summary{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .button:hover,.path:hover .fita img,.collection-item:hover .collection-frame img{transform:none}
+}
+/* 21.11.2026: с пунктом «Новости» меню стало длиннее – логотип и подпись не переносим. */
+.brand{flex-shrink:0}.brand-name,.brand-caption{white-space:nowrap}
+@media (max-width:1440px){.site-nav{gap:clamp(10px,1.1vw,18px)}.brand-caption{display:none}}
+/* 21.11.2026: галереи из своих съёмок (магазин ФИТАpar, 2022). */
+.photo-story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px}
+.photo-story-grid figure{margin:0;overflow:hidden;border-radius:4px;min-height:0}
+.photo-story-grid img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .6s var(--ease)}
+.photo-story-grid figure:first-child{grid-column:span 2;grid-row:span 2}
+.photo-story-grid figure:first-child img{aspect-ratio:auto}
+.photo-story-grid figure:hover img{transform:scale(1.03)}
+#our-finish .photo-story-grid figure:last-child{grid-column:span 2}
+#our-finish .photo-story-grid figure:last-child img{aspect-ratio:3/2}
+@media (max-width:760px){.photo-story-grid{grid-template-columns:1fr 1fr}.photo-story-grid figure:first-child{grid-column:1/-1;grid-row:auto}.photo-story-grid figure:first-child img{aspect-ratio:4/5}#our-finish .photo-story-grid figure:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.photo-story-grid img{transition:none}}
+
+/* Движение (21.11.2026): описание эффектов — в motion.js. */
+.hero-full picture{display:block;transform:translate3d(0,var(--hero-shift,0px),0) scale(1.06);transform-origin:50% 40%}
+.hero-full.is-moving picture{animation:hero-settle 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hero-settle{from{transform:translate3d(0,0,0) scale(1.12)}to{transform:translate3d(0,0,0) scale(1.06)}}
+.rise-ready [data-rise]>*{opacity:0;transform:translate3d(0,56px,0) scale(.96);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rise-delay,0ms)}
+.rise-ready [data-rise].is-risen>*{opacity:1;transform:none}
+.rise-ready [data-rise].is-risen>*:nth-child(2){transform:translate3d(0,-14px,0)}
+.photo-strip{position:relative}
+.photo-strip-track{display:grid;grid-auto-flow:column;grid-auto-columns:38%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:10px}
+.photo-strip-track figure{margin:0;scroll-snap-align:start;overflow:hidden;border-radius:6px}
+.photo-strip-track img{display:block;width:100%;height:clamp(360px,42vw,620px);object-fit:cover}
+.photo-strip-controls{display:none;align-items:center;gap:12px;margin-top:16px}
+.photo-strip.is-ready .photo-strip-controls{display:flex}
+.photo-strip-controls button{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;background:var(--paper);font-size:18px;color:var(--ink);cursor:pointer;transition:background .2s}
+.photo-strip-controls button:hover:not(:disabled){background:var(--champagne)}
+.photo-strip-controls button:disabled{opacity:.35;cursor:default}
+.photo-strip-controls button:focus-visible,.photo-strip-track:focus-visible{outline:2px solid #786030;outline-offset:3px}
+.photo-strip-count{font-size:14px;color:var(--muted);min-width:4em}
+@media (max-width:760px){.photo-strip-track{grid-auto-columns:82%}.photo-strip-track img{height:auto;aspect-ratio:3/4}}
+@media (prefers-reduced-motion:reduce){.hero-full picture{transform:none!important;animation:none!important}}
+.hero-full{overflow:hidden}
+.page-growth .hero h1{font-size:clamp(38px,4.2vw,62px);line-height:1.08}
+
+/* Надя 22.11.2026: «Каждую модель проверяем на себе» – одно большое фото и две детали рядом. */
+#wear-founder .photo-story-grid{grid-template-columns:3fr 2fr;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:14px;max-height:min(86vh,820px)}
+#wear-founder .photo-story-grid figure:first-child{grid-column:1;grid-row:1/3}
+#wear-founder .photo-story-grid figure:first-child img{aspect-ratio:auto;height:100%;object-position:50% 30%}
+#wear-founder .photo-story-grid figure:not(:first-child) img{aspect-ratio:auto;height:100%}
+@media (max-width:760px){#wear-founder .photo-story-grid{grid-template-columns:1fr 1fr;max-height:none;grid-template-rows:none}#wear-founder .photo-story-grid figure:first-child{grid-column:1/-1;grid-row:auto}#wear-founder .photo-story-grid figure:first-child img{aspect-ratio:4/5}#wear-founder .photo-story-grid figure:not(:first-child) img{aspect-ratio:1}}
+
+/* Кому мы полезны: четыре карточки задачи. */
+.audience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.audience-card-link{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:var(--paper-raised);border:1px solid var(--line);transition:border-color .2s ease,transform .3s var(--ease)}
+.audience-card-link:hover{border-color:var(--gold);transform:translateY(-3px)}
+.audience-card-media{margin:0}
+.audience-card-image{aspect-ratio:4/3;overflow:hidden}
+.audience-card-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.audience-card-image--full img{object-fit:contain;object-position:50% 50%}
+.audience-card-media figcaption{min-height:calc(3em + 20px);padding:10px 14px;border-top:1px solid var(--line);font:400 12px/1.5 var(--sans);text-transform:none;color:var(--muted)}
+.audience-card-copy{display:flex;flex-direction:column;gap:12px;padding:20px 20px 22px;flex:1}
+.audience-card-copy h3{font:400 clamp(22px,1.8vw,27px)/1.2 var(--serif)}
+.audience-card-copy p{margin:0;font-size:15px;line-height:1.6}
+.audience-card-copy p span{display:block;font:600 12px/1.4 var(--sans);letter-spacing:.06em;color:var(--gold-text);margin-bottom:4px}
+.audience-pain{color:var(--muted)}
+.audience-step{margin-top:auto!important;padding-top:8px;font-weight:600;color:var(--pine)}
+@media (max-width:1100px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.audience-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.audience-card-link{transition:none}.audience-card-link:hover{transform:none}}
+/* Надя 22.11.2026: портреты команды на главной компактнее, как раньше. */
+/* Правка Нади 23.11.2026: фото команды меньше и по центру */
+#home-team .team-story-people{max-width:880px;margin-inline:auto}#home-team .team-story-chapter{width:100%;max-width:340px;justify-self:center}#home-team .team-story-photo{max-width:none}#home-team .team-story-copy h3{font-size:clamp(28px,2.6vw,40px)}#home-team .team-story-architecture,#home-team .team-story-specialists,#home-team .team-story-actions{max-width:880px;margin-inline:auto}
+
+/* Надя 22.11.2026: карточки задач коротко – кому, ценность, три пункта, кнопка. */
+.audience-who{font:600 12px/1.4 var(--sans)!important;letter-spacing:.06em;text-transform:none;color:var(--gold-text)}
+.audience-points{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.audience-points li{position:relative;padding-left:16px;font-size:15px;line-height:1.45}
+.audience-points li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* Надя 22.11.2026: текст на полосах глав чётче – плотнее затемнение, тень, ценность и кнопка. */
+.home-chapter{height:clamp(300px,34vw,440px)}
+.home-chapter::after{background:linear-gradient(90deg,rgba(20,16,12,.86) 0%,rgba(20,16,12,.62) 42%,rgba(20,16,12,.12) 78%,rgba(20,16,12,0) 100%)}
+.home-chapter-copy{max-width:min(620px,70%)}
+.home-chapter-verb,.home-chapter-line{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.home-chapter-line{font-size:clamp(17px,1.4vw,20px);color:#FFFDF8}
+.home-chapter-cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 18px;background:#FAF8F3;color:var(--ink);border:1px solid var(--gold);font-weight:600;text-decoration:none}
+.home-chapter-cta:hover{background:#fff}
+@media(max-width:760px){.home-chapter-copy{max-width:none;right:20px}}
+
+/* Правка Нади 23.11.2026: на компьютере заставки глав — прежняя небольшая плашка поверх фото (премиальнее).
+   На телефоне текст под фото, чтобы не лежал на лицах. Слова в заголовке не переносим по слогам. */
+.home-chapter-verb{hyphens:manual;overflow-wrap:normal;word-break:normal}
+@media(max-width:760px){
+  .home-chapter{height:auto;display:flex;flex-direction:column;background:#1f1913}
+  .home-chapter::after{display:none}
+  .home-chapter-media{position:relative;inset:auto;aspect-ratio:16/10;z-index:auto}
+  .home-chapter-copy{position:relative;left:auto;right:auto;bottom:auto;max-width:none;padding:24px 20px 28px}
+  .home-chapter-verb{font-size:clamp(34px,10vw,48px);text-shadow:none}
+  .home-chapter-line{text-shadow:none}
+}
+
+/* Правка Нади 23.11.2026: три фото «Создаём / Творим / Приумножаем» одного размера — одна пропорция 4:5, одна колонка. */
+@media(min-width:901px){
+  .idea-pillar,.idea-pillar--portrait{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+  .idea-pillar:nth-child(even),.idea-pillar--portrait:nth-child(even){grid-template-columns:minmax(0,6fr) minmax(0,4fr)}
+}
+.idea-pillar-media img,.idea-pillar--portrait .idea-pillar-media img{width:100%;max-width:440px;height:auto;max-height:none;aspect-ratio:4/5;object-fit:cover;margin-inline:auto}
+
+/* Правка Нади 23.11.2026: рассказ главы под заставкой вместо отдельных карточек 01–03 */
+.home-chapter{margin-bottom:0}
+.home-chapter-story{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,4vw,64px);align-items:start;padding:clamp(24px,3vw,40px) clamp(24px,4vw,64px) clamp(36px,4vw,56px);border-bottom:1px solid var(--line);margin-bottom:clamp(28px,3vw,44px)}
+.home-chapter-story-title{margin:0;font:400 clamp(26px,2.4vw,38px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--pine)}
+.home-chapter-story-copy>p:first-child{margin:0;font-size:17px;line-height:1.7;max-width:40em;color:var(--ink)}
+.home-chapter-story .idea-pillar-links{margin-top:18px}
+@media(max-width:760px){.home-chapter-story{grid-template-columns:1fr;padding:20px 20px 32px}}
+
+/* Правка Нади 23.11.2026: меньше пустого места между блоками — сайт плотнее и выразительнее. */
+.home-chapter{margin-top:clamp(28px,3.5vw,56px)}
+.home-idea-lead{align-items:start}
+
+/* Этапы на главной картинкой (правка Нади 23.11.2026) */
+.business-stages{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.business-stages figure{margin:0 0 16px;aspect-ratio:4/3;overflow:hidden;background:var(--paper-raised)}
+.business-stages figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.business-stages li:hover figure img{transform:scale(1.03)}
+.business-stages .number{font:500 13px/1 var(--sans);letter-spacing:.08em;color:var(--gold-text)}
+.business-stages h3{margin:8px 0 6px;font:400 clamp(24px,2vw,32px)/1.15 var(--serif)}
+.business-stages p{margin:0;color:var(--ink);line-height:1.6;max-width:34em}
+@media(max-width:760px){.business-stages{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.business-stages li:hover figure img{transform:none}}
+
+/* Баня 40 м²: четыре вида в один ряд (правка 23.11.2026) */
+/* Правка Нади 23.11.2026 (вечер): команда на главной как 21.11 — фото и текст рядом, оба на одном уровне */
+#home-team .home-team-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);align-items:start;margin-top:clamp(28px,3vw,44px)}
+#home-team .home-team-person{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(18px,2vw,28px);align-items:start;padding-top:16px;border-top:1px solid var(--gold-line)}
+#home-team .home-team-photo{margin:0}
+#home-team .home-team-photo img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+#home-team .home-team-photo figcaption{display:none}
+#home-team .home-team-copy h3{margin:0 0 10px;font-size:clamp(24px,2vw,30px);line-height:1.15}
+#home-team .home-team-role{margin:0 0 12px;font-size:var(--fs-small);font-weight:600;color:var(--gold-text)}
+#home-team .home-team-copy p:last-child{margin:0;color:var(--muted)}
+#home-team .home-team-more{margin:clamp(20px,2.4vw,32px) 0 0;color:var(--muted)}
+#home-team .home-team-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px 32px;margin-top:20px}
+@media (max-width:900px){#home-team .home-team-people{grid-template-columns:1fr}}
+@media (max-width:520px){#home-team .home-team-person{grid-template-columns:minmax(0,140px) minmax(0,1fr)}}
+/* Правка Нади 23.11.2026: частые вопросы на главной — компактная лента, вопросы листаются, ответ по нажатию */
+.faq-strip{padding-block:clamp(24px,3vw,40px)}
+.faq-strip-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
+.faq-strip-head h2{margin:0;font-size:clamp(26px,2.4vw,36px);line-height:1.1}
+.faq-strip-head p{margin:0;font-size:var(--fs-small);color:var(--muted)}
+.faq-strip-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.faq-strip-track::-webkit-scrollbar{display:none}
+.faq-card{scroll-snap-align:start;background:var(--paper-raised);border:1px solid var(--line);border-top:2px solid var(--gold-line);padding:18px 20px;min-height:120px;transition:border-color .2s}
+.faq-card:hover{border-color:var(--gold-line)}
+.faq-card summary{position:relative;list-style:none;cursor:pointer;padding-right:36px;font-size:17px;line-height:1.35}
+.faq-card summary::-webkit-details-marker{display:none}
+.faq-card summary::after{content:"+";position:absolute;right:0;top:0;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--gold-line);border-radius:50%;color:var(--gold-text);font:18px/1 var(--serif)}
+.faq-card[open] summary::after{content:"−"}
+.faq-card p{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+@media (max-width:900px){.faq-strip-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.faq-strip-track{grid-template-columns:1fr}}
+
+/* Правка Нади 23.11.2026: «Баня снаружи» подписана на большом фото, без дубля в миниатюрах */
+.bc-reference-main{position:relative}
+.bc-reference-main .bc-reference-label{position:absolute;left:16px;top:16px;padding:6px 12px;background:rgba(250,248,243,.86);font:500 14px/1.3 var(--sans);font-style:normal;color:var(--ink,#14100D)}
+.bc-reference-details{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Правка Нади 23.11.2026: «Жогово» на главной — одна новость строкой */
+.home-news-card{padding-block:clamp(24px,3vw,40px)}
+.home-news-link{display:grid;grid-template-columns:minmax(160px,260px) minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:center;padding:16px;border:1px solid var(--line);background:var(--paper-raised);color:inherit;text-decoration:none;transition:border-color .2s}
+.home-news-link:hover,.home-news-link:focus-visible{border-color:var(--gold-line)}
+.home-news-link img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.home-news-copy .eyebrow{margin-bottom:8px}
+.home-news-copy h2{margin:0 0 8px;font-size:clamp(24px,2.4vw,36px);line-height:1.12}
+.home-news-copy p:last-child{margin:0;color:var(--muted)}
+.home-news-more{font-size:15px;white-space:nowrap;border-bottom:1px solid var(--gold-line);padding-bottom:4px}
+@media (max-width:760px){.home-news-link{grid-template-columns:1fr}.home-news-more{justify-self:start}}
+.page-home .faq-strip{border-bottom:0}
+/* Частые вопросы перед формой, над ними узкая полоса леса */
+.faq-forest{height:clamp(90px,11vw,170px);margin-bottom:clamp(20px,2.4vw,32px);background:url("assets/concepts/forest-band-2026-11-23/forest-band-2400.webp") center 45%/cover no-repeat}
+/* Прежняя фотография без вуали и отдельных подложек: текст и форма поверх снимка. */
+.contact-section.contact-section--photo{position:relative;width:100vw;max-width:none;margin-inline:calc(50% - 50vw);padding-block:clamp(40px,5vw,80px);padding-inline:max(var(--gutter),calc((100vw - var(--max))/2));isolation:isolate;background:var(--paper)}
+.contact-section.contact-section--photo>.contact-copy{padding:clamp(20px,2.2vw,30px);background:rgba(250,248,243,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.contact-section.contact-section--photo>.contact-copy>p{color:var(--ink)}
+.contact-section.contact-section--photo .brief-form :is(input,select,textarea){background:rgba(250,248,243,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:var(--ink)}
+.contact-section.contact-section--photo .brief-form :is(input,textarea)::placeholder{color:var(--ink);opacity:1}
+
+/* Главная: заголовок команды слева, описание справа; размеры шрифтов сохраняются. */
+#home-team .home-team-head{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(24px,4vw,48px)}
+#home-team .home-team-head .section-intro{margin:0}
+@media(max-width:900px){#home-team .home-team-head{grid-template-columns:1fr;gap:var(--s3)}}
+
+/* Общая иерархия заголовков, как в блоке ИИ. */
+.home-section-heading{margin-bottom:var(--s4)}
+.home-section-heading h2{font:400 clamp(32px,3.4vw,52px)/1.08 var(--serif);letter-spacing:-.01em;margin:16px 0 0}
+#home-team .home-section-heading{margin-bottom:0}
+#home-team .home-section-heading h2{font-size:var(--fs-h2)}
+.home-section-heading .eyebrow{padding-top:0}
+
+.contact-section.contact-section--photo .brief-form label{display:table;padding:2px 7px;color:var(--ink);background:rgba(250,248,243,.78)}
+
+.contact-section.contact-section--photo .contact-background{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.contact-section.contact-section--photo .contact-background img{width:100%;height:100%;object-fit:cover;object-position:center 55%}.contact-section.contact-section--photo .contact-background::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,29,24,.2),rgba(32,29,24,.08))}
+
+p{text-wrap:wrap}
+
+.back-to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:22px;z-index:35;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--gold-line,#a38d5d);background:rgba(250,248,243,.96);color:var(--ink,#28352e);font:500 12px/1.4 var(--sans,Arial,sans-serif);box-shadow:0 3px 16px #14241a12;cursor:pointer;min-height:42px}
+.back-to-top[hidden]{display:none}.back-to-top>span:first-child{font-size:22px}.back-to-top:focus-visible{outline:2px solid var(--forest,#314b3b);outline-offset:4px}
+@media(max-width:500px){.back-to-top{padding:7px 11px;right:14px}.back-to-top-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

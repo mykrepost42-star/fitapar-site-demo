@@ -1,0 +1,39 @@
+.business-diagnostic{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--line,#d8d1c4)}
+.business-diagnostic-heading{max-width:780px;margin-bottom:32px}.business-diagnostic-heading h2{font:400 clamp(32px,4vw,56px)/1.2 var(--serif,Prata,serif);margin:12px 0 20px}.business-diagnostic-heading>p:last-child{max-width:65ch;font-size:17px;line-height:1.65;color:var(--muted,#655f55)}
+.business-diagnostic-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}.business-diagnostic-question{min-width:0}.business-diagnostic-question>label{display:block;font-size:16px;line-height:1.5;font-weight:600;margin-bottom:10px}.business-diagnostic-question select{display:block;width:100%;max-width:100%;min-height:48px;padding:11px 36px 11px 14px;border:1px solid var(--line,#d8d1c4);border-radius:0;color:var(--ink,#282828);background-color:var(--paper,#FAF8F3);font:400 15px/1.5 var(--sans,Manrope,sans-serif)}
+.business-diagnostic-question select:focus-visible,.business-diagnostic textarea:focus-visible{outline:2px solid var(--pine,#35533f);outline-offset:3px}.business-diagnostic-question select[aria-invalid=true]{border-color:#8c3f31}.business-diagnostic-error{font-size:14px;line-height:1.5;color:#8c3f31;margin:8px 0 0}.business-diagnostic-form-end{grid-column:1/-1;margin-top:6px}.business-diagnostic-note{font-size:14px;line-height:1.65;color:var(--muted,#655f55);max-width:78ch;margin:16px 0}.business-diagnostic [role=status]{font-size:15px;line-height:1.6;max-width:75ch;margin:14px 0 0}.business-diagnostic [role=status]:empty{display:none}
+.business-diagnostic-result{margin-top:36px;padding:28px clamp(20px,3vw,40px);background:var(--paper-raised,#f0eee7);border-block:1px solid var(--line,#d8d1c4)}.business-diagnostic-result>h3{font:400 clamp(26px,3vw,38px)/1.25 var(--serif,Prata,serif);margin:12px 0 18px}.business-diagnostic-result>p:not(.eyebrow){max-width:78ch}.business-diagnostic-result ol{margin:26px 0;padding-left:24px;display:grid;gap:20px}.business-diagnostic-result h4{font:600 17px/1.5 var(--sans,Manrope,sans-serif);margin:0 0 7px}.business-diagnostic-result li>p{font-size:16px;line-height:1.65;max-width:72ch;margin:0;color:var(--muted,#655f55)}.business-diagnostic-next{font-size:16px;line-height:1.7}.business-diagnostic-result details{margin:24px 0}.business-diagnostic-result summary{cursor:pointer;font-size:15px}.business-diagnostic textarea{display:block;width:100%;margin-top:14px;padding:14px;border:1px solid var(--line,#d8d1c4);background:var(--paper,#FAF8F3);color:var(--ink,#282828);font:400 14px/1.65 var(--sans,Manrope,sans-serif);resize:vertical}.business-diagnostic [hidden]{display:none!important}.business-diagnostic .button{background:var(--paper,#FAF8F3);border:1px solid var(--gold,#C8AF73);color:var(--ink,#282828)}
+@media(max-width:760px){.business-diagnostic-form{grid-template-columns:1fr;gap:22px}.business-diagnostic-heading h2{font-size:clamp(30px,8.5vw,42px)}.business-diagnostic-heading>p:last-child{font-size:16px}.business-diagnostic-question select{font-size:16px}.business-diagnostic-result{padding-inline:20px}.business-diagnostic .button{white-space:normal;text-align:left;line-height:1.5}.business-diagnostic-result ol{padding-left:20px}}
+
+/* Правка Нади 24.11.2026: слева заголовок и картинка, справа описание и вопросы по одному. */
+.business-diagnostic-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.business-diagnostic-heading h2{margin-bottom:18px}
+.business-diagnostic-illustration{margin:0}
+.business-diagnostic-illustration img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.business-diagnostic-intro{margin:0 0 20px;font-size:16px;line-height:1.6;color:var(--muted)}
+.bd-stepper{display:flex;align-items:center;gap:12px;margin-bottom:16px;font:400 13px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--gold-text)}
+.bd-stepper[hidden]{display:none}
+.bd-stepper span{flex:1}
+.bd-stepper button{width:40px;height:40px;border:1px solid var(--gold-line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.bd-stepper button:focus-visible{outline:2px solid var(--pine,#31483E);outline-offset:3px}
+.business-diagnostic.is-stepped .business-diagnostic-form{display:block}
+.business-diagnostic.is-stepped .business-diagnostic-question{display:none}
+.business-diagnostic.is-stepped .business-diagnostic-question.is-current{display:block;animation:bd-in .35s ease}
+.business-diagnostic.is-stepped .business-diagnostic-question label{font:400 clamp(22px,2vw,30px)/1.25 var(--serif);margin-bottom:14px;display:block}
+.business-diagnostic.is-stepped .business-diagnostic-form-end{margin-top:22px}
+@keyframes bd-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.business-diagnostic.is-stepped .business-diagnostic-question.is-current{animation:none}}
+@media(max-width:900px){.business-diagnostic-layout{grid-template-columns:1fr}}
+
+.business-diagnostic-illustration figcaption{font:400 11px/1.5 var(--sans);color:var(--muted);padding-top:8px}
+
+.business-diagnostic-band{position:relative;margin:0;max-width:none;box-sizing:border-box;overflow:hidden;background:var(--surface)}
+.business-diagnostic-band img{display:block;width:100%;height:clamp(150px,16vw,260px);object-fit:cover}
+.business-diagnostic-band figcaption{position:absolute;left:var(--gutter);bottom:14px;margin:0;padding:7px 10px;background:rgba(250,248,243,.9);color:var(--muted);font:400 12px/1.4 var(--sans)}
+.bd-preview-monitor{border:7px solid #3a403a;border-bottom-width:16px;border-radius:9px;background:#fafaf8;box-shadow:0 18px 32px #22221f12;margin-top:24px}
+.bd-preview-top{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted);font:400 13px/1.4 var(--sans)}
+.bd-preview-top>span:first-child{font:400 20px/1 var(--serif);color:var(--ink)}
+.bd-preview-content{padding:clamp(20px,3vw,38px)}.bd-preview-content h3{font:400 clamp(26px,2.3vw,34px)/1.2 var(--serif);margin:12px 0 18px}.bd-preview-content>p{font-size:15px;line-height:1.6}.bd-preview-route{padding-left:20px;margin:20px 0;line-height:1.7;font-size:14px}.bd-preview-foot{font-size:12px!important;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.bd-how-it-works{margin-top:24px;border-block:1px solid var(--line);font-size:14px;line-height:1.6}.bd-how-it-works summary{padding:14px 0;cursor:pointer}.bd-how-it-works ol{padding-left:20px}.bd-how-it-works p{margin:12px 0}
+
+.business-diagnostic-band img{height:clamp(200px,20vw,300px);object-position:center top}@media(max-width:600px){.business-diagnostic-band img{object-position:right top}}

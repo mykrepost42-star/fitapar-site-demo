@@ -1,0 +1,43 @@
+
+
+
+
+.concept-carousel .concept-panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);align-items:start}
+.concept-carousel .concept-panel[hidden]{display:none}
+.concept-copy h3{font:400 clamp(29px,3vw,44px)/1.15 var(--serif);margin:14px 0 20px}
+.concept-copy>p{font-size:17px;line-height:1.65;color:var(--muted)}
+.concept-copy .concept-number{font-size:13px;color:var(--gold-text)}
+.concept-panel figure{margin:0;min-width:0}
+.concept-carousel .concept-panel img{display:block;width:100%;height:auto;object-fit:contain}
+.concept-panel figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+.concept-facts{margin:24px 0 0}
+.concept-facts>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:15px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
+.concept-facts dt{color:var(--gold-text)}.concept-facts dd{margin:0}
+.concept-controls{display:flex;align-items:center;justify-content:flex-end;gap:22px;margin:20px 0}.concept-controls[hidden]{display:none}
+.concept-controls button{width:48px;height:48px;border:1px solid var(--gold-line);background:transparent;border-radius:50%;font-size:22px;cursor:pointer}
+.concept-example{margin-top:32px;border:1px solid var(--gold-line);background:var(--paper-raised,#f0eee8)}
+.concept-example>summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px;cursor:pointer;list-style:none}
+.concept-example>summary::-webkit-details-marker{display:none}
+.concept-example summary>span:first-child{display:grid;gap:8px}.concept-example small{color:var(--gold-text);font-size:13px}.concept-example strong{font:400 clamp(25px,2.5vw,36px)/1.2 var(--serif)}
+.concept-example-open{display:flex;align-items:center;gap:20px;border:1px solid var(--gold-line);padding:14px 20px;white-space:nowrap}.concept-example-open b{font-size:24px;font-weight:400}
+.concept-example[open]>summary{border-bottom:1px solid var(--line)}.concept-example[open]{padding-bottom:24px}.concept-example>.story-steps,.concept-example>.build-note{margin-inline:26px}
+.concept-tabs button:focus-visible,.concept-controls button:focus-visible,.concept-example>summary:focus-visible{outline:2px solid var(--pine);outline-offset:-3px}
+@media(max-width:800px){.concept-carousel .concept-panel{grid-template-columns:minmax(0,1fr)}.concept-panel figure{grid-row:1}.concept-facts>div{grid-template-columns:90px minmax(0,1fr);gap:12px}.concept-example>summary{align-items:stretch;flex-direction:column;padding:20px}.concept-example-open{justify-content:space-between}.concept-controls{justify-content:space-between}}
+
+/* Construction concept: the same light tabbed presentation as the equipment chapter. */
+.page-spaces #concept-story{background:var(--paper,#FAFAF8);box-shadow:none;clip-path:none;padding-block:44px}
+.page-spaces #concept-story .section-head{margin-bottom:28px}
+.page-spaces #concept-story .section-head h2{max-width:none}
+.page-spaces #concept-story .concept-tabs{margin:0 0 28px}
+.page-spaces #concept-story .concept-copy h3{margin:14px 0 16px}
+.page-spaces #concept-story .concept-copy>p:not(.concept-number){font:400 16px/1.65 var(--sans)}
+.page-spaces #concept-story .concept-panel figure img{aspect-ratio:3/2;object-fit:cover}
+.page-spaces #concept-story .concept-facts{margin-top:20px}
+.page-spaces #concept-story .concept-facts>div{padding:12px 0}
+.page-spaces #concept-story .concept-example{margin-top:16px;border:0;background:transparent}
+.page-spaces #concept-story .concept-example>summary{display:inline-flex;align-items:center;gap:24px;min-height:42px;padding:8px 14px;border:1px solid var(--gold-line);font:400 14px/1.4 var(--sans)}
+.page-spaces #concept-story .concept-example>summary>span{display:inline;font-size:18px}
+.page-spaces #concept-story .concept-example[open]>summary{margin-bottom:20px}
+@media(max-width:800px){.page-spaces #concept-story .concept-panel figure{grid-row:auto}.page-spaces #concept-story{padding-block:28px}}
+
+.page-spaces #concept-story .concept-example>summary{flex-direction:row;white-space:nowrap;width:max-content;max-width:100%}

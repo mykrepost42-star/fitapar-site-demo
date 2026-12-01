@@ -1,0 +1,34 @@
+/* Листалка отзывов Wildberries в боковой колонке: «Одежда» (шапки) и главная («Нам доверяют»). */
+.headwear-reviews{position:sticky;top:120px;padding:20px 22px;background:var(--paper-raised,#F4EFE5);border-top:2px solid var(--gold-line)}
+.headwear-reviews h3{margin:6px 0 14px;font:400 clamp(24px,2vw,32px)/1.1 var(--serif)}
+.review-slides .fade-slides-track{min-height:clamp(360px,32vw,520px);background:transparent}
+.review-slides [data-slide]{overflow:auto}
+.review-slides .review-card{height:100%;box-sizing:border-box}
+.review-slides [data-slide] img{height:auto;object-fit:contain}
+.headwear-reviews .marketplace-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:14px}
+.review-slides [data-slide] .review-card-viewport img{height:auto;object-fit:initial}
+@media(max-width:900px){.headwear-reviews{position:static}}
+/* Главная, правка Нади 24.11.2026: заказчики и награды слева, отзывы справа. */
+.home-proof-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.home-proof-main{min-width:0}
+@media(max-width:900px){.home-proof-layout{grid-template-columns:minmax(0,1fr)}}
+.headwear-reviews .marketplace-links{align-items:baseline;gap:8px 20px}
+.marketplace-links-label{color:var(--muted)}
+.headwear-reviews .marketplace-links .text-link,.headwear-reviews .marketplace-links>.topic-link:first-child:not(:only-child){margin-right:8px}
+
+/* Отзывы WB: обычная подпись и две ссылки в одной компактной строке. */
+.headwear-reviews .marketplace-links{flex-wrap:nowrap;gap:8px 14px;align-items:baseline}
+.headwear-reviews .marketplace-links>*{white-space:nowrap}
+.headwear-reviews .marketplace-links>.text-link,.headwear-reviews .marketplace-links>.topic-link:first-child:not(:only-child){margin-right:0}
+@media(max-width:450px){.headwear-reviews .marketplace-links{gap:8px 10px;font-size:13px}.headwear-reviews .marketplace-links>a{font-size:13px}}
+
+/* Заказчики, отзывы WB, награды — в одном порядке на всех экземплярах блока. */
+.home-proof-layout--columns{display:block}
+.proof-compact--reviews{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:start;margin-top:0}
+.proof-compact--reviews>.headwear-reviews{position:static;top:auto;margin:0;min-width:0}
+.proof-compact--reviews .proof-awards{margin-top:0}
+.client-logo--geoproekt img{object-fit:contain}
+@media(max-width:1000px){.proof-compact--reviews{grid-template-columns:minmax(0,1fr)}}
+
+/* Прямая правка Нади: ссылка сразу под списком наград на главной. */
+.home-proof .proof-awards-more{margin:24px 0 0}

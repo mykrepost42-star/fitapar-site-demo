@@ -1,0 +1,26 @@
+img[data-lazy-src]:not([src]){visibility:hidden}
+
+.page-clothing #clothing-concept{content-visibility:visible;contain:none}
+.page-clothing #clothing-reviews{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+:root{
+ --launch-paper:#FAFAF8;--launch-ink:#22221F;--launch-mist:#C9CAC6;--launch-sage:#879486;
+ --space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px;--space-7:144px;
+ --launch-h1:clamp(40px,6vw,96px);--launch-h2:clamp(28px,4vw,56px);
+}
+body:not(.page-home){--paper:var(--launch-paper);--ink:var(--launch-ink)}
+.launch-index h2{font:400 var(--launch-h2)/1.05 var(--serif);margin-bottom:var(--space-4)}
+.launch-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.launch-index-card{display:block;text-decoration:none}
+.launch-index-card img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.launch-index-card h3{font-size:clamp(24px,2.4vw,32px);margin:20px 0 10px}
+.launch-index-card p{font-size:16px;line-height:1.6;margin:0 0 14px}
+.launch-index-card>span{font-size:14px;border-bottom:1px solid var(--gold-line)}
+.launch-caption{font:400 12px/1.6 var(--sans);color:var(--muted);margin-top:16px}
+.launch-wide-link{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:var(--space-4);align-items:center;text-decoration:none}
+.launch-wide-link picture,.launch-wide-link img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain}
+.launch-wide-link>span{display:grid;gap:var(--space-3)}
+.launch-wide-link strong{font:400 clamp(26px,3vw,42px)/1.15 var(--serif)}
+.launch-logo-strip{display:flex;align-items:center;gap:40px;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:24px}
+.launch-logo-strip a{max-width:180px;text-decoration:none}.launch-logo-strip img{width:auto;height:70px;object-fit:contain}
+@media(max-width:760px){.launch-index-grid,.launch-wide-link{grid-template-columns:1fr}.launch-index-grid{gap:40px}.launch-wide-link{gap:24px}.launch-logo-strip{gap:24px}}
+@media(prefers-reduced-motion:reduce){.launch-index-card *{animation:none!important;transition:none!important}}

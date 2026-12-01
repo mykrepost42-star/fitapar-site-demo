@@ -1,0 +1,184 @@
+/* Комплектация и каталог готовых бань (редизайн 20.11.2026). */
+.equip-def{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:16px 48px}
+.equip-def-text{font:400 clamp(22px,2.3vw,34px)/1.35 var(--serif);max-width:32ch}
+.equip-def-note{grid-column:2;font-size:var(--fs-small);color:var(--muted);max-width:60ch;padding-left:16px;border-left:2px solid var(--gold)}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s5)}
+.zone{display:grid;gap:var(--s3);align-content:start}
+.zone--wide{grid-column:1/-1;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:start}
+.zone-n{font:400 15px/1 var(--serif);color:var(--gold-text);letter-spacing:.08em}
+.zone h3{font-size:var(--fs-h3);margin:10px 0 12px}
+.zone ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}
+.zone li{padding-left:20px;position:relative}
+.zone li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--gold-line)}
+.zone-media{display:grid;gap:12px}
+.zone-lead img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.zone-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zone-photos figure{margin:0;min-width:0;background:var(--paper-raised)}
+.zone-photos img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.zone-photos figcaption{padding:12px 14px;font-size:13px;line-height:1.55;color:var(--muted)}
+.zone-photos figure:only-child{grid-column:1/-1}
+.zone-photos figure:only-child img{aspect-ratio:16/9}
+.sheet-scroll{overflow-x:auto;border:1px solid var(--line);margin-top:16px}
+.sheet-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sheet{border-collapse:collapse;min-width:980px;width:100%;font-size:var(--fs-small)}
+.sheet th,.sheet td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.sheet thead th{background:var(--paper-raised);font-weight:600;font-size:var(--fs-micro);letter-spacing:.03em;color:var(--gold-text)}
+.sheet tbody th{font-weight:600}
+.barrels{border-top:1px solid var(--line);padding-top:var(--s5);display:grid;gap:var(--s5)}
+.barrels-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px var(--s5);align-items:start}
+.barrels-head h3{font-size:var(--fs-h3)}
+.barrels-head p{max-width:60ch}
+.barrels-specs{margin:14px 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.barrels-specs li{padding:6px 12px;border:1px solid var(--gold-line);font-size:var(--fs-small)}
+.barrels-price{font-weight:600;color:var(--gold-text)}
+.barrel-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.barrel{display:grid;gap:8px;align-content:end}
+.barrel p{font-size:var(--fs-small)}
+.barrel-svg{width:100%;height:auto;overflow:visible}
+.b-body{fill:var(--paper-raised);stroke:var(--gold);stroke-width:1.5}
+.b-hoop{stroke:var(--gold-line);stroke-width:1}
+.b-wall{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.b-door{fill:var(--gold);opacity:.6}
+.b-pipe{fill:var(--ink);opacity:.7}
+.b-porch{fill:var(--gold-line)}
+.b-dim{stroke:var(--muted);stroke-width:1}
+.b-dim-t{font:600 12px var(--sans);fill:var(--muted)}
+.barrels-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+.barrels-cols h4{font:600 var(--fs-micro)/1.2 var(--sans);letter-spacing:.06em;color:var(--gold-text);margin:0 0 12px}
+.barrels-cols ul,.ready-card ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}
+.barrels-cols li,.ready-card li{padding-left:20px;position:relative}
+.barrels-cols li::before,.ready-card li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--gold-line)}
+.barrels-terms{font-size:var(--fs-small);color:var(--muted);margin-bottom:20px;max-width:52ch}
+.ready-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin-top:var(--s6)}
+.ready-card{padding:clamp(20px,3vw,36px);background:var(--paper-raised);border:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.ready-card h3{font-size:var(--fs-h3)}
+.ready-foot{font-size:var(--fs-small);color:var(--gold-text);font-weight:600}
+@media (max-width:900px){
+  .equip-def{grid-template-columns:1fr}.equip-def-note{grid-column:1}
+  .zones,.ready-cards,.barrels-cols,.barrels-head{grid-template-columns:1fr}
+  .barrel-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zone--wide{grid-template-columns:1fr}
+}
+/* 21.11.2026: бочки – настоящими фото вместо схем. */
+.barrel-gallery{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.barrel-gallery figure{margin:0;overflow:hidden;border-radius:4px}
+.barrel-gallery img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.barrel-gallery-main{grid-row:1/3}
+.barrel-gallery-main img{aspect-ratio:auto}
+.barrel-sizes h4{font:600 var(--fs-micro)/1.2 var(--sans);letter-spacing:.06em;color:var(--gold-text);margin:0 0 12px}
+.barrel-sizes ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.barrel-sizes li{padding:12px 14px;border:1px solid var(--line);background:var(--paper-raised,#F4EFE5);font-size:var(--fs-small);line-height:1.45}
+.barrel-sizes strong{display:block;font:400 22px/1.1 var(--serif);color:var(--ink);margin-bottom:4px}
+.ready-photo{margin:0 0 16px;overflow:hidden;border-radius:4px}
+.ready-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+@media (max-width:760px){.barrel-gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}.barrel-gallery-main{grid-column:1/-1;grid-row:auto}.barrel-gallery-main img{aspect-ratio:4/3}.barrel-sizes ul{grid-template-columns:1fr 1fr}}
+/* 22.11.2026: реальные съёмки без повторного тонирования и увеличенных вырезок. */
+.equip-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 20px;counter-reset:none}
+.equip-steps li{min-width:0;display:flex;flex-direction:column}
+.equip-steps figure{margin:0 0 18px}
+.equip-step-frame{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper-raised)}
+.equip-steps .equip-step-frame img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.equip-steps .equip-step-photo--notes{object-position:100% 50%}
+.equip-steps figcaption{min-height:2.9em;margin-top:10px;font:400 12px/1.45 var(--sans);color:var(--muted)}
+.equip-step-n{font:italic 400 18px/1 var(--serif);color:var(--gold-text)}
+.equip-steps h3{font:400 clamp(22px,1.8vw,30px)/1.2 var(--serif);margin:8px 0 12px}
+.equip-steps p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+.equip-step-link{align-self:flex-start;margin-top:16px;font-size:13px;line-height:1.5}
+.equip-process-note{margin-top:32px;padding-left:16px;border-left:2px solid var(--gold);font-size:14px;color:var(--muted);max-width:70ch}
+@media (max-width:1100px){.equip-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.equip-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.equip-steps{grid-template-columns:1fr;gap:36px}.equip-steps h3{font-size:28px}.equip-steps figcaption{min-height:0}.equip-steps p{font-size:16px}}
+/* 21.11.2026: фото зон и ссылка на одежду. */
+.zones{align-items:stretch}
+.zone:not(.zone--wide){display:flex;flex-direction:column}
+.zone:not(.zone--wide) .zone-media{margin-top:auto}
+.zone-photos img,.zone--wide .zone-photos img,.zone-photos figure:only-child img{display:block;height:auto;aspect-ratio:auto;object-fit:initial}
+.zone-photos{align-items:start}
+.zone-photos figure{background:transparent}
+.zone-photos figcaption{padding:12px 0}
+
+.equip-process-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,100px);align-items:start}
+.equip-process-photo{margin:0}
+.equip-process-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:100% 50%}
+.equip-process-photo figcaption{font-size:12px;color:var(--muted);padding-top:12px}
+.equip-process-layout .equip-steps{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:28px}
+.equip-process-layout .equip-steps li{display:grid;grid-template-columns:36px 1fr;gap:16px;border-top:1px solid var(--line);padding:20px 0}
+.equip-process-layout .equip-step-n{padding-top:8px}
+.equip-process-layout .equip-steps h3{font-size:clamp(23px,2vw,31px);margin:0 0 8px}
+@media(max-width:760px){.equip-process-layout{grid-template-columns:1fr;gap:26px}.equip-process-photo img{aspect-ratio:16/9}.equip-process-layout .equip-steps li{padding:16px 0}}
+/* Edited group scenes: full frame and an explicit credit outside the photograph. */
+.zone-photos .zone-photo--full{grid-column:1/-1}
+.zone-lead.zone-photo--full img,.zone-photos .zone-photo--full img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.zone-lead.zone-photo--full figcaption{padding:10px 0;font:400 12px/1.5 var(--sans);color:var(--muted)}
+/* Надя 22.11.2026: на «Комплектации» все кадры зон в одном формате и на одном уровне.
+   Обычные фото – 4:3 с обрезкой по центру; групповые кадры (zone-photo--full) показываются целиком. */
+.zone-photos{align-items:stretch}
+.zone-photos figure:not(.zone-photo--full) img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.zone-lead:not(.zone-photo--full) img{aspect-ratio:16/9;object-fit:cover}
+
+/* «Комплектация» 24.11.2026: карточки собственных концепций парных и шаги изготовления с картинками. */
+.equip-steam-card>a{display:inline-block;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-line);padding-bottom:2px}
+.equip-steam-card>a:hover,.equip-steam-card>a:focus-visible{border-bottom-color:var(--ink)}
+.interior-production-steps--media{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.interior-production-steps--media li{display:flex;flex-direction:column;gap:10px}
+.interior-production-steps--media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px}
+@media(max-width:1100px){.interior-production-steps--media{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.interior-production-steps--media{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.interior-production-steps.interior-production-steps--media li{border-top:0;padding-top:0}.interior-production-steps.interior-production-steps--media span{border-top:1px solid var(--gold-line,#A08E66);padding-top:14px;margin-bottom:6px}
+/* Ведомость свёрнута: таблица открывается по нажатию (правка Нади 24.11.2026). */
+.sheet-details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sheet-details>summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;cursor:pointer;list-style:none;font:400 18px/1.3 var(--sans)}
+.sheet-details>summary::-webkit-details-marker{display:none}
+.sheet-details>summary::after{content:"+";font-size:22px;color:var(--gold-text)}
+.sheet-details[open]>summary::after{content:"–"}
+.sheet-details>summary:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+.sheet-details-count{margin-left:auto;font-size:14px;color:var(--muted)}
+.sheet-details[open]{padding-bottom:16px}
+
+
+/* 26.11.2026: readable equipment rows; page scroll owns the full text. */
+#zones .zone.zone-story{grid-template-rows:auto;min-height:clamp(380px,34vw,540px)}
+#zones .zone-story .zone-copy{overflow:visible;min-width:0}
+#zones .zone-story .zone-copy ul{display:grid;gap:0}
+#zones .zone-story .zone-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+#zones .zone-story .zone-item::before{display:none}
+#zones .zone-item-copy{display:contents}
+#zones .zone-item-copy strong{grid-column:1;grid-row:1;display:block;font-size:16px;line-height:1.4;font-weight:500}
+#zones .zone-item-copy span{grid-column:1/-1;grid-row:2;display:block;margin-top:4px;font-size:14px;line-height:1.55;color:var(--muted)}
+#zones .equipment-selection-button{grid-column:2;grid-row:1}
+#zones .equipment-selection-button,#equip .equip-detail button[data-equip-add]{width:auto;min-height:38px;padding:7px 12px;border:1px solid var(--gold-line);border-radius:999px;background:transparent;color:var(--ink);font:400 13px/1.4 var(--sans);white-space:nowrap;cursor:pointer}
+#zones .equipment-selection-button[aria-pressed=true],#equip .equip-detail button[data-equip-add][aria-pressed=true]{background:var(--champagne);border-color:var(--gold)}
+#zones .equipment-selection-button:focus-visible,#equip [data-equip-add]:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+#zones .zone-story .zone-lead{align-self:start}
+#zones .zone-story .zone-slides{align-self:start;height:clamp(300px,34vw,540px)}
+#zones .zone-story .zone-request{margin-top:12px}
+@media(max-width:1000px){#zones .zone.zone-story{grid-template-rows:auto auto}#zones .zone-story .zone-slides{height:clamp(300px,56vw,480px)}}
+@media(max-width:620px){#zones .zone.zone-story{grid-template-rows:auto auto auto}#zones .zone-story .zone-slides{height:clamp(300px,90vw,460px)}}
+
+/* Два человека в одинаковом масштабе и на одной горизонтали. */
+
+/* Совмещаем линию глаз, сохраняя пропорции исходного портрета. */
+
+/* Owner request: one compact fictional guest-and-team scene. */
+#zones .zone.zone--people.zone--single-scene{grid-template-columns:minmax(250px,360px) minmax(0,540px);grid-template-rows:auto;justify-content:center;align-items:start;gap:28px;min-height:0}
+#zones .zone--single-scene .zone-copy{display:block;min-width:0}
+#zones .zone--single-scene .zone-n{font-size:11px;line-height:1.4;margin:0 0 6px}
+#zones .zone--single-scene .zone-copy h3{font-size:clamp(27px,2.4vw,32px);line-height:1.2;margin:0 0 12px}
+#zones .zone--single-scene .zone-copy ul{margin:0 0 14px}
+#zones .zone--single-scene .zone-item{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0}
+#zones .zone--single-scene .zone-item-copy strong{font-size:15px;line-height:1.4}
+#zones .zone--single-scene .zone-item-copy span{font-size:13px;line-height:1.4;margin:0}
+#zones .zone--single-scene .selection-text-button{font-size:11px;line-height:1.4;min-height:30px;padding:4px 8px;white-space:nowrap}
+#zones .zone--single-scene .zone-copy>.topic-link{font-size:13px;line-height:1.4;margin:0 0 10px;white-space:normal}
+#zones .zone--single-scene .zone-request{min-height:38px;padding:8px 12px;font-size:13px;line-height:1.4;margin-top:4px}
+#zones .zone--single-scene .zone-lead{width:min(100%,540px,78svh);margin:0;align-self:start}
+#zones .zone--single-scene .zone-lead img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;transform:none}
+#zones .zone--single-scene .zone-lead figcaption{font-size:11px;line-height:1.4;padding:7px 0}
+#zones .zone--single-scene .protected-image-download{font-size:11px;line-height:1.4;padding:4px 0;margin:0}
+@media(max-width:700px){#zones .zone.zone--people.zone--single-scene{grid-template-columns:minmax(0,1fr);gap:16px}#zones .zone--single-scene .zone-copy{grid-column:auto;grid-row:auto}#zones .zone--single-scene .zone-lead{width:100%;grid-column:auto;grid-row:auto}#zones .zone--single-scene .zone-item{padding:6px 0}#zones .zone--single-scene .zone-item-copy strong{font-size:14px}#zones .zone--single-scene .zone-item-copy span{font-size:12px}#zones .zone--single-scene .zone-copy ul{margin-bottom:10px}}
+
+#zones .zone--single-scene .zone-copy{grid-column:1;grid-row:1}
+#zones .zone--single-scene .zone-lead{grid-column:2;grid-row:1}
+#zones .zone--single-scene .zone-lead figcaption{position:static;background:transparent;left:auto;bottom:auto}
+#zones .zone.zone--people.zone--single-scene{margin-bottom:0}
+@media(max-width:700px){#zones .zone--single-scene .zone-copy,#zones .zone--single-scene .zone-lead{grid-column:auto;grid-row:auto}}

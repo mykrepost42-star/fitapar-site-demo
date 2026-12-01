@@ -1,0 +1,61 @@
+/* Shared neutral surfaces. Main-page FAQ is the reference (Nadya, 25.11.2026).
+   Colours apply to interface panels, never to product pixels or fabric swatches. */
+:root,body{
+ --surface:#F0F0EE;
+ --surface-hover:#E6E6E3;
+ --surface-line:#D7D7D3;
+ --paper:#FAFAFA;
+ --launch-paper:#FAFAFA;
+ --paper-raised:var(--surface);
+ --champagne:var(--surface);
+ --moss:var(--surface);
+ --line:var(--surface-line);
+ --hero-panel-tint:rgba(240,240,238,.74);
+}
+::selection{background:var(--surface-hover)}
+/* Panels with older literal beige/sage values share the same surface token. */
+.ai-demo-panel,.ai-compare,.ai-demo-guide,.ai-uses-panel,.ai-uses-after,
+.ai-uses-tag--B,.fitapar-demo .ai-demo-btn.is-primary,.hook-results,
+.hook-result-source,.hook-storyboard thead th,.hook-storyboard tbody th,
+.ai-msg--out,.ai-msg--typing,.ai-journey-col--keep,.ai-journey-col--human,
+.ai-process-surface,.ai-process-industries button,.ai-process-message,
+.ai-process-tags li,.ai-process-human,
+.page-spaces .construction-system,.page-spaces .barrel-offers figure,
+.current-work-grid article,.clothing-order-card--steps,
+.bc-result,.bc-plan-wrap,.bc-views--project .bc-plan-view,
+.growth-visual-section .growth-visual figure,.growth-demo,
+.zh-box,.zh-box--ours,.ai-chain-msg--draft,.bc-view{
+ background:var(--surface);
+}
+.ai-process-draft,.growth-week>span,.growth-times>span,
+.growth-program-points span,.growth-flow li,
+.hook-result-tabs button,.hook-result-output blockquote{
+ background:var(--paper);
+}
+.faq-card,.equip-detail,.quote-calculator,.calculator-disclosure,
+.business-diagnostic-result,.order-selection,.clothing-concept-deliverables{
+ background:var(--surface);
+ border-color:var(--surface-line);
+}
+/* Preserve the thin warm line and plus control of the main-page FAQ. */
+.faq-card{border-top-color:var(--gold-line)}
+.faq-card:hover{border-color:var(--gold-line)}
+.button:hover,.hook-result-tabs button:hover,
+.review-carousel-arrow:hover:not(:disabled){background:var(--surface-hover)}
+/* Photo panels keep transparency and use the same neutral tint. */
+.contact-section.contact-section--photo>.contact-copy,
+.contact-section.contact-section--photo .brief-form :is(input,select,textarea){
+ background:rgba(240,240,238,.74);
+}
+.contact-section.contact-section--photo .brief-form label{
+ background:rgba(240,240,238,.86);
+}
+.bc-reference-main>span{background:rgba(240,240,238,.94)}
+@media(max-width:760px){
+ .hero-full.hero-full--scene .hero-full-copy,.page-hero .page-hero-copy{
+  background:var(--surface)!important;
+ }
+}
+
+/* This legacy card previously forced its beige fill with !important. */
+.clothing-order-card--steps{background:var(--surface)!important}

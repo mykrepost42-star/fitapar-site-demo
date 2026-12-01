@@ -1,0 +1,54 @@
+.archive-story-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%;align-items:end;margin-bottom:38px}
+.archive-story-head h2{font:400 clamp(34px,4vw,60px)/1.14 var(--serif);max-width:16ch;margin:14px 0 0}
+.archive-story-head p:not(.eyebrow){max-width:52ch;line-height:1.75;color:var(--muted);margin:0 0 18px}
+/* Надя 22.11.2026: снимки вертикальные 2:3 – рамка повторяет их пропорции, без бежевых полей по бокам. */
+.archive-story-track{grid-auto-columns:min(calc(50% - 14px),500px);gap:28px;align-items:start;justify-content:center;scroll-padding-inline:0}
+.archive-story-track figure{border-radius:0;overflow:visible}
+.archive-story-track a{display:block;overflow:hidden}
+.archive-story-track a:focus-visible{outline:2px solid var(--gold-text);outline-offset:5px}
+.archive-story-track img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;transition:opacity .3s ease}
+.archive-story-track figcaption{display:flex;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font:400 14px/1.6 var(--sans);color:var(--ink)}
+.archive-story-track figcaption span{color:var(--gold-text);font-size:12px}
+.archive-story--growth .archive-story-track{grid-auto-columns:calc(62% - 14px)}
+.archive-story--growth .archive-story-track img{height:clamp(350px,40vw,570px)}
+.archive-story--growth .archive-story-track figure:nth-child(2){padding-top:65px}
+.archive-story--growth .archive-story-track figure:nth-child(2) img{height:clamp(285px,35vw,505px)}
+.archive-story .photo-strip-controls{justify-content:flex-end}
+@media(max-width:760px){
+ .archive-story-head{grid-template-columns:1fr;gap:22px;margin-bottom:28px}
+ .archive-story-head h2{max-width:18ch}
+ .archive-story-track,.archive-story--growth .archive-story-track{grid-auto-columns:88%;gap:18px}
+ .archive-story--growth .archive-story-track img,.archive-story--growth .archive-story-track figure:nth-child(2) img{height:auto;aspect-ratio:3/4;object-fit:contain}
+ .archive-story--growth .archive-story-track figure:nth-child(2){padding-top:0}
+ .archive-story-track figcaption{gap:12px;font-size:13px;padding-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.archive-story-track img{transition:none}}
+.archive-photo-credit{display:block;margin-top:4px;font:400 11px/1.5 var(--sans);color:var(--muted)}
+
+/* Главная: одна галерея образов вместо товарных карточек и видео. Два целых снимка рядом. */
+.archive-story--home .photo-strip{max-width:920px;margin-inline:auto}
+.archive-story--home .archive-story-track{grid-auto-columns:calc((100% - 28px)/2);justify-content:start}
+.archive-story--home .archive-story-track img{height:auto;aspect-ratio:3/4;object-fit:contain}
+@media(max-width:760px){
+  .archive-story--home .archive-story-track{grid-auto-columns:88%;gap:18px}
+}
+
+/* Движение ленты и подписей, полные фигуры без масштабирования. */
+.home-look-progress{height:2px;background:var(--line);margin-top:20px;overflow:hidden}
+.home-look-progress>span{display:block;width:100%;height:100%;background:var(--gold-line);transform:scaleX(var(--look-progress,0));transform-origin:left;transition:transform 180ms ease}
+.archive-story--home .archive-story-track{scroll-behavior:smooth}
+.archive-story--home .archive-story-track.is-draggable{cursor:grab}
+.archive-story--home .archive-story-track.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.archive-story--home .archive-story-track.is-dragging a{cursor:grabbing}
+.archive-story--home .archive-story-track a{outline-offset:-2px;transition:box-shadow 180ms ease}
+.archive-story--home .archive-story-track a:hover,.archive-story--home .archive-story-track a:focus-visible{box-shadow:inset 0 0 0 1px var(--gold-line)}
+.archive-story--home .archive-story-track figcaption{transition:color 180ms ease}
+.archive-story--home .archive-story-track figure:hover figcaption,.archive-story--home .archive-story-track figure:focus-within figcaption{color:var(--gold-text)}
+@media(prefers-reduced-motion:reduce){.archive-story--home .archive-story-track{scroll-behavior:auto}.home-look-progress>span,.archive-story--home .archive-story-track a,.archive-story--home .archive-story-track figcaption{transition:none}}
+@media(min-width:761px){.archive-story--home .home-clothing-actions{justify-content:flex-end}}
+
+/* Owner correction 26.11: equal studio frames, proportional figures, one baseline. */
+.archive-story--home .archive-story-track a[data-studio-pair-frame]{aspect-ratio:3/4;background:var(--product-background,#E8E4DE);overflow:hidden}
+.archive-story--home .archive-story-track a[data-studio-pair-frame]>img{display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:contain;transform-origin:0 0;transform:translate(var(--pair-shift-x),var(--pair-shift-y)) scale(var(--pair-scale));transition:none}
+
+.archive-story--home .archive-story-track figcaption{min-height:82px}

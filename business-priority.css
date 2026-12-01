@@ -1,0 +1,55 @@
+.business-services-grid{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.business-services-grid>li{min-width:0;border-top:1px solid var(--gold,#c8af73);padding-top:22px}
+.business-services-grid h3{margin:12px 0 18px;font-size:26px}
+.business-services-grid p,.current-work-grid p{line-height:1.7}
+.business-delivery{border-top:1px solid #dce2d9;padding-top:18px}
+.business-delivery strong{display:block;margin-bottom:8px;font-size:13px;letter-spacing:.04em}
+.business-services details,.current-work details{margin-top:20px}
+.business-services summary,.current-work summary{cursor:pointer;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+.business-services-note{max-width:850px;margin:28px 0;line-height:1.7;color:#4b574e}
+.current-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.current-work-grid article{min-width:0;background:#eff2eb;padding:clamp(22px,3vw,42px);border:1px solid #dce2d9}
+.current-work-grid h3{font-family:var(--serif);font-size:clamp(30px,3.5vw,48px);font-weight:400;margin:18px 0}
+.current-work-status{font-size:13px;color:#4b574e;margin:0}
+.current-work-kind{font-weight:600}
+/* Единая приглушённая палитра лесной главы; файлы и содержание кадров сохранены. */
+.business-services--home .business-stage-media{position:relative;isolation:isolate;background:#777c70}
+.business-services--home .business-stage-media img{filter:saturate(.68) contrast(.96) brightness(.94)}
+.business-services--home .business-stage-media::after{content:"";position:absolute;inset:0;background:#a3aa94;mix-blend-mode:color;opacity:.13;pointer-events:none}
+.clothing-lookbook{padding-top:0}
+.clothing-lookbook figure{margin:0}
+.clothing-lookbook video{display:block;width:100%;height:auto;max-height:76svh;object-fit:contain;background:#EFE8DA}
+.clothing-lookbook figcaption{margin-top:10px;font-size:12px;line-height:1.5;color:var(--muted)}
+@media(max-width:900px){.business-services-grid{grid-template-columns:1fr;gap:30px}.business-services-grid>li{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:15px}.business-services-grid>li>*{grid-column:2}.business-services-grid>li>.number{grid-column:1;grid-row:1 / 3}.business-services-grid h3{margin-top:0}.current-work-grid{gap:20px}}
+@media(max-width:620px){.current-work-grid{grid-template-columns:1fr}.business-services-grid>li{display:block}.business-services-grid h3{margin-top:12px}}
+/* Этапы с картинками: один формат кадра во всех трёх карточках (правка Нади 24.11.2026). */
+.business-services-grid--media .business-stage-media{margin:0 0 14px;aspect-ratio:4/3;overflow:hidden}
+.business-services-grid--media .business-stage-media img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Конкретные предложения с нативным раскрытием объёма работ. */
+.strategic-offers-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.strategic-offer{min-width:0;border-top:1px solid var(--line);padding-top:20px}.strategic-offer h3{font:400 clamp(23px,2vw,31px)/1.35 var(--serif);margin:12px 0}.strategic-offer>p{font-size:15px;line-height:1.75}.strategic-offer .number{font-size:12px;color:var(--muted)}.strategic-offer details{margin-top:18px}.strategic-offer summary{cursor:pointer;font-size:14px;line-height:1.7;padding-block:12px}.strategic-offer dl{margin:18px 0}.strategic-offer dl>div+div{margin-top:16px}.strategic-offer dt{font-weight:600;font-size:13px;margin-bottom:5px}.strategic-offer dd{margin:0;font-size:14px;line-height:1.75;color:var(--muted)}.strategic-offer .actions{display:flex;flex-wrap:wrap;gap:16px}.strategic-offer .button{white-space:normal}@media(max-width:700px){.strategic-offers-list{grid-template-columns:minmax(0,1fr)}}
+
+/* FINAL MASTER 26.11.2026: один результат выбранной услуги, без шести длинных колонок. */
+.strategic-offers .concept-tabs{display:flex;gap:0;border-block:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;margin-bottom:28px}
+.strategic-offers .concept-tabs button{flex:1 0 130px;min-width:0;padding:17px 12px;white-space:normal;text-align:left;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;cursor:pointer}
+.strategic-offers .concept-tabs button span{display:block;font-size:11px;margin-bottom:5px}
+.strategic-offers .concept-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.strategic-offers .strategic-offers-list{display:block}
+.strategic-offers .strategic-offer{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);border:0;padding:0;align-items:start}
+.strategic-offers .strategic-offer[hidden]{display:none}
+.strategic-offer-copy{min-width:0}.strategic-offer-copy>p{font-size:16px;line-height:1.75}.strategic-offer-copy h3{margin:8px 0 20px;font-size:clamp(26px,2.4vw,38px)}
+.strategic-offer-copy .business-delivery strong{display:block;font-size:12px;letter-spacing:.06em;margin-bottom:7px}
+.strategic-offer-copy>.button{margin-block:12px 6px}
+.service-demo{min-width:0;background:#e9ece6;color:#27362e;padding:clamp(20px,3vw,44px);border:1px solid #d7ded3;min-height:390px;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:14px;line-height:1.65}
+.service-demo h4{font:400 clamp(23px,2vw,31px)/1.3 var(--serif);margin:0 0 6px}.service-demo p{margin:0}.service-demo-label{font-size:10px;line-height:1.6;text-transform:uppercase;letter-spacing:.1em;color:#566457}
+.service-process{list-style:none;counter-reset:service;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0}
+.service-process li{counter-increment:service;background:#f8f9f5;padding:14px;min-width:0}.service-process li:before{content:'0' counter(service);display:block;font-size:11px;color:#798673;margin-bottom:8px}
+.service-demo-rows{margin:0}.service-demo-rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:15px;padding:10px 0;border-bottom:1px solid #cdd6c8}.service-demo-rows dt{font-size:12px;font-weight:500}.service-demo-rows dd{margin:0;font-size:13px}
+.service-board,.service-research{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.service-board>div,.service-research>div{background:#f8f9f5;padding:13px;min-width:0}.service-board h4{font:500 12px/1.5 var(--sans);margin-bottom:16px}.service-board p{padding-top:9px;border-top:1px solid #dce2d6;font-size:12px}.service-board p+p{margin-top:12px}
+.service-research b{display:block;font-weight:500;margin-bottom:15px}.service-research p{font-size:12px;line-height:2}
+.service-human{border-left:2px solid #718268;padding-left:14px;font-size:12px}.service-chat{max-width:88%;padding:16px 18px;background:#fff;border-radius:0 12px 12px 12px}.service-chat--in{align-self:flex-end;background:#d3dccd;border-radius:12px 0 12px 12px}.service-chat small{display:block;margin-top:12px;font-size:10px;color:#65725f}
+.service-scenarios,.service-feedback{display:flex;flex-wrap:wrap;gap:8px}.service-scenarios span,.service-feedback span{border:1px solid #b6c2ad;padding:8px 12px;font-size:11px}
+.service-site{padding:24px;background:#faf8f3;border:1px solid #d2d7c9}.service-site>span{font:500 18px var(--sans);text-transform:none;font-variant:normal}.service-site h4{font-size:clamp(24px,2.3vw,36px);max-width:16ch;margin-block:28px}.service-site-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.service-site-columns p{font-family:var(--serif);font-size:16px}.service-site-columns small{font:10px var(--sans);color:#687261}.service-site-path{border-top:1px solid #d2d7c9;margin-top:25px!important;padding-top:15px;font-size:11px}
+@media(max-width:800px){.strategic-offers .strategic-offer{grid-template-columns:minmax(0,1fr)}.strategic-offers .service-demo{grid-row:1;min-height:330px}.strategic-offers .concept-tabs button{flex-basis:125px}.service-board,.service-research{gap:6px}.service-board>div,.service-research>div{padding:10px}.service-demo-rows>div{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}}
+
+.strategic-offers .concept-tabs button{gap:8px}.strategic-offers .concept-tabs button span{flex:none}@media(max-width:800px){.strategic-offers .concept-tabs button{flex-basis:176px}}

@@ -1,0 +1,433 @@
+/* Clothing editorial: shared site tokens, natural photographs, no colour filters. */
+.clothing-concept-editorial,.clothing-editorial,.clothing-batch{--editorial-gap:clamp(18px,3vw,48px)}
+.clothing-concept-editorial .section-head h2,.editorial-heading h2,.batch-lead h2{font:400 clamp(42px,5.8vw,86px)/1.03 var(--serif);letter-spacing:-.035em;max-width:17ch}
+.clothing-concept-editorial .concept-looks{margin-top:clamp(32px,4vw,64px)}
+.clothing-concept-editorial .concept-look-switcher{border-color:var(--line);gap:clamp(8px,2vw,24px)}
+.clothing-concept-editorial .concept-look-switcher a{padding:18px 0;border-bottom-width:2px}
+.clothing-concept-editorial .concept-look-switcher a[aria-selected=true]{background:transparent;border-color:var(--ink)}
+.clothing-concept-editorial .concept-look-panels .clothing-direction{display:block;grid-template-columns:none}
+.clothing-concept-editorial .clothing-direction[hidden]{display:none}
+.direction-heading{display:grid;grid-template-columns:1fr 1fr;gap:var(--editorial-gap);align-items:end;margin-bottom:28px}
+.direction-heading h3{font:400 clamp(36px,4vw,60px)/1.08 var(--serif);margin:0}
+.direction-heading>p{max-width:43ch;font-size:16px;line-height:1.65;margin:0;color:var(--muted)}
+.direction-heading .concept-look-n{font:400 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin-bottom:12px}
+.direction-space{margin:0 0 32px}
+.direction-space>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--paper-raised)}
+.direction-space>figcaption{margin-top:10px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.direction-collection{display:grid;grid-template-columns:minmax(0,3fr) minmax(235px,1fr);gap:var(--editorial-gap);align-items:start}
+.direction-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,24px)}
+.direction-product,.editorial-photo-link{display:block;min-width:0;color:var(--ink);text-decoration:none}
+.direction-product>img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:var(--paper-raised)}
+.direction-product>span,.editorial-photo-link>span{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.5;padding-top:10px}
+.direction-product b,.editorial-photo-link b{font-weight:400}
+.direction-product:focus-visible,.editorial-photo-link:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+.direction-copy .direction-caption{font-size:11px;letter-spacing:.07em;text-transform:none;color:var(--ink);margin:0 0 14px}
+.direction-copy>p{font-size:14px;line-height:1.65;margin:0 0 15px}
+.direction-copy .direction-palette{font-size:12px;line-height:1.8;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.direction-details summary,.direction-development summary,.batch-conditions summary{cursor:pointer;font-size:14px;line-height:1.5;padding:15px 0;color:var(--ink)}
+.direction-details summary{display:flex;justify-content:space-between;gap:12px}
+.direction-details summary::-webkit-details-marker{display:none}
+.direction-details[open] summary>span{transform:rotate(45deg)}
+.direction-details p,.direction-development p,.batch-conditions p{font-size:14px;line-height:1.7;color:var(--muted)}
+.direction-swatches{display:flex;gap:18px;margin:20px 0}
+.direction-swatches>a{display:grid;gap:8px;max-width:92px;text-decoration:none;color:var(--ink);font-size:12px}
+.direction-swatches img{width:80px;height:96px;object-fit:cover}
+.direction-mark{margin:18px 0;display:flex;align-items:center;gap:14px}
+.direction-mark img{width:90px;height:120px;object-fit:contain}
+.direction-mark figcaption{font-size:12px;color:var(--muted)}
+.direction-copy .concept-look-request{font-size:12px;margin-top:20px;max-width:100%;text-align:left;line-height:1.5}
+.direction-development{border-top:1px solid var(--line);margin-top:48px;max-width:720px}
+.direction-development p{max-width:65ch}
+.editorial-heading{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--editorial-gap);align-items:end;margin-bottom:clamp(32px,4vw,64px)}
+.editorial-heading>.eyebrow{grid-column:1/-1;margin:0}
+.editorial-heading>h2{margin:0}
+.editorial-heading>p:last-child{max-width:45ch;color:var(--muted);line-height:1.7;font-size:16px;margin:0}
+.clothing-editorial figure,.clothing-batch figure{margin:0;min-width:0}
+.editorial-construction{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--editorial-gap);align-items:start}
+.editorial-photo-link>img{display:block;width:100%;height:auto;object-fit:contain;background:var(--paper-raised)}
+.editorial-wide-detail>figcaption{max-width:52ch;margin-top:28px}
+.editorial-wide-detail>figcaption>span,.editorial-number{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.editorial-wide-detail h3,.editorial-materials h3,.editorial-silhouette h3{font:400 clamp(27px,3vw,43px)/1.13 var(--serif);letter-spacing:-.02em;margin:12px 0 16px}
+.editorial-wide-detail p,.editorial-materials p,.editorial-silhouette p{font-size:15px;line-height:1.7;color:var(--muted)}
+.editorial-portrait{padding-top:clamp(40px,7vw,110px)}
+.editorial-materials{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--editorial-gap);align-items:center;margin-top:clamp(56px,7vw,112px)}
+.editorial-materials>figure:last-child{align-self:start;margin-top:clamp(25px,5vw,72px)}
+.editorial-material-copy{padding-right:clamp(0px,2vw,24px)}
+.editorial-silhouette{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,8vw,140px);align-items:center;margin-top:clamp(56px,7vw,112px)}
+.editorial-silhouette>div{max-width:43ch}
+.batch-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,100px);align-items:center}
+.batch-lead h2{margin:16px 0 28px}
+.batch-lead .section-intro{font-size:17px;line-height:1.7;max-width:44ch}
+.batch-lead .button{margin-top:26px}
+.batch-request-note{font-size:13px;line-height:1.65;color:var(--muted);max-width:40ch;margin-top:18px}
+.batch-real-garments>figcaption{font-size:12px;line-height:1.6;color:var(--muted);max-width:50ch;margin-top:14px}
+.batch-stages{list-style:none;padding:0;margin:clamp(48px,6vw,88px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--editorial-gap)}
+.batch-stages>li{min-width:0}
+.batch-stages img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.batch-stages figcaption{font-size:10px;color:var(--muted);margin-top:8px}
+.batch-stage-copy{padding-top:20px;border-top:1px solid var(--line);margin-top:20px}
+.batch-stage-copy .editorial-number{margin:0 0 12px}
+.batch-stage-copy h3{font:400 clamp(24px,2.4vw,34px)/1.2 var(--serif);margin:0 0 16px}
+.batch-stage-copy>p:last-child{font-size:15px;line-height:1.7;color:var(--muted);max-width:38ch}
+.batch-visual-note{font-size:12px;color:var(--muted);margin-top:30px;line-height:1.6}
+.batch-conditions{margin-top:30px;border-top:1px solid var(--line);max-width:760px}
+@media(max-width:1100px){.direction-collection{grid-template-columns:1fr}.direction-copy{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}.direction-copy>.direction-caption{grid-column:1/-1}.direction-copy>p{margin:0}.direction-details{grid-column:1}.direction-copy .concept-look-request{grid-column:2;align-self:start;margin-top:15px}.direction-copy .concept-look-request-status{grid-column:1/-1}.editorial-heading h2,.batch-lead h2{font-size:clamp(40px,6vw,72px)}.editorial-materials{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.editorial-material-copy{grid-column:1/-1;max-width:62ch}.editorial-materials>figure:last-child{margin-top:0}}
+@media(max-width:760px){.direction-heading,.editorial-heading,.editorial-construction,.editorial-silhouette,.batch-lead{grid-template-columns:1fr}.clothing-concept-editorial .concept-look-switcher a{padding:14px 4px;font-size:18px}.direction-heading{gap:16px}.direction-space{margin-inline:calc(-1 * var(--gutter,20px));margin-bottom:24px}.direction-space figcaption{padding-inline:var(--gutter,20px)}.direction-products{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 0 14px}.direction-product{flex:0 0 72%;scroll-snap-align:start}.direction-copy{display:block}.direction-copy>p{margin-bottom:14px}.direction-copy .concept-look-request{width:auto;margin-top:18px}.editorial-heading{gap:18px}.editorial-heading>.eyebrow{grid-column:auto}.editorial-heading h2,.batch-lead h2{font-size:clamp(39px,10.8vw,64px)}.editorial-construction{gap:32px}.editorial-portrait{padding:0;width:78%;margin-left:auto!important}.editorial-materials{gap:20px}.editorial-materials .editorial-photo-link>span{font-size:11px}.editorial-silhouette{gap:30px}.editorial-silhouette figure{width:86%}.batch-real-garments{order:0}.batch-stages{grid-template-columns:1fr;gap:38px}.batch-stages>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.batch-stage-copy{padding-top:0;margin-top:0;border:0}.batch-stage-copy h3{font-size:25px}.batch-stage-copy>p:last-child{font-size:14px}.direction-development{margin-top:32px}}
+@media(max-width:480px){.batch-stages>li{grid-template-columns:1fr}.batch-stage-copy{padding-top:0}.batch-stage-copy>p:last-child{max-width:none}.clothing-concept-editorial .concept-look-switcher a{font-size:16px}.editorial-materials{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-silhouette figure{width:100%}.direction-products{margin-right:-20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.clothing-concept-editorial .clothing-direction{animation:none!important}}
+
+.batch-process-photo{display:block}.batch-stages .batch-process-photo img{aspect-ratio:3/2;object-fit:cover}.batch-stages [data-process-photo=selection] img{object-position:50% 35%}.batch-process-photo:focus-visible{outline:2px solid var(--pine);outline-offset:5px}
+/* 22.11.2026: единая светлая студия; текст отдельно от людей. */
+.clothing-studio-hero{background:#FAF8F3;color:#282828}
+.clothing-studio-hero-copy{padding-block:clamp(36px,5vw,72px)}
+.clothing-studio-hero h1{font:400 clamp(38px,5.4vw,86px)/1.12 var(--serif);max-width:22ch;margin:16px 0 24px}
+.clothing-studio-hero .intro{max-width:64ch;color:var(--muted);margin-bottom:28px}
+/* Раскладка первого экрана: два вертикальных образа и колонки фактуры/деталей. Кадры заполняют ячейки без полей. */
+.clothing-mosaic{display:grid;grid-template-columns:3fr 2fr 3fr 2fr;grid-template-rows:repeat(2,clamp(220px,31vh,330px));gap:clamp(6px,.6vw,10px);padding-inline:clamp(6px,.6vw,10px)}
+.clothing-mosaic-tile{margin:0;overflow:hidden;background:#EDEBE6}
+.clothing-mosaic-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.clothing-mosaic-tile--tall{grid-row:span 2}
+.clothing-mosaic-tile--tall img{object-position:50% 30%}
+.clothing-mosaic-tile:nth-child(1){grid-column:1}.clothing-mosaic-tile:nth-child(2),.clothing-mosaic-tile:nth-child(3){grid-column:2}
+.clothing-mosaic-tile:nth-child(4){grid-column:3;grid-row:1/3}.clothing-mosaic-tile:nth-child(5),.clothing-mosaic-tile:nth-child(6){grid-column:4}
+.clothing-mosaic-tile:nth-child(5){grid-row:1}.clothing-mosaic-tile:nth-child(6){grid-row:2}
+.clothing-mosaic-tile:nth-child(2){grid-row:1}.clothing-mosaic-tile:nth-child(3){grid-row:2}
+@media(max-width:760px){.clothing-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}.clothing-mosaic-tile,.clothing-mosaic-tile:nth-child(n){grid-column:auto;grid-row:auto;aspect-ratio:1}.clothing-mosaic-tile--tall,.clothing-mosaic-tile--tall:nth-child(n){grid-column:1/-1;aspect-ratio:3/4}}
+@media(max-width:760px){.clothing-studio-hero h1 .hero-title-line{white-space:normal}}
+
+/* Надя 22.11.2026: три фото партии в одном масштабе – коробку приближаем. */
+.clothing-batch [data-process-photo] .batch-process-photo{display:block;overflow:hidden;aspect-ratio:3/2}
+.clothing-batch [data-process-photo] img{width:100%;height:100%;object-fit:cover}
+.clothing-batch [data-process-photo="packing"] img{transform:scale(1.55);transform-origin:52% 48%}
+
+/* ===== Правки Нади 24.11.2026 ===== */
+/* Концепции одежды: слева ассоциации, в центре парная с людьми, справа модели в цвете концепции. */
+.direction-story{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.6fr) minmax(0,.8fr);grid-template-rows:clamp(380px,34vw,540px);gap:clamp(16px,2vw,28px);align-items:stretch}
+.direction-story-copy{display:flex;flex-direction:column;gap:14px;min-width:0;overflow:auto}
+.direction-story-copy h3{margin:0;font:400 clamp(32px,3vw,48px)/1.05 var(--serif)}
+.direction-story-copy .concept-look-n{margin:0}
+.direction-association{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
+.direction-story-copy .direction-palette{margin:0;font-size:13px;color:var(--muted)}
+.direction-story-copy .concept-look-request{margin-top:auto;align-self:flex-start}
+.direction-story-scene{position:relative;margin:0;min-height:0}
+.direction-story-scene img{display:block;width:100%;height:100%;object-fit:cover}
+.direction-story-scene figcaption{position:absolute;left:12px;bottom:12px;padding:4px 8px;font:400 11px/1.4 var(--sans);color:var(--ink);background:rgba(250,248,243,.78)}
+.direction-story-slides .fade-slides-track{background:var(--product-background,#E8E4DE)}
+.direction-story-slides [data-slide] img{object-fit:cover;object-position:50% 20%}
+@media(max-width:1000px){
+ .direction-story{grid-template-columns:1fr 1fr;grid-template-rows:auto clamp(320px,60vw,520px)}
+ .direction-story-copy{grid-column:1/-1;overflow:visible}
+}
+@media(max-width:620px){
+ .direction-story{grid-template-columns:1fr;grid-template-rows:auto auto clamp(380px,120vw,560px)}
+ .direction-story-scene img{height:auto;aspect-ratio:3/2}
+}
+
+/* «Партия под вашу баню»: текст выше, сменяющиеся этапы на уровне фото справа. */
+.clothing-batch--slides .batch-lead{align-items:stretch}
+.clothing-batch--slides .batch-lead-copy{display:flex;flex-direction:column;gap:14px;min-height:0}
+.clothing-batch--slides .batch-lead-copy h2{margin:0}
+.clothing-batch--slides .batch-lead-copy .section-intro{margin:0}
+.clothing-batch--slides .batch-lead-copy>.button{align-self:flex-start}
+.clothing-batch--slides .batch-slides{flex:1;min-height:clamp(260px,24vw,380px);margin-top:12px}
+.clothing-batch--slides .batch-real-garments{margin:0}
+.clothing-batch--slides .batch-conditions{margin-top:24px}
+@media(max-width:760px){.clothing-batch--slides .batch-slides{flex:none;height:clamp(300px,90vw,460px)}}
+
+/* Заявка, порядок работы и частые вопросы одним экраном. */
+.clothing-order-panel .clothing-order-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:20px}
+.clothing-order-panel .clothing-order-head h2{margin:0;font-size:clamp(30px,3vw,44px)}
+.clothing-order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start}
+.clothing-order-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.clothing-order-steps li{display:grid;grid-template-columns:36px 1fr;gap:2px 10px;padding-top:12px;border-top:1px solid var(--gold-line)}
+.clothing-order-steps .number{grid-row:span 2;margin:0;font:400 13px/1.5 var(--sans);color:var(--gold-text)}
+.clothing-order-steps strong{font:400 18px/1.3 var(--serif)}
+.clothing-order-steps p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.clothing-order-panel .clothing-order-faq{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clothing-order-panel .calculator-disclosure{margin-top:24px}
+@media(max-width:900px){.clothing-order-grid{grid-template-columns:1fr}.clothing-order-panel .clothing-order-faq{grid-template-columns:1fr}}
+/* Перебиваем прежнюю раскладку панелей концепций и общие правила списков калькулятора. */
+.clothing-concept-editorial .concept-look-panels .clothing-direction.direction-story{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.6fr) minmax(0,.8fr);grid-template-rows:clamp(380px,34vw,540px);align-items:stretch}
+.clothing-concept-editorial .concept-look-panels .clothing-direction.direction-story[hidden]{display:none}
+@media(max-width:1000px){.clothing-concept-editorial .concept-look-panels .clothing-direction.direction-story{grid-template-columns:1fr 1fr;grid-template-rows:auto clamp(320px,60vw,520px)}}
+@media(max-width:620px){.clothing-concept-editorial .concept-look-panels .clothing-direction.direction-story{grid-template-columns:1fr;grid-template-rows:auto auto clamp(380px,120vw,560px)}}
+.clothing-order-panel .clothing-order-grid .clothing-order-steps{display:grid;grid-template-columns:1fr;gap:14px}
+.clothing-order-panel .clothing-order-grid .clothing-order-steps li{display:grid;grid-template-columns:36px 1fr;width:auto}
+.clothing-batch--slides .batch-real-garments{display:flex;flex-direction:column;min-height:0}
+.clothing-batch--slides .batch-pairs{flex:1;min-height:clamp(420px,46vw,760px)}
+.clothing-batch--slides .batch-pairs .fade-slides-controls{display:none}
+.clothing-batch--slides .batch-pairs [data-slide] img{object-fit:contain;background:var(--product-background,#E8E4DE)}
+.clothing-batch--slides .batch-pairs [data-slide] a{display:block;height:100%}
+@media(max-width:760px){.clothing-batch--slides .batch-pairs{flex:none;height:clamp(380px,120vw,620px)}}
+.clothing-batch--slides .batch-pairs.is-ready .fade-slides-controls{display:none}
+/* «Как заказать одежду?»: четыре карточки одного размера и кнопка параметров (24.11.2026). */
+.clothing-order-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.clothing-order-panel .clothing-order-card{min-height:200px;margin:0;padding:20px 22px;background:var(--paper-raised);border:1px solid var(--line);border-top:2px solid var(--gold-line);box-sizing:border-box}
+.clothing-order-panel .clothing-order-card summary{font-size:17px;line-height:1.35}
+.clothing-order-card--steps{display:flex;flex-direction:column}
+.clothing-order-card--steps .fade-slides{flex:1}
+.clothing-order-card--steps .fade-slides-track{min-height:120px}
+.clothing-order-card--steps [data-slide]{background:transparent}
+.clothing-order-step .number{display:block;margin:0 0 10px;font:400 12px/1 var(--sans);color:var(--gold-text)}
+.clothing-order-step strong{display:block;margin-bottom:8px;font:400 22px/1.2 var(--serif)}
+.clothing-order-step p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.clothing-order-card--steps .fade-slides-controls{padding-top:12px}
+.clothing-order-card--steps .fade-slides-controls button{width:34px;height:34px;font-size:14px}
+.clothing-order-panel .calculator-disclosure{margin-top:28px;border:0}
+.clothing-order-panel .calculator-disclosure>summary{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border:1px solid var(--gold-line);background:var(--paper-raised,#F1E7D9);font:500 16px/1.2 var(--sans);color:var(--ink);cursor:pointer;list-style:none}
+.clothing-order-panel .calculator-disclosure>summary::-webkit-details-marker{display:none}
+.clothing-order-panel .calculator-disclosure>summary::after{content:"↓";position:static;transform:none;border:0;width:auto;height:auto}
+.clothing-order-panel .calculator-disclosure[open]>summary::after{content:"↑"}
+.clothing-order-panel .calculator-disclosure>summary:hover{background:#EBDDC6}
+@media(max-width:1000px){.clothing-order-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.clothing-order-cards{grid-template-columns:1fr}.clothing-order-panel .clothing-order-card{min-height:0}}
+.fade-slides .clothing-order-step>span.number{position:static;display:block;padding:0;background:none;font:400 12px/1 var(--sans);color:var(--gold-text);margin:0 0 10px}
+/* Правка Нади 24.11.2026 (2): карточки ниже, шаги шире и выделены, меняются сами без стрелок. */
+.clothing-order-panel .clothing-order-head{display:grid;margin-bottom:24px}
+.clothing-order-cards{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr))}
+.clothing-order-panel .clothing-order-card{min-height:150px;padding:18px 20px}
+.clothing-order-card--steps{background:#EFE8DA!important;border-top-color:var(--ink)!important}
+.clothing-order-card--steps .fade-slides-controls{display:none!important}
+.clothing-order-card--steps .fade-slides-track{min-height:112px}
+@media(max-width:1000px){.clothing-order-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.clothing-order-card--steps{grid-column:1/-1}}
+@media(max-width:560px){.clothing-order-cards{grid-template-columns:1fr}}
+/* Шапки и аксессуары: слева текст и две одинаковые фотографии пониже, справа сменяющиеся отзывы WB. */
+.headwear-block{padding-top:0}
+.catalogue-headwear-samples--aside .headwear-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.catalogue-headwear-samples--aside .catalogue-headwear-sample-grid{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.catalogue-headwear-sample-grid>figure{min-width:0;scroll-snap-align:start}
+.catalogue-headwear-samples--aside .catalogue-headwear-sample-image img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;margin:0;padding:0}
+@media(max-width:900px){.catalogue-headwear-samples--aside .headwear-layout{grid-template-columns:1fr}}
+.catalogue-headwear-samples--aside .catalogue-headwear-sample-image{display:block;height:auto!important;min-height:0!important;aspect-ratio:4/3;overflow:hidden}.catalogue-headwear-samples--aside .catalogue-headwear-sample-image img{height:100%!important;max-height:none!important}
+@media(max-width:900px){.catalogue-headwear-samples--aside .headwear-layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.catalogue-headwear-samples--aside .catalogue-headwear-sample-grid{grid-auto-columns:85%}}
+/* «Банная одежда в деталях» (24.11.2026): пять одинаковых кадров в одной гамме. */
+.clothing-details-strip .detail-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.detail-tile{position:relative;margin:0;overflow:hidden;background:var(--paper)}
+.detail-tile .detail-tile-link{display:block;aspect-ratio:1;overflow:hidden}
+.detail-tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:none}
+
+.detail-tile figcaption{position:static;padding:12px 0 0;font:400 16px/1.45 var(--sans);color:var(--ink);background:var(--paper)}
+.detail-tile-n{position:absolute;z-index:1;left:12px;top:10px;font:400 12px/1 var(--sans);color:#FAF8F3;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.detail-strip-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:20px 0 0}
+@media(prefers-reduced-motion:reduce){.detail-tile img{transition:none}}
+/* На узких экранах пять кадров идут лентой с прокруткой, без одинокого последнего кадра. */
+@media(max-width:900px){.clothing-details-strip .detail-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,26vw);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:6px}.clothing-details-strip .detail-tile{scroll-snap-align:start}}
+@media(max-width:560px){.clothing-details-strip .detail-strip{grid-auto-columns:44vw}}
+/* «Текстиль для вашей бани»: рядом с кнопкой – ссылка на готовые модели (правка Нади 24.11.2026). */
+.batch-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:0}
+/* Коллекция без лишней пустоты (правка Нади 24.11.2026): короткие ссылки и условие одной тонкой строкой. */
+.catalogue-intro-line--compact{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:18px 0 8px;padding:10px 0;border-block:1px solid var(--line);font:400 14px/1.4 var(--sans)}
+.catalogue-intro-line--compact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-line)}
+.catalogue-intro-line--compact a:hover{color:var(--gold-text)}
+.catalogue-intro-line--compact p{margin:0 0 0 auto;color:var(--muted);font-size:13px}
+#our-clothing>.section-head,#our-clothing>h2{margin-bottom:20px}
+/* Корпоративный заказ этапами (правка Нади 24.11.2026). */
+.corporate-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin:0;padding:0;list-style:none}
+.corporate-steps li{border-top:1px solid var(--gold-line);padding-top:14px;min-width:0}
+.corporate-steps figure{margin:0 0 14px;aspect-ratio:4/3;overflow:hidden}
+.corporate-steps img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.corporate-steps li:hover img{transform:scale(1.04)}
+.corporate-steps .number{font:400 13px/1 var(--serif);color:var(--gold-text)}
+.corporate-steps h3{margin:8px 0 6px;font:400 clamp(20px,1.7vw,26px)/1.2 var(--serif)}
+.corporate-steps p{margin:0;font:400 15px/1.5 var(--sans);color:var(--muted)}
+.corporate-note{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin:18px 0 0;font:400 13px/1.4 var(--sans);color:var(--muted)}
+@media(max-width:900px){.corporate-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.corporate-steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78vw;overflow-x:auto;scroll-snap-type:x mandatory}.corporate-steps li{scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.corporate-steps img{transition:none}}
+
+/* Подлинные фотографии корпоративного заказа. */
+.corporate-steps picture{display:block;width:100%;height:100%}
+.corporate-steps .corporate-photo--whole{background:#faf8f3}
+.corporate-steps .corporate-photo--whole img{object-fit:contain}
+.corporate-steps li:hover img{transform:none}
+
+/* Full pairs: reserve a separate caption row; no overlay across heads or feet. */
+.clothing-batch--slides .batch-pairs [data-slide]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.clothing-batch--slides .batch-pairs [data-slide]>a{min-height:0;height:100%;overflow:hidden}
+.clothing-batch--slides .batch-pairs [data-slide] picture{display:block;height:100%;width:100%}
+.clothing-batch--slides .batch-pairs [data-slide] img{width:100%;height:100%;max-height:100%;object-fit:contain!important;transform:none}
+.clothing-batch--slides .batch-pairs [data-slide]>figcaption{position:static;padding:10px 14px;background:var(--product-background)}
+.clothing-batch--slides .batch-pairs figcaption nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+.clothing-batch--slides .batch-pairs figcaption nav a{height:auto;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+
+.clothing-mosaic-tile>a{display:block;width:100%;height:100%}.clothing-mosaic-tile>a picture{display:block;width:100%;height:100%}
+
+.clothing-batch--slides .batch-pairs.is-ready .batch-pair[data-slide]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+
+.clothing-mosaic-tile--detail img{object-fit:cover!important;background:var(--product-background)}
+.catalogue-headwear-samples--aside [data-headwear-sample=skazka-altaya-tags] img{object-fit:cover;object-position:50% 100%}
+
+.detail-tile--pocket img{object-fit:cover;object-position:50% 55%}
+
+.headwear-sample--logo .catalogue-headwear-sample-image,.headwear-sample--logo .catalogue-headwear-sample-image img{background:#333b32!important}
+.catalogue-headwear-samples--aside .headwear-sample--logo .catalogue-headwear-sample-image img{object-fit:contain!important;padding:30px;box-sizing:border-box}
+.headwear-sample-controls{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.headwear-sample-controls button{width:44px;height:44px;border:1px solid var(--gold-line);background:var(--paper);color:var(--ink);cursor:pointer}
+.catalogue-headwear-clients{flex-wrap:wrap;gap:20px}
+.client-mark{display:inline-flex;align-items:center;justify-content:center;min-width:100px;max-width:190px}
+.client-mark img{object-fit:contain;width:160px;height:64px}
+.client-logo--zhivye-izby img{filter:brightness(.25)}
+.client-name{font:400 23px/1.2 var(--serif);text-align:center;color:var(--ink)}
+.client-name small{display:block;margin-top:4px;font:400 12px/1.3 var(--sans);color:var(--muted)}
+
+.page-equipment #clothing-concept .batch-pairs [data-slide] img{object-fit:contain!important;object-position:center bottom;transform:none!important}
+
+.corporate-steps figure>.catalogue-headwear-sample-image{display:block;width:100%;height:100%}
+
+/* Все четыре изображения заполняют превью; полный кадр доступен по нажатию. */
+#corporate-case .corporate-steps figure{padding:0;border:0;background:transparent}
+#corporate-case .corporate-image-open{display:block;width:100%!important;height:100%!important;max-width:none;aspect-ratio:auto;padding:0!important;margin:0;border:0;cursor:zoom-in}
+#corporate-case .corporate-image-open img{display:block;width:100%!important;height:100%!important;max-width:none;object-fit:cover!important;object-position:center;padding:0!important;border:0}
+
+/* Четыре заказа видны сразу, без горизонтальной ленты и стрелок. */
+.catalogue-headwear-samples .catalogue-headwear-sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:28px 24px;overflow:visible;max-width:none;scroll-snap-type:none}
+.catalogue-headwear-samples .catalogue-headwear-sample-grid>figure{min-width:0;margin:0}
+.catalogue-headwear-samples .catalogue-headwear-sample-image{cursor:zoom-in;transition:transform .2s ease}
+@media(hover:hover){.catalogue-headwear-samples .catalogue-headwear-sample-image:hover{transform:translateY(-3px)}}
+.catalogue-headwear-clients{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:16px}
+.catalogue-headwear-clients .client-mark{width:100%;min-width:0;max-width:100%}
+.catalogue-headwear-clients .client-mark img{width:100%;max-width:150px;height:58px;object-fit:contain}
+@media(max-width:560px){.catalogue-headwear-samples .catalogue-headwear-sample-grid{grid-template-columns:minmax(0,1fr)!important}.catalogue-headwear-clients{gap:10px}.catalogue-headwear-clients .client-mark img{height:42px}}
+@media(prefers-reduced-motion:reduce){.catalogue-headwear-samples .catalogue-headwear-sample-image{transition:none}.catalogue-headwear-samples .catalogue-headwear-sample-image:hover{transform:none}}
+
+/* 26.11: заказ «Живые избы» — карман крупно, фотография заполняет обложку. */
+[data-headwear-sample="zhivye-izby-order"] .catalogue-headwear-sample-image img{width:100%;height:100%;object-fit:cover!important;object-position:50% 35%}
+
+@media(min-width:901px){#corporate-case .corporate-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Мозаика настоящих съёмок после деталей одежды. */
+.clothing-mosaic--after-details{margin-block:clamp(24px,4vw,64px)}
+
+/* Keep Pavel, his hat and broom visible in the documentary portrait. */
+#corporate-case .corporate-image-open:has(img[src*="studio-pavel-steam"]){background:#373633}
+#corporate-case .corporate-image-open img[src*="studio-pavel-steam"]{object-fit:contain!important}
+
+/* Verba uses the same wide composition as its news card, without side bars. */
+[data-headwear-sample="verba-embroidery"] .catalogue-headwear-sample-image img{object-fit:cover!important;object-position:60% 50%;width:100%;height:100%}
+
+/* Geoproekt packaging fills the sample frame without side bars. */
+[data-headwear-sample="geoproekt-order"] .catalogue-headwear-sample-image img{object-fit:cover!important;object-position:50% 50%;width:100%!important;height:100%!important}
+
+/* Models and their real square details form one shared editorial block. */
+.clothing-details-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.clothing-detail-look{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:12px;min-width:0;align-items:start}
+.clothing-details-combined figure{margin:0;min-width:0}
+.clothing-detail-look-main>a{display:block;aspect-ratio:3/4;background:var(--product-background,#FAF8F3)}
+.clothing-detail-look-main img,.clothing-detail-look-main picture{display:block;width:100%;height:100%;object-fit:contain!important}
+.clothing-detail-look-closeups{display:grid;gap:16px;min-width:0}
+.clothing-details-combined .look-detail-image{display:block;position:relative;aspect-ratio:1;overflow:hidden;padding:0;background:var(--product-background,#FAF8F3)}
+.clothing-details-combined .look-detail-image img{display:block;width:100%;height:100%;object-fit:cover;transform:none}
+.clothing-details-combined .look-detail-image--strap img{position:absolute;width:600%!important;height:900%!important;max-width:none;left:-292.5%;top:-437.5%;object-fit:fill!important}
+.clothing-details-combined .look-detail figcaption{font:400 clamp(12px,.9vw,15px)/1.45 var(--sans);margin-top:8px;color:var(--ink)}
+@media(max-width:1100px){.clothing-details-looks{grid-template-columns:1fr}.clothing-detail-look{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}.clothing-detail-look-main>a{aspect-ratio:3/4}.clothing-detail-look-closeups{gap:20px}.clothing-details-combined .look-detail figcaption{font-size:15px}}
+@media(max-width:540px){.clothing-detail-look{gap:12px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.clothing-detail-look-closeups{gap:14px}.clothing-details-combined .look-detail figcaption{font-size:12px}}
+
+/* FINAL MASTER 26.11.2026: крупные настоящие материалы и авторские разработки. */
+.clothing-development-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin:36px 0 56px}
+.clothing-development-levels article{padding-top:20px;border-top:1px solid var(--line)}
+.clothing-development-levels h3{font:400 clamp(25px,2.5vw,38px)/1.15 var(--serif);margin:12px 0 16px}
+.clothing-development-levels p{font-size:15px;line-height:1.65;color:var(--muted);max-width:41ch}
+.clothing-concept-examples{font-size:14px;line-height:1.6;color:var(--muted);margin:24px 0 0}
+.clothing-development-process{margin-top:clamp(48px,6vw,88px);padding-top:32px;border-top:1px solid var(--line)}
+.clothing-development-process-head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
+.clothing-development-process h3{font:400 clamp(32px,3.5vw,52px)/1.12 var(--serif);margin:0}
+.clothing-development-process-head p,.clothing-development-cost{font-size:15px;line-height:1.7;color:var(--muted);max-width:70ch}
+.clothing-development-stages{display:flex;flex-wrap:wrap;gap:10px 0;list-style:none;padding:0;margin:28px 0}
+.clothing-development-stages li{font-size:13px;line-height:1.6}
+.clothing-development-stages li+li::before{content:"→";padding:0 12px;color:var(--muted)}
+.clothing-development-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.clothing-development-photos figure{margin:0;min-width:0}
+.clothing-development-photos a{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--product-background,#FAF8F3)}
+.clothing-development-photos img{display:block;width:100%;height:100%;object-fit:cover}
+.clothing-development-photos figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.clothing-development-cost{margin:26px 0 22px}
+.clothing-development-cta{max-width:100%;white-space:normal;text-align:left;line-height:1.4}
+.muslin-development .section-head h2{font:400 clamp(38px,5vw,70px)/1.1 var(--serif)}
+.muslin-editorial-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:center}
+.muslin-editorial-strip figure{margin:0;min-width:0}
+.muslin-editorial-strip a{display:block;background:var(--paper-raised,#EFE8DA)}
+.muslin-editorial-strip img{display:block;width:100%;height:auto;object-fit:contain}
+.muslin-editorial-strip figcaption{font-size:13px;line-height:1.5;margin-top:10px;color:var(--muted)}
+.muslin-development-note{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;margin-top:26px}
+.muslin-development-note p{font-size:15px;line-height:1.7;color:var(--muted);margin:0;max-width:68ch}
+.muslin-development-note .muslin-owner-credit{font-size:12px;align-self:end}
+.clothing-details-looks{grid-template-columns:1fr;gap:clamp(36px,5vw,72px)}
+.clothing-detail-look{grid-template-columns:minmax(0,1.15fr) minmax(0,1.85fr);gap:clamp(18px,3vw,48px)}
+.clothing-detail-look-closeups{grid-template-columns:repeat(2,minmax(0,1fr));align-self:center;gap:clamp(14px,2vw,28px)}
+.clothing-details-combined .look-detail-image{aspect-ratio:4/5}
+.clothing-details-combined .look-detail figcaption{font-size:14px}
+#corporate-case .corporate-figure--whole .corporate-image-open img{object-fit:contain!important;background:var(--product-background,#FAF8F3)}
+.catalogue-headwear-samples--aside [data-headwear-sample=zhivye-izby-order] img,
+.catalogue-headwear-samples--aside [data-headwear-sample=geoproekt-order] img{object-fit:cover!important;object-position:center!important;background:var(--product-background,#FAF8F3)}
+.catalogue-headwear-samples--aside [data-headwear-sample=skazka-altaya-tags] img{object-fit:cover!important;object-position:center!important}
+.corporate-packaging-concept{max-width:760px;border-top:1px solid var(--line);margin:28px 0}
+.corporate-packaging-concept summary{cursor:pointer;padding:16px 0;font-size:15px}
+.corporate-packaging-concept p{font-size:14px;line-height:1.7;color:var(--muted)}
+@media(max-width:900px){
+ .clothing-development-levels{grid-template-columns:1fr;gap:24px}
+ .clothing-development-levels p{max-width:65ch}
+ .clothing-development-process-head,.muslin-development-note{grid-template-columns:1fr;gap:18px}
+ .clothing-detail-look{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+ .clothing-detail-look-closeups{grid-template-columns:1fr}
+ .clothing-details-combined .look-detail-image{aspect-ratio:5/4}
+}
+@media(max-width:620px){
+ .clothing-development-photos{display:flex;gap:16px;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+ .clothing-development-photos figure{flex:0 0 84%;scroll-snap-align:start}
+ .muslin-editorial-strip{display:flex;gap:16px;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:12px;align-items:start}
+ .muslin-editorial-strip figure{flex:0 0 82%;scroll-snap-align:start}
+ .muslin-editorial-strip a{aspect-ratio:3/4}
+ .muslin-editorial-strip img{height:100%;object-fit:contain}
+ .clothing-detail-look{grid-template-columns:1fr;gap:18px}
+ .clothing-detail-look-main>a{max-height:none;aspect-ratio:3/4}
+ .clothing-detail-look-closeups{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .clothing-details-combined .look-detail-image{aspect-ratio:4/5}
+ .clothing-details-combined .look-detail figcaption{font-size:12px}
+}
+
+/* Редакционная съёмка не наследует товарную рамку 3:4. */
+.muslin-editorial-strip .catalogue-headwear-sample-image{height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden}
+@media(max-width:620px){.muslin-editorial-strip .catalogue-headwear-sample-image{aspect-ratio:3/4!important}.muslin-editorial-strip .catalogue-headwear-sample-image img{height:100%;max-height:none;object-fit:contain}}
+
+/* Две крупные фотографии заказов в ряду: видны вязка, вышивка и кожа. */
+@media(min-width:901px){#corporate-case .corporate-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}}
+
+/* Прямое восстановление компактных модулей, 26.11.2026. Только эти разделы. */
+.clothing-details-combined .clothing-details-looks{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 24px)/2);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.clothing-details-combined .clothing-detail-look{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;min-width:0;scroll-snap-align:start}
+.clothing-details-combined .clothing-detail-look-main{margin:0;min-height:0}
+.clothing-details-combined .clothing-detail-look-main>a{height:100%;width:100%;aspect-ratio:auto;max-height:none;display:block;background:var(--product-background,#FAF8F3)}
+.clothing-details-combined .clothing-detail-look-main img{width:100%;height:100%;object-fit:contain;object-position:center}
+.clothing-details-combined .clothing-detail-look-closeups{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;align-self:stretch;gap:12px;min-width:0}
+.clothing-details-combined .look-detail{margin:0;min-width:0;position:relative}
+.clothing-details-combined .look-detail-image{display:block;width:100%;height:auto!important;min-height:0!important;aspect-ratio:1!important;overflow:hidden}
+.clothing-details-combined .look-detail-image img{width:100%;height:100%;object-fit:cover}
+.clothing-details-combined .look-detail figcaption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.editorial-gallery-controls{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:16px;font-size:12px;color:var(--muted)}
+.editorial-gallery-controls button{width:42px;height:42px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.editorial-gallery-controls button:disabled{opacity:.35;cursor:default}
+.clothing-details-gallery,.headwear-main [data-horizontal-gallery]{min-width:0;max-width:100%}
+.muslin-development .muslin-editorial-strip{display:grid;grid-template-columns:minmax(0,.6667fr) minmax(0,1.5fr) minmax(0,.75fr);align-items:start;gap:20px}
+.muslin-development .muslin-editorial-strip figure{margin:0;min-width:0}
+.muslin-development .muslin-editorial-strip .catalogue-headwear-sample-image{height:auto!important;min-height:0!important;aspect-ratio:var(--native-ratio)!important}
+.muslin-development .muslin-editorial-strip img{height:100%;max-height:none;object-fit:contain}
+@media(max-width:900px){.clothing-details-combined .clothing-details-looks{grid-auto-columns:90%}}
+@media(max-width:620px){
+ .clothing-details-combined .clothing-detail-look{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+ .clothing-details-combined .clothing-detail-look-closeups{gap:10px}
+ .muslin-development .muslin-editorial-strip{display:flex;overflow:auto;gap:16px;scroll-snap-type:x mandatory;align-items:start}
+ .muslin-development .muslin-editorial-strip figure{flex:none;width:calc(380px * var(--native-ratio));max-width:none;scroll-snap-align:start}
+ .muslin-development .muslin-editorial-strip .catalogue-headwear-sample-image{height:380px!important}
+}
+
+/* Три настоящих предметных кадра: общий формат и спокойная шоколадная палитра. */
+.clothing-development-photos a{background:#e9e1d4}
+.clothing-development-photos figure:nth-child(2) img{object-position:50% 68%}
+.clothing-development-photos figure:nth-child(3) img{object-fit:cover;object-position:50% 50%}
+
+.clothing-details-combined .clothing-detail-look{align-items:stretch}
+
+/* Основные разделы одежды разделены заголовками, без лишних пустых полос. */
+.page-clothing main>.wrap>.section{border-bottom:0;padding-bottom:40px}
+.page-clothing main>.wrap>.section:last-of-type{padding-bottom:0}
+
+.clothing-development-photos figcaption small{display:block;font-size:11px;line-height:1.5;margin-top:3px}

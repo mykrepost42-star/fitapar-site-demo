@@ -1,0 +1,125 @@
+/* «Строительство», правка Нади 24.11.2026: этапы с визуализациями, бочки, полоса над расчётом. */
+.build-steps{display:grid;gap:clamp(14px,1.6vw,24px);margin:0;padding:0;list-style:none}
+.build-steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.build-steps--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.build-steps--5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.build-steps--6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:clamp(24px,2.4vw,36px)}
+.build-steps li{display:flex;flex-direction:column;min-width:0;border-top:1px solid var(--gold-line);padding-top:14px}
+.build-steps figure{margin:0 0 14px;aspect-ratio:4/3;overflow:hidden;background:var(--paper-raised)}
+.build-steps img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.build-steps li:hover img{transform:scale(1.04)}
+.build-steps .number{font:400 13px/1 var(--serif);color:var(--gold-text);letter-spacing:.06em}
+.build-steps h3{margin:8px 0 6px;font:400 clamp(20px,1.7vw,26px)/1.2 var(--serif)}
+.build-steps p{margin:0;font:400 15px/1.5 var(--sans);color:var(--muted)}
+.build-note{margin:18px 0 0;font:400 13px/1.4 var(--sans);color:var(--muted)}
+.build-more{margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.build-more>summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:12px 0;cursor:pointer;list-style:none;font:400 18px/1.3 var(--sans)}
+.build-more>summary::-webkit-details-marker{display:none}
+.build-more>summary::after{content:"+";font-size:22px;color:var(--gold-text)}
+.build-more[open]>summary::after{content:"–"}
+.build-more>summary:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+.build-more[open]{padding-bottom:20px}
+/* Бочки: свои визуализации */
+.barrel-gallery--visual{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;margin:24px 0 8px}
+.barrel-gallery--visual figure{margin:0;overflow:hidden}
+.barrel-gallery--visual .barrel-gallery-main{grid-row:1/3}
+.barrel-gallery--visual img{display:block;width:100%;height:100%;object-fit:cover}
+.barrel-gallery-note{grid-column:1/-1;margin:4px 0 0;font:400 13px/1.4 var(--sans);color:var(--muted)}
+.ready-card .ready-photo{margin:0 0 16px;aspect-ratio:4/3;overflow:hidden}
+.ready-card .ready-photo img{display:block;width:100%;height:100%;object-fit:cover}
+/* Полоса над расчётом площади */
+.build-calc-band{width:100vw;margin:clamp(24px,3vw,40px) calc(50% - 50vw) 0;position:relative}
+.build-calc-band img{display:block;width:100%;height:clamp(200px,22vw,360px);object-fit:cover;object-position:50% 70%}
+.build-calc-band figcaption{width:min(var(--max),calc(100% - 2 * var(--gutter)));margin:6px auto 0;font:400 11px/1.4 var(--sans);color:var(--muted)}
+@media (max-width:1000px){.build-steps--4,.build-steps--5,.build-steps--6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+ .build-steps--3,.build-steps--4,.build-steps--5,.build-steps--6{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78vw;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+ .build-steps li{scroll-snap-align:start}
+ .barrel-gallery--visual{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .barrel-gallery--visual .barrel-gallery-main{grid-column:1/-1;grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){.build-steps img{transition:none}}
+/* «Какой будет ваша парная» как направления на «Комплектации»: слева текст и детали, справа кадр (правка Нади 24.11.2026). */
+.page-spaces .steam-concepts [data-steam-panel]{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,3vw,48px);row-gap:18px;align-items:start}
+.page-spaces .steam-concepts [data-steam-panel][hidden]{display:none}
+.page-spaces .steam-concepts .steam-overview{grid-column:2;grid-row:1/span 6;margin:0;position:sticky;top:120px}
+.page-spaces .steam-concepts .steam-overview img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.page-spaces .steam-concepts [data-steam-panel]>:not(.steam-overview){grid-column:1;min-width:0}
+.page-spaces .steam-concepts .steam-story{display:block;margin:0;padding:0;border:0}
+.page-spaces .steam-concepts .steam-story h3{margin:4px 0 10px;font:400 clamp(30px,3vw,44px)/1.08 var(--serif)}
+.page-spaces .steam-concepts .steam-story p{margin:0 0 10px}
+.page-spaces .steam-concepts .steam-key-items{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--line)}
+.page-spaces .steam-concepts .steam-key-items article{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.page-spaces .steam-concepts .steam-key-items .number{grid-row:span 2;font:400 13px/1.6 var(--serif);color:var(--gold-text)}
+.page-spaces .steam-concepts .steam-key-items h4{margin:0 0 2px;font:400 19px/1.25 var(--serif)}
+.page-spaces .steam-concepts .steam-key-items p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.page-spaces .steam-concepts .steam-specs{margin:0}
+@media (max-width:900px){
+ .page-spaces .steam-concepts [data-steam-panel]{grid-template-columns:minmax(0,1fr)}
+ .page-spaces .steam-concepts .steam-overview{grid-column:1;grid-row:auto;position:static}
+}
+
+.barrel-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:26px 0}.barrel-offers article{min-width:0}.barrel-offers figure{margin:0;aspect-ratio:4/3;background:var(--paper-raised);overflow:hidden}.barrel-offers figure img{display:block;width:100%;height:100%;object-fit:contain}.barrel-offers h4{font:400 clamp(25px,2.4vw,34px)/1.2 var(--serif);margin:22px 0 12px}.barrel-offers p{max-width:52ch}.barrel-offers .barrels-price{font-size:21px;color:var(--ink)}@media(max-width:760px){.barrel-offers{grid-template-columns:1fr;gap:38px}}
+
+/* Compact construction route and technology disclosure, without empty bands. */
+.page-spaces .construction-offer{padding-bottom:28px}
+.page-spaces .construction-system{margin-top:26px;padding:22px 24px;background:#EFF0EA}
+.page-spaces .construction-system h3{margin:0 0 18px;font:400 26px/1.25 var(--serif)}
+.page-spaces .construction-route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;list-style:none;margin:0 0 16px;padding:0;counter-reset:route}
+.page-spaces .construction-route li{counter-increment:route;position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font:400 14px/1.5 var(--sans)}
+.page-spaces .construction-route li:before{content:counter(route,decimal-leading-zero);font-size:11px;color:var(--gold-text)}
+.page-spaces .construction-system>p{margin:0;font:400 14px/1.6 var(--sans)}
+.page-spaces .construction-technology{margin-top:18px;padding:8px 0}
+.page-spaces .construction-technology>summary{min-height:40px;font:500 15px/1.5 var(--sans)}
+.page-spaces .barrel-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.page-spaces .barrel-offers figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#EEF0EA}
+.page-spaces .barrel-offers figure img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.page-spaces .barrel-offers h4{font-family:var(--serif);font-size:clamp(25px,2.3vw,34px);margin:18px 0 10px}
+.page-spaces .barrel-offers p:not(.barrels-price){font:400 16px/1.65 var(--sans);margin:8px 0}
+.page-spaces .barrel-offers .barrel-gallery-note{font-size:12px!important;color:var(--muted)}
+.page-spaces .barrel-offers .barrels-price{font:500 20px/1.4 var(--sans);margin:14px 0}
+.page-spaces .barrel-offers .button{font-size:14px;min-height:44px;padding:12px 18px;margin-top:12px}
+@media(max-width:760px){.page-spaces .barrel-offers{grid-template-columns:1fr;gap:28px}.page-spaces .construction-system{padding:18px}}
+
+.construction-private-size{white-space:nowrap;font-size:clamp(11px,.92vw,14px)}
+.construction-step-symbol{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--gold-line);border-radius:50%;font:30px/1 var(--serif);color:var(--gold-text)}
+.page-spaces .construction-route li:not(:last-child):after{content:'→';position:absolute;top:29px;right:8px;color:var(--gold-text)}
+.barrel-description>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font:400 clamp(23px,2vw,30px)/1.3 var(--serif);list-style:none}
+.barrel-description>summary::-webkit-details-marker{display:none}
+.barrel-description[open]>summary span{transform:rotate(45deg)}
+.barrel-description h5{font:500 16px/1.5 var(--sans);margin:18px 0 8px}
+.barrel-description>ul{font:14px/1.65 var(--sans)}
+@media(max-width:760px){.page-spaces .construction-route{grid-template-columns:repeat(2,minmax(0,1fr))}.construction-private-size{font-size:14px}.page-spaces .barrel-offers{gap:18px;margin:14px 0}.page-spaces .construction-route li:nth-child(even):after{content:none}}
+
+.construction-step-symbol svg{width:36px;height:36px}
+.barrel-description>summary{display:block}
+.barrel-summary-title{display:flex;justify-content:space-between;align-items:center;padding-top:14px}
+.barrel-description[open]>summary .barrel-summary-title{transform:none}
+.barrel-description[open]>summary .barrel-summary-title>span{transform:rotate(45deg)}
+
+.construction-route-visual .construction-route-intro{color:var(--muted);font-size:15px}
+.construction-route-visual .concept-tabs{overflow-x:auto;scrollbar-width:thin}
+.construction-route-visual .concept-tabs button{flex:1 0 140px;font-size:18px}
+.construction-route-visual .concept-panel{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.construction-route-visual .concept-panel[hidden]{display:none}
+.construction-route-visual .concept-copy h4{font:400 clamp(25px,2.5vw,36px)/1.25 var(--serif);margin:12px 0 18px}
+.construction-route-visual .concept-copy>p{font-size:16px;line-height:1.7}
+.construction-route-visual .concept-panel figure a{display:block;background:var(--paper)}
+.construction-route-visual .concept-panel img{display:block;width:100%;height:360px;object-fit:contain}
+.construction-route-visual .concept-facts{margin-top:20px}
+.construction-route-visual .concept-facts>div{grid-template-columns:90px minmax(0,1fr)}
+.construction-route-visual .construction-route-links{margin-top:20px}
+@media(max-width:760px){.construction-route-visual .concept-panel{grid-template-columns:1fr;gap:20px}.construction-route-visual .concept-panel figure{grid-row:1}.construction-route-visual .concept-panel img{height:250px}.construction-route-visual .concept-tabs button{flex-basis:168px}}
+
+.barrel-summary-title{font:400 clamp(17px,1.55vw,23px)/1.4 var(--serif)}
+.barrel-price-note{grid-column:1/-1;font:400 12px/1.6 var(--sans);color:var(--muted);margin-top:0}
+.barrel-parameters{display:inline-block;margin:16px 0 8px}
+.ready-card>.button{margin-top:18px;align-self:flex-start}
+
+/* Construction stages share the restrained tab treatment of the interior concepts. */
+.page-spaces .construction-system.construction-route-visual{background:transparent;padding:26px 0;margin-top:26px}
+.construction-route-visual .concept-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;overflow:visible;border-bottom:1px solid var(--line);margin:26px 0 30px}
+.construction-route-visual .concept-tabs button{display:flex;align-items:flex-start;gap:10px;min-width:0;min-height:94px;padding:16px 10px 20px;font:400 clamp(17px,1.4vw,24px)/1.25 var(--serif);white-space:normal;text-align:left;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted)}
+.construction-route-visual .concept-tabs button>span{flex:none;font:400 11px/1.6 var(--sans);color:var(--gold-text);padding-top:3px}
+.construction-route-visual .concept-tabs button[aria-selected="true"]{border-bottom-color:var(--ink);background:transparent;color:var(--ink)}
+@media(max-width:1000px){.construction-route-visual .concept-tabs{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.construction-route-visual .concept-tabs::-webkit-scrollbar{display:none}.construction-route-visual .concept-tabs button{flex:0 0 165px;scroll-snap-align:start;font-size:21px}}

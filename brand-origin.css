@@ -1,0 +1,27 @@
+/* 01.12.2026: «От знака к делу» на странице «О бренде» */
+.origin-list{list-style:none;margin:40px 0 0;padding:0}
+.origin-chapter{display:grid;grid-template-columns:120px minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3.5vw,56px);padding:clamp(28px,3.5vw,48px) 0;border-top:1px solid var(--line);align-items:start}
+.origin-chapter:last-child{border-bottom:1px solid var(--line)}
+.origin-meta{display:flex;flex-direction:column;gap:6px}
+.origin-n{font:400 13px/1.4 var(--sans);letter-spacing:.08em;color:var(--pine)}
+.origin-year{font:400 clamp(22px,2vw,28px)/1.1 var(--serif);color:var(--gold-text)}
+.origin-copy h3{font:400 clamp(24px,2.3vw,34px)/1.18 var(--serif);margin:0 0 14px}
+.origin-copy>p{font-size:16px;line-height:1.7;margin:0 0 16px;max-width:60ch}
+.origin-value{display:block;border-left:2px solid var(--pine);padding:4px 0 4px 14px;color:var(--ink)}
+.origin-value span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);margin-bottom:4px}
+.origin-copy .topic-link{display:inline-block;margin-top:4px}
+.origin-figures{display:grid;gap:12px}
+.origin-figures.is-pair{grid-template-columns:1fr 1fr}
+.origin-media{margin:0}
+.origin-media img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;background:var(--surface,#F0F0EE)}
+.origin-figures.is-pair .origin-media img{aspect-ratio:1;height:auto}
+.origin-media.is-contain img{object-fit:contain;padding:28px;box-sizing:border-box;aspect-ratio:1;max-height:340px;background:var(--paper)}
+.origin-media figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.origin-palette{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:0 0 16px}
+.origin-palette li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.origin-palette span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+@media (max-width:900px){
+ .origin-chapter{grid-template-columns:1fr;gap:14px}
+ .origin-meta{flex-direction:row;align-items:baseline;gap:14px}
+ .origin-media img{max-height:360px}
+}

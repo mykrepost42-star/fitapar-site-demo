@@ -1,0 +1,128 @@
+[
+ {
+  "name": "spaces-hero",
+  "title": "Пространства: первый экран",
+  "width": 1440,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "spaces-hero",
+  "title": "Пространства: первый экран",
+  "width": 390,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "spaces-language",
+  "title": "Пространства: архитектурный язык и схема зон",
+  "width": 1440,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "spaces-language",
+  "title": "Пространства: архитектурный язык и схема зон",
+  "width": 390,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "spaces-concept",
+  "title": "Пространства: как рождается концепция",
+  "width": 1440,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "spaces-concept",
+  "title": "Пространства: как рождается концепция",
+  "width": 390,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "home-band",
+  "title": "Главная: полоса пространств",
+  "width": 1440,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "home-band",
+  "title": "Главная: полоса пространств",
+  "width": 390,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "home-clothing-card",
+  "title": "Главная: задачи собственника",
+  "width": 1440,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "home-clothing-card",
+  "title": "Главная: задачи собственника",
+  "width": 390,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "clothing-idea",
+  "title": "Одежда: от идеи до партии",
+  "width": 1440,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "clothing-idea",
+  "title": "Одежда: от идеи до партии",
+  "width": 390,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "about-story",
+  "title": "О бренде: история и смыслы",
+  "width": 1440,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "name": "about-story",
+  "title": "О бренде: история и смыслы",
+  "width": 390,
+  "before": true,
+  "after": true,
+  "overflow": 0,
+  "errors": []
+ }
+]

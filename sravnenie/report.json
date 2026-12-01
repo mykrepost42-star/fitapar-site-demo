@@ -1,7 +1,7 @@
 [
  {
-  "name": "spaces-hero",
-  "title": "Пространства: первый экран",
+  "name": "spaces-offers",
+  "title": "Пространства: что мы можем создать",
   "width": 1440,
   "before": true,
   "after": true,
@@ -9,8 +9,8 @@
   "errors": []
  },
  {
-  "name": "spaces-hero",
-  "title": "Пространства: первый экран",
+  "name": "spaces-offers",
+  "title": "Пространства: что мы можем создать",
   "width": 390,
   "before": true,
   "after": true,
@@ -18,8 +18,8 @@
   "errors": []
  },
  {
-  "name": "spaces-language",
-  "title": "Пространства: архитектурный язык и схема зон",
+  "name": "spaces-demo",
+  "title": "Пространства: демонстрационный проект",
   "width": 1440,
   "before": true,
   "after": true,
@@ -27,8 +27,8 @@
   "errors": []
  },
  {
-  "name": "spaces-language",
-  "title": "Пространства: архитектурный язык и схема зон",
+  "name": "spaces-demo",
+  "title": "Пространства: демонстрационный проект",
   "width": 390,
   "before": true,
   "after": true,
@@ -36,8 +36,8 @@
   "errors": []
  },
  {
-  "name": "spaces-concept",
-  "title": "Пространства: как рождается концепция",
+  "name": "clothing-roles",
+  "title": "Одежда: образы для гостей и команды",
   "width": 1440,
   "before": true,
   "after": true,
@@ -45,8 +45,8 @@
   "errors": []
  },
  {
-  "name": "spaces-concept",
-  "title": "Пространства: как рождается концепция",
+  "name": "clothing-roles",
+  "title": "Одежда: образы для гостей и команды",
   "width": 390,
   "before": true,
   "after": true,
@@ -54,8 +54,8 @@
   "errors": []
  },
  {
-  "name": "home-band",
-  "title": "Главная: полоса пространств",
+  "name": "projects",
+  "title": "Проекты: заказы, исследования, концепции",
   "width": 1440,
   "before": true,
   "after": true,
@@ -63,8 +63,8 @@
   "errors": []
  },
  {
-  "name": "home-band",
-  "title": "Главная: полоса пространств",
+  "name": "projects",
+  "title": "Проекты: заказы, исследования, концепции",
   "width": 390,
   "before": true,
   "after": true,
@@ -72,8 +72,8 @@
   "errors": []
  },
  {
-  "name": "home-clothing-card",
-  "title": "Главная: задачи собственника",
+  "name": "home-research",
+  "title": "Главная: проекты и исследование «Два кедра»",
   "width": 1440,
   "before": true,
   "after": true,
@@ -81,8 +81,8 @@
   "errors": []
  },
  {
-  "name": "home-clothing-card",
-  "title": "Главная: задачи собственника",
+  "name": "home-research",
+  "title": "Главная: проекты и исследование «Два кедра»",
   "width": 390,
   "before": true,
   "after": true,
@@ -90,8 +90,8 @@
   "errors": []
  },
  {
-  "name": "clothing-idea",
-  "title": "Одежда: от идеи до партии",
+  "name": "home-contact",
+  "title": "Главная: «Обсудим вашу баню»",
   "width": 1440,
   "before": true,
   "after": true,
@@ -99,8 +99,8 @@
   "errors": []
  },
  {
-  "name": "clothing-idea",
-  "title": "Одежда: от идеи до партии",
+  "name": "home-contact",
+  "title": "Главная: «Обсудим вашу баню»",
   "width": 390,
   "before": true,
   "after": true,
@@ -109,7 +109,7 @@
  },
  {
   "name": "about-story",
-  "title": "О бренде: история и смыслы",
+  "title": "О бренде: история",
   "width": 1440,
   "before": true,
   "after": true,
@@ -118,7 +118,7 @@
  },
  {
   "name": "about-story",
-  "title": "О бренде: история и смыслы",
+  "title": "О бренде: история",
   "width": 390,
   "before": true,
   "after": true,

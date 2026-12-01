@@ -44,10 +44,21 @@
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.textContent = open ? 'Закрыть' : 'Меню';
     });
+    const group = navigation.querySelector('.nav-group');
     navigation.addEventListener('click', event => {
-      if (event.target.closest('a')) closeMenu();
+      if (!event.target.closest('a')) return;
+      if (group?.open) group.open = false;
+      closeMenu();
+    });
+    document.addEventListener('click', event => {
+      if (group?.open && !group.contains(event.target)) group.open = false;
     });
     document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && group?.open && group.contains(document.activeElement)) {
+        group.open = false;
+        group.querySelector('summary').focus();
+        return;
+      }
       if (event.key === 'Escape' && navigation.dataset.open === 'true') {
         closeMenu();
         menuButton.focus();
@@ -147,15 +158,21 @@
   if (!form) return;
   const topic = document.querySelector('#brief-topic');
   const city = document.querySelector('#brief-city');
+  const site = document.querySelector('#brief-site');
   const task = document.querySelector('#brief-task');
   const output = document.querySelector('[data-brief-output]');
   const message = document.querySelector('#brief-message');
   const status = document.querySelector('[data-form-status]');
   const copyButton = document.querySelector('[data-copy-brief]');
   const queryTopic = new URLSearchParams(window.location.search).get('topic');
-  if ([...topic.options].some(option => option.value === queryTopic)) topic.value = queryTopic;
+  const ownerTopics = {guest:'Ваша баня глазами клиента', booking:'Разбор записи гостей'};
+  const requestedTopic = Object.hasOwn(ownerTopics, queryTopic) ? ownerTopics[queryTopic] : queryTopic;
+  if ([...topic.options].some(option => option.value === requestedTopic)) topic.value = requestedTopic;
   // Короткая подсказка под конкретную задачу вместо одного длинного опроса.
   const hints = {
+    'Бесплатная экспресс-диагностика': 'Что сейчас хотите изменить в работе бани? Например, гостям бывает трудно выбрать программу.',
+    'Ваша баня глазами клиента': 'Как гость находит вашу баню и какой шаг вы хотите проверить?',
+    'Разбор записи гостей': 'Из какого канала приходят обращения и в какой момент их приходится уточнять?',
     'Концепция и строительство': 'Где участок или помещение, для кого баня, на каком вы этапе, есть ли планы и ориентир бюджета.',
     'Строительная или отделочная компания': 'Чем занимается компания, какой объект или процесс обсуждаем: решения для заказчика, совместная работа или автоматизация.',
     'Комплектация бани': 'Какие зоны нужно оснастить, что уже есть, какие предметы требуются, размеры и пожелания',
@@ -206,7 +223,7 @@
     output.hidden = true;
     status.textContent = '';
   };
-  [topic, city, task].forEach(field => field.addEventListener('input', invalidateBrief));
+  [topic, city, task, site].filter(Boolean).forEach(field => field.addEventListener('input', invalidateBrief));
   task.addEventListener('input', () => task.setCustomValidity(''));
   const buildBrief = event => {
     event.preventDefault();
@@ -216,6 +233,7 @@
     if (!form.reportValidity()) return;
     const lines = ['Здравствуйте, Надежда!', '', `Хочу обсудить: ${topic.value}.`];
     if (city.value.trim()) lines.push(`Город: ${city.value.trim()}.`);
+    if (site?.value.trim()) lines.push(`Ссылка на баню: ${site.value.trim()}`);
     lines.push('', taskText, '', 'Подскажите, с какого шага можно начать.');
     message.value = lines.join('\n');
     output.hidden = false;

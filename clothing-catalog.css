@@ -189,10 +189,13 @@
 .catalogue-fabric-preview a{display:block;font-size:14px;color:var(--gold-text);padding-bottom:12px}
 
 /* Подборка для запроса расчёта: добавление из подробного просмотра */
-.selection-add{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;margin-top:var(--s2);padding:var(--s2);background:var(--moss)}
+.selection-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:var(--s2);padding:var(--s2);background:var(--moss)}
 .selection-add label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .selection-add input{width:96px;min-height:48px;padding:10px 12px;border:1px solid #B9AD98;background:var(--paper);font-size:16px}
-.selection-add .button{width:100%;justify-content:space-between;background:var(--paper)}
+.selection-add input[type="text"]{width:100%;box-sizing:border-box}
+.selection-add .button{grid-column:1/-1;width:100%;justify-content:space-between}
+.selection-add [data-selection-add-button]{background:var(--paper)}
+.selection-add .catalogue-request{margin-top:0}
 .selection-add-status{grid-column:1/-1;font-size:14px;color:var(--pine);min-height:1.4em}
 
 /* Концепция одежды для бани */

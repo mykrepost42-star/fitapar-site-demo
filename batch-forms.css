@@ -1,0 +1,55 @@
+/* 01.12.2026: предварительный расчёт партии */
+.batch-calc{border-top:1px solid var(--line)}
+.batch-form{display:grid;gap:28px}
+.batch-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.batch-form legend{font:400 clamp(22px,2vw,28px)/1.2 var(--serif);margin-bottom:14px;padding:0}
+.batch-form label>span,.batch-zones>span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.batch-form select,.batch-form input[type=number],.batch-form textarea{width:100%;box-sizing:border-box;font:400 15px/1.4 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
+.batch-form select:focus-visible,.batch-form input:focus-visible,.batch-form textarea:focus-visible{outline:2px solid var(--gold,#C0A870);outline-offset:1px}
+.batch-object{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 32px;align-items:start}
+.batch-zones{display:flex;flex-wrap:wrap;gap:8px 18px}
+.batch-zones>span{flex-basis:100%;margin:0}
+.batch-check{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:32px;cursor:pointer}
+.batch-check input{width:18px;height:18px;accent-color:var(--gold-dark,#8A7442)}
+.batch-role{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) 110px 150px;gap:14px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}
+.batch-role-name strong{display:block;font-weight:600;font-size:15px}
+.batch-role-name span{font-size:13px;color:var(--muted)}
+.batch-extra{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 32px}
+.batch-result{margin-top:32px;padding:clamp(20px,3vw,32px);background:var(--product-background,#FAF8F3);border:1px solid var(--line)}
+.batch-table{width:100%;border-collapse:collapse;font-size:15px}
+.batch-table th,.batch-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.batch-table thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.batch-table td:nth-child(n+2),.batch-table thead th:nth-child(n+2),.batch-table tfoot td{text-align:right;white-space:nowrap}
+.batch-table tfoot th,.batch-table tfoot td{font-weight:600;border-bottom:0;padding-top:14px}
+.batch-table tfoot td{font:400 22px/1.2 var(--serif)}
+.batch-note{font-size:13px;line-height:1.6;color:var(--muted);margin:14px 0 18px;max-width:72ch}
+.batch-send{white-space:normal}
+@media (max-width:900px){
+ .batch-object,.batch-extra{grid-template-columns:1fr}
+ .batch-role{grid-template-columns:1fr 1fr}
+ .batch-role-name,.batch-role label:first-of-type{grid-column:1/-1}
+ .batch-table{font-size:14px}
+ .batch-table th,.batch-table td{padding:8px 4px}
+}
+
+/* 01.12.2026: бриф коммерческой бани и архитектурный язык */
+.brief-form{gap:24px}
+.brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.brief-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.brief-grid legend{grid-column:1/-1}
+.brief-checks{display:flex;flex-wrap:wrap;gap:8px 20px}
+.brief-checks>span{display:none}
+.brief-summary{font-size:15px;line-height:1.65;margin:0 0 18px;max-width:80ch}
+.space-language-list{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
+.space-language-list li{padding:22px 0 26px;border-top:1px solid var(--line)}
+.space-language-n{display:block;font:400 13px/1.6 var(--sans);letter-spacing:.08em;color:var(--gold-dark,#8A7442);margin-bottom:10px}
+.space-language-list h3{font:400 clamp(21px,1.8vw,26px)/1.2 var(--serif);margin:0 0 10px}
+.space-language-list p{font-size:15px;line-height:1.65;color:var(--muted);margin:0}
+.space-language-note{font-size:13px;color:var(--muted);margin-top:18px}
+.batch-teaser .button{margin-top:8px}
+@media (max-width:900px){
+ .brief-grid,.brief-grid--3{grid-template-columns:1fr}
+ .space-language-list{grid-template-columns:1fr}
+}
+.batch-form label.batch-check{display:inline-flex;flex-direction:row;align-items:center;gap:8px;width:auto;margin:0}
+.batch-form label.batch-check input[type=checkbox]{display:inline-block;flex:0 0 18px;width:18px;height:18px;min-height:0;margin:0;padding:0}

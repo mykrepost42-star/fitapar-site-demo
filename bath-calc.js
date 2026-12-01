@@ -83,20 +83,40 @@
       const url = new URL(link.href, document.baseURI);
       if (url.origin === global.location.origin && url.pathname === global.location.pathname && isCalculatorAnchor(url.hash)) selectAudience('self');
     });
-    const fill = text => {
-      const audience=root.querySelector('[data-bc-who][aria-pressed="true"]')?.dataset.bcWho||'self';
-      const selectedTopic={self:'Концепция и строительство',business:'Концепция и строительство',existing:'Развитие банного бизнеса',builder:'Строительная или отделочная компания'}[audience]||'Концепция и строительство';
-      if(global.FitaparBrief?.addContext){global.FitaparBrief.addContext({topic:selectedTopic,text});return;}
-      const task=document.querySelector('#brief-task'),topic=document.querySelector('#brief-topic');
-      if(!task)return;
-      if(topic&&[...topic.options].some(option=>option.value===selectedTopic)){topic.value=selectedTopic;topic.dispatchEvent(new Event('change',{bubbles:true}));}
-      task.value=text;
-      task.dispatchEvent(new Event('input',{bubbles:true}));
+    let lastTransferredEstimate;
+    const fill = (text, replaceText) => {
+      const audience = root.querySelector('[data-bc-who][aria-pressed="true"]')?.dataset.bcWho || 'self';
+      const selectedTopic = {
+        self: 'Концепция и строительство',
+        business: 'Концепция и строительство',
+        existing: 'Развитие банного бизнеса',
+        builder: 'Строительная или отделочная компания'
+      }[audience] || 'Концепция и строительство';
+      const task = document.querySelector('#brief-task');
+      if (!task) return false;
+      const paragraphs = task.value.trim().split(/\n\s*\n/).filter(Boolean);
+      const previousEstimate = paragraphs.includes(replaceText) ? replaceText : undefined;
+      if (global.FitaparBrief?.addContext) {
+        return global.FitaparBrief.addContext({topic: selectedTopic, text, replaceText: previousEstimate});
+      }
+      const remaining = paragraphs.filter(paragraph => paragraph !== previousEstimate);
+      if (!remaining.includes(text)) remaining.push(text);
+      const value = remaining.join('\n\n');
+      if (task.maxLength > 0 && value.length > task.maxLength) return false;
+      const topic = document.querySelector('#brief-topic');
+      if (topic && [...topic.options].some(option => option.value === selectedTopic)) {
+        topic.value = selectedTopic;
+        topic.dispatchEvent(new Event('change', {bubbles: true}));
+      }
+      task.value = value;
+      task.dispatchEvent(new Event('input', {bubbles: true}));
+      return true;
     };
     q('[data-bc-cta]').addEventListener('click', () => {
       const {input, e} = last;
       const level = data.levels.find(item => String(item.id) === String(input.level)).name;
-      fill(`Хочу баню для себя: ${e.size.w} × ${e.size.l} (${e.area} м²), ${e.material.name.toLowerCase()}, уровень «${level}», ${e.region.name}${e.terrace ? ', с террасой' : ''}. Ориентир на сайте ≈ ${rub(e.total)}. Нужен точный расчёт. ${data.comfort?.brief || ''}`.trim());
+      const text = `Хочу баню для себя: ${e.size.w} × ${e.size.l} (${e.area} м²), ${e.material.name.toLowerCase()}, уровень «${level}», ${e.region.name}${e.terrace ? ', с террасой' : ''}. Ориентир на сайте ≈ ${rub(e.total)}. Нужен точный расчёт. ${data.comfort?.brief || ''}`.trim();
+      if (fill(text, lastTransferredEstimate)) lastTransferredEstimate = text;
     });
     for (const link of root.querySelectorAll('[data-bc-fill]')) link.addEventListener('click', () => fill([link.dataset.bcFill,data.comfort?.brief].filter(Boolean).join(' ')));
     render();

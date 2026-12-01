@@ -69,12 +69,23 @@
       event.preventDefault();
       if(!form.reportValidity()) return;
       try{
-        const result=buildQuote(kind,values());
+        const input = values();
+        const result = buildQuote(kind, input);
         message.value=result.message;output.hidden=false;
         preview.textContent=kind==='construction'?'Площадь в плане: '+result.area+' м² · периметр: '+result.perimeter+' м.':'Количество изделий: '+result.quantity+' шт.';
-        status.textContent='Расчёт готов. Перейдите к обращению, чтобы дополнить и подготовить текст.';
-        if(globalThis.FitaparBrief?.addContext){if(globalThis.FitaparBrief.addContext({topic:kind==='construction'?'Концепция и строительство':'Банная одежда',text:result.message,replaceText:previousTransfer}))previousTransfer=result.message;}
-        const briefCity=document.querySelector?.('#brief-city');if(briefCity&&values().city){briefCity.value=values().city;briefCity.dispatchEvent(new Event('input',{bubbles:true}));}
+        const topic = kind === 'construction' ? 'Концепция и строительство' : 'Банная одежда';
+        const transferred = globalThis.FitaparBrief?.addContext({topic, text:result.message, replaceText:previousTransfer});
+        if (transferred) {
+          previousTransfer = result.message;
+          const briefCity = document.querySelector?.('#brief-city');
+          if (briefCity && input.city) {
+            briefCity.value = input.city;
+            briefCity.dispatchEvent(new Event('input', {bubbles:true}));
+          }
+        }
+        status.textContent = transferred
+          ? 'Запрос добавлен в форму обращения. Стоимость уточним по вашим параметрам.'
+          : 'Текст запроса готов. Скопируйте его для обращения. Стоимость уточним по вашим параметрам.';
       }catch(error){output.hidden=true;status.textContent=error.message;}
     });
     if(submit) submit.disabled=false;

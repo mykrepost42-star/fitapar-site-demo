@@ -1,0 +1,86 @@
+.commercial-order-head { max-width: 72ch; }
+.commercial-order-head > p { margin-block: 12px 0; }
+.commercial-order-list {
+  display: grid;
+  grid-template-columns: repeat(var(--order-columns), minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 34px);
+  margin-top: 26px;
+}
+.commercial-order-list article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 20px 6px;
+  border-top: 1px solid var(--gold-line, #a28c60);
+}
+.commercial-order-list h3,
+.project-case-copy h3 { margin: 0; }
+.commercial-order-list .text-link { margin-top: auto; }
+.commercial-ai-role {
+  max-width: 84ch;
+  margin-top: 24px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line, #d7d7d3);
+}
+.commercial-ai-role summary { cursor: pointer; }
+.projects-intro {
+  padding-block: clamp(52px, 8vw, 116px) clamp(24px, 4vw, 52px);
+  border-bottom: 1px solid var(--line, #d7d7d3);
+}
+.projects-intro h1 {
+  font-size: clamp(32px, 5.2vw, 66px);
+  line-height: 1.1;
+  margin: 0;
+}
+.projects-intro p { max-width: 62ch; }
+.project-case-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+.project-case-links .text-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.project-case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+  margin-top: 28px;
+}
+.project-case {
+  min-width: 0;
+  background: #f0f0ee;
+  border-top: 1px solid var(--gold-line, #a28c60);
+}
+.project-case-media { margin: 0; }
+.project-case-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Delivery photos share one frame; interface screenshots stay whole. */
+#supplies .project-case-media img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.project-case:not(.project-case--media) { align-self: start; }
+.project-case-media figcaption {
+  padding-inline: clamp(18px, 2.7vw, 32px);
+  margin-top: 8px;
+  font-size: .82rem;
+}
+.project-case-copy { padding: clamp(18px, 2.7vw, 32px); }
+.project-case-status {
+  margin: 0 0 8px;
+  color: var(--gold-text, #77633b);
+  font-size: .84rem;
+  font-weight: 650;
+}
+@media (max-width: 750px) {
+  .commercial-order-list, .project-case-grid { grid-template-columns: 1fr; }
+}
+

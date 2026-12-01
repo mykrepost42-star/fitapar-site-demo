@@ -123,3 +123,45 @@
 .construction-route-visual .concept-tabs button>span{flex:none;font:400 11px/1.6 var(--sans);color:var(--gold-text);padding-top:3px}
 .construction-route-visual .concept-tabs button[aria-selected="true"]{border-bottom-color:var(--ink);background:transparent;color:var(--ink)}
 @media(max-width:1000px){.construction-route-visual .concept-tabs{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.construction-route-visual .concept-tabs::-webkit-scrollbar{display:none}.construction-route-visual .concept-tabs button{flex:0 0 165px;scroll-snap-align:start;font-size:21px}}
+
+/* Commercial opening and reconstruction on the spaces page. */
+.space-scenarios{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,28px);
+}
+.space-scenario{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:clamp(20px,2.6vw,36px);
+  background:var(--paper-raised);
+  border-top:1px solid var(--gold-line);
+}
+.space-scenario h3{
+  margin:0 0 12px;
+  font:400 clamp(21px,2.1vw,30px)/1.25 var(--serif);
+}
+.space-scenario h4{
+  margin:8px 0 6px;
+  font:700 15px/1.45 var(--sans);
+}
+.space-scenario p{margin:0 0 14px;line-height:1.6}
+.space-scenario .text-link{margin-top:auto;min-height:44px}
+.space-principles{margin:clamp(28px,4vw,56px) 0 16px}
+.space-principles h3{margin:0 0 18px;font:400 clamp(23px,2.4vw,34px)/1.2 var(--serif)}
+.space-principles dl{margin:0 0 18px}
+.space-principles dl>div{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+  gap:8px 24px;
+  border-top:1px solid var(--line);
+  padding:16px 0;
+}
+.space-principles dt{font-weight:700}
+.space-principles dd{margin:0;line-height:1.65}
+.space-principles dd p{margin:0 0 8px}
+.space-principles dd p:last-child{margin:0}
+@media(max-width:700px){
+  .space-scenarios,.space-principles dl>div{grid-template-columns:minmax(0,1fr)}
+}

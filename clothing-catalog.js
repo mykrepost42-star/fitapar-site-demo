@@ -1006,7 +1006,12 @@
       if (!active || active.product.archived) return;
       const task = document.querySelector('#brief-task');
       if (!task) return;
-      const selection = `Модель: ${active.product.title}. Цвет: ${active.variant.color}.`;
+      const {size, qty} = window.FitaparSelection?.readClothingParameters?.(dialog) ?? {};
+      const selection = [
+        `Модель: ${active.product.title}. Цвет: ${active.variant.color}.`,
+        size ? `Размер: ${size}.` : '',
+        qty ? `Количество: ${qty} шт.` : ''
+      ].filter(Boolean).join(' ');
       const availability = active.product.madeToOrder
         ? active.product.navigation?.type === 'knit-hats'
           ? 'Прошу обсудить индивидуальное изготовление: форму, вариант вязки, пряжу, размер и цвет. Возможность изготовления, стоимость и сроки прошу уточнить.'

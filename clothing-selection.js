@@ -1,9 +1,10 @@
-/* Одна подборка для одежды и идей комплектации. В браузере хранятся только ID и количество. */
+/* Одна подборка для одежды и идей комплектации. В браузере хранятся ID, количество и указанный размер. */
 (function () {
   'use strict';
   const MAX_ITEMS = 30;
   const clampQty = value => Number.isFinite(Number(value)) ? Math.min(999, Math.max(1, Math.round(Number(value)))) : 1;
-  const keyOf = item => [item.type, item.id, item.variantId || ''].join('/');
+  const normaliseSize = value => typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
+  const keyOf = item => [item.type, item.id, item.variantId || '', item.size || ''].join('/');
 
   function metadata(item, payload) {
     if (!item || !payload) return null;
@@ -56,6 +57,8 @@
       item = migratedShirt(item, payload);
       if (!metadata(item, payload)) continue;
       const clean = ['clothing','fan'].includes(item.type) ? {type:item.type,id:item.id,variantId:item.variantId,qty:clampQty(item.qty)} : {type:'equipment',id:item.id,qty:clampQty(item.qty)};
+      const size = item.type === 'clothing' ? normaliseSize(item.size) : '';
+      if (size) clean.size = size;
       const existing = result.find(value => keyOf(value) === keyOf(clean));
       if (existing) existing.qty = clampQty(existing.qty + clean.qty);
       else if (result.length < MAX_ITEMS) result.push(clean);
@@ -66,7 +69,7 @@
   function selectionLines(items, payload) {
     return normaliseSelection(items, payload).map(item => {
       const entry = metadata(item, payload);
-      return ['clothing','fan'].includes(item.type) ? `– ${entry.title}, цвет «${entry.color}» – ${item.qty} шт.${item.type==='fan'?' Размер, материал и стоимость согласуем.':''}` : `– ${entry.title} – ${item.qty} шт.; состав и стоимость уточним.`;
+      return ['clothing','fan'].includes(item.type) ? `– ${entry.title}, цвет «${entry.color}»${item.size ? ", размер " + item.size : ""} – ${item.qty} шт.${item.type==='fan'?' Размер, материал и стоимость согласуем.':''}` : `– ${entry.title} – ${item.qty} шт.; состав и стоимость уточним.`;
     });
   }
 
@@ -178,13 +181,16 @@
       const row = document.createElement('li');
       const copy = document.createElement('div');
       const name = document.createElement('strong'); name.textContent = entry.title;
-      const note = document.createElement('span'); note.textContent = [entry.color ? `Цвет: ${entry.color}.` : '', entry.note].filter(Boolean).join(' ');
+      const sizeLabel = item.size ? 'размер ' + item.size : '';
+      const itemLabel = [entry.title, entry.color, sizeLabel].filter(Boolean).join(', ');
+      const note = document.createElement('span');
+      note.textContent = [entry.color ? 'Цвет: ' + entry.color + '.' : '', item.size ? 'Размер: ' + item.size + '.' : '', entry.note].filter(Boolean).join(' ');
       copy.append(name, note);
       const qtyLabel = document.createElement('label'); qtyLabel.className = 'selection-quantity';
       const label = document.createElement('span'); label.textContent = 'Количество';
       const qty = document.createElement('input');
       Object.assign(qty, {type:'number',min:'1',max:'999',step:'1',value:String(item.qty),inputMode:'numeric'});
-      qty.setAttribute('aria-label', 'Количество: ' + entry.title + (entry.color ? ', ' + entry.color : ''));
+      qty.setAttribute('aria-label', 'Количество: ' + itemLabel);
       qty.addEventListener('change', () => {
         const current = items.find(value => keyOf(value) === keyOf(item));
         if (!current) return;
@@ -192,7 +198,7 @@
       });
       qtyLabel.append(label, qty);
       const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = 'Убрать';
-      remove.setAttribute('aria-label', 'Убрать из подборки: ' + entry.title + (entry.color ? ', ' + entry.color : ''));
+      remove.setAttribute('aria-label', 'Убрать из подборки: ' + itemLabel);
       remove.addEventListener('click', () => {
         items = items.filter(value => keyOf(value) !== keyOf(item)); save(); render();
         (list.children[Math.min(index, items.length - 1)]?.querySelector('button') || summary)?.focus({preventScroll:true});
@@ -252,18 +258,22 @@
     finally{button.disabled=false;syncEquipmentButtons();}
   });
   document.addEventListener('fitapar:selection-controls-ready',syncEquipmentButtons);
-  window.FitaparSelection = Object.freeze({add, open:() => openPanel(), count:() => restoring?savedRaw.length:items.length, ready:ensureMetadata});
+  const readClothingParameters = node => ({
+    qty: clampQty(node.querySelector('[data-selection-qty]')?.value),
+    size: normaliseSize(node.querySelector('[data-selection-size]')?.value)
+  });
+  window.FitaparSelection = Object.freeze({add, open:() => openPanel(), count:() => restoring?savedRaw.length:items.length, ready:ensureMetadata, readClothingParameters});
 
   dialog?.querySelector('[data-selection-add-button]')?.addEventListener('click', async () => {
     const status = dialog.querySelector('[data-selection-status]');
-    const qty = clampQty(dialog.querySelector('[data-selection-qty]')?.value);
-    const choice = {type:'clothing',id:dialog.dataset.selectionProduct,variantId:dialog.dataset.selectionVariant,qty};
+    const choice = {type:'clothing',id:dialog.dataset.selectionProduct,variantId:dialog.dataset.selectionVariant,...readClothingParameters(dialog)};
     const result=add(choice);
     if (!(typeof result==='boolean'?result:await result)) { if (status) status.textContent = 'Не удалось добавить модель. Проверьте цвет и состав подборки.'; return; }
     if (status) status.textContent = 'Добавлено. Подборка доступна по кнопке внизу страницы.';
   });
   dialog?.addEventListener('close', () => {
     const qty = dialog.querySelector('[data-selection-qty]'); if (qty) qty.value = '1';
+    const size = dialog.querySelector('[data-selection-size]'); if (size) size.value = '';
     const status = dialog.querySelector('[data-selection-status]'); if (status) status.textContent = '';
   });
 

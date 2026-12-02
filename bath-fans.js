@@ -157,17 +157,24 @@
 })(typeof window!=='undefined'?window:globalThis);
 
 // Правка Нади 24.11.2026: нажатие на фото веера показывает следующий цвет; кружки выбирают цвет.
+// 02.12.2026: ссылка «Рассмотреть» у плитки ведёт к выбранному цвету (галерея или якорь на «Одежде»).
 if (typeof document !== 'undefined') document.querySelectorAll('[data-fan-cycle]').forEach(cycle => {
   const slides = [...cycle.querySelectorAll('[data-fan-slide]')];
   const swatches = [...cycle.querySelectorAll('[data-fan-swatch]')];
   const colorLabel = cycle.querySelector('[data-fan-color]');
+  const link = cycle.closest('.bath-fan-tile')?.querySelector('[data-fan-open],[data-fan-base]');
   if (!slides.length) return;
   let index = 0;
   const show = next => {
     index = (next + slides.length) % slides.length;
     slides.forEach((slide, i) => { slide.hidden = i !== index; });
     swatches.forEach((swatch, i) => swatch.setAttribute('aria-pressed', String(i === index)));
-    if (colorLabel) colorLabel.textContent = swatches[index]?.getAttribute('aria-label') || '';
+    if (colorLabel) colorLabel.textContent = swatches[index]?.dataset.fanLabel || swatches[index]?.getAttribute('aria-label') || '';
+    const slide = slides[index];
+    if (link && slide) {
+      if (link.dataset.fanBase) link.href = link.dataset.fanBase + '-' + slide.dataset.fanVariant;
+      else { link.dataset.fanVariant = slide.dataset.fanVariant; if (slide.dataset.fanFull) link.href = slide.dataset.fanFull; }
+    }
   };
   cycle.querySelector('[data-fan-next]')?.addEventListener('click', () => show(index + 1));
   swatches.forEach((swatch, i) => swatch.addEventListener('click', () => show(i)));

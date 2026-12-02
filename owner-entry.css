@@ -29,6 +29,8 @@
 .owner-portfolio>summary{cursor:pointer;padding:18px 0;color:var(--pine);min-height:44px;font-weight:650}
 @media(max-width:1180px){
   .nav-group-links{position:static;box-shadow:none;padding-inline:12px;border-block:0;background:transparent}
+  /* 02.12.2026: в мобильном меню «Решения» и «Продукты» – отдельными строками, раскрытая группа не сдвигает соседнюю вбок. */
+  .site-nav .nav-group{flex-basis:100%}
 }
 @media(max-width:760px){
   .owner-directions,.owner-tool-grid,.owner-extras ul{grid-template-columns:1fr}

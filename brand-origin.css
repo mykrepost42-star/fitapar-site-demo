@@ -1,27 +1,44 @@
-/* 01.12.2026: «От знака к делу» на странице «О бренде» */
-.origin-list{list-style:none;margin:40px 0 0;padding:0}
-.origin-chapter{display:grid;grid-template-columns:120px minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3.5vw,56px);padding:clamp(28px,3.5vw,48px) 0;border-top:1px solid var(--line);align-items:start}
-.origin-chapter:last-child{border-bottom:1px solid var(--line)}
-.origin-meta{display:flex;flex-direction:column;gap:6px}
-.origin-n{font:400 13px/1.4 var(--sans);letter-spacing:.08em;color:var(--pine)}
-.origin-year{font:400 clamp(22px,2vw,28px)/1.1 var(--serif);color:var(--gold-text)}
-.origin-copy h3{font:400 clamp(24px,2.3vw,34px)/1.18 var(--serif);margin:0 0 14px}
-.origin-copy>p{font-size:16px;line-height:1.7;margin:0 0 16px;max-width:60ch}
-.origin-value{display:block;border-left:2px solid var(--pine);padding:4px 0 4px 14px;color:var(--ink)}
-.origin-value span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);margin-bottom:4px}
-.origin-copy .topic-link{display:inline-block;margin-top:4px}
-.origin-figures{display:grid;gap:12px}
-.origin-figures.is-pair{grid-template-columns:1fr 1fr}
-.origin-media{margin:0}
-.origin-media img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;background:var(--surface,#F0F0EE)}
-.origin-figures.is-pair .origin-media img{aspect-ratio:1;height:auto}
-.origin-media.is-contain img{object-fit:contain;padding:28px;box-sizing:border-box;aspect-ratio:1;max-height:340px;background:var(--paper)}
-.origin-media figcaption{font-size:12px;color:var(--muted);margin-top:6px}
-.origin-palette{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:0 0 16px}
-.origin-palette li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.origin-palette span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+/* 02.12.2026: «От буквы к вещи» на странице «О бренде» – пять кадров, изображение первично */
+@font-face{font-family:"Prata Fita";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/prata-cyrillic.woff2") format("woff2");unicode-range:U+0472-0473}
+.story-list{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;gap:clamp(44px,6vw,88px)}
+.story-frame{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4.5vw,72px);align-items:center}
+.story-frame:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.story-frame:nth-child(even) .story-visual{order:2}
+.story-copy{max-width:46ch}
+.story-step{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;font:400 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--pine)}
+.story-step span{font:400 clamp(22px,2vw,28px)/1 var(--serif);letter-spacing:0;color:var(--gold-text)}
+.story-copy h3{font:400 clamp(26px,2.6vw,38px)/1.15 "Prata Fita",var(--serif);margin:0 0 16px}
+.story-copy>p:not(.story-step){font-size:16px;line-height:1.75;margin:0 0 14px}
+.story-copy .topic-link{display:inline-block;margin-top:6px}
+.story-visual{min-width:0}
+/* Кадр 1: буква и знак на угольном поле */
+.story-glyph{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(8px,2vw,28px);min-height:clamp(300px,34vw,470px);padding:clamp(20px,3vw,44px);background:var(--ink,#282C29);color:#C8AF73;overflow:hidden}
+.story-letter{font:400 clamp(190px,25vw,400px)/.9 "Prata Fita","Prata",var(--serif);color:#C8AF73;text-align:center;display:block;user-select:none}
+.story-glyph img{display:block;width:100%;max-width:300px;height:auto;justify-self:center}
+.story-glyph-note{position:absolute;left:clamp(20px,3vw,44px);bottom:16px;font:400 12px/1.4 var(--sans);letter-spacing:.06em;color:rgba(250,248,243,.7)}
+/* Кадры 2, 3: ряд крупных фото */
+.story-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.story-tile{margin:0;min-width:0}
+.story-tile img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--surface,#F0F0EE)}
+.story-tile figcaption{font-size:12px;line-height:1.4;color:var(--muted);margin-top:8px}
+.story-frame--embroidery .story-tile img{aspect-ratio:4/5}
+.story-frame--work .story-tile img{aspect-ratio:4/3}
+.story-tile--tall{max-width:440px}
+.story-frame--garment .story-visual{display:flex;justify-content:center}
+.story-frame--garment .story-tile img{aspect-ratio:2/3;max-height:640px}
+.story-palette{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:0 0 16px}
+.story-palette li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.story-palette span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
 @media (max-width:900px){
- .origin-chapter{grid-template-columns:1fr;gap:14px}
- .origin-meta{flex-direction:row;align-items:baseline;gap:14px}
- .origin-media img{max-height:360px}
+ .story-frame,.story-frame:nth-child(even){grid-template-columns:minmax(0,1fr);gap:20px}
+ .story-frame:nth-child(even) .story-visual{order:0}
+ .story-copy{max-width:none}
+ .story-glyph{min-height:0;grid-template-columns:1fr 1fr;padding:20px 16px 36px}
+ .story-letter{font-size:clamp(150px,38vw,260px)}
+ .story-glyph img{max-width:200px}
+ .story-frame--garment .story-tile img{max-height:520px}
+}
+@media (max-width:520px){
+ .story-trio{gap:8px}
+ .story-tile figcaption{font-size:11px}
 }

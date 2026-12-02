@@ -69,6 +69,39 @@
 .role-look span{font-size:14px;line-height:1.55;color:var(--muted)}
 .role-look small{font-size:12px;color:var(--pine)}
 @media (max-width:900px){.roles-grid{grid-template-columns:1fr 1fr}.role-look,.role-look.is-tall{grid-column:span 1}.role-look.is-detail{grid-column:span 2}}
+/* 02.12.2026: концепция коллекции команды */
+.team-concept-main{margin:28px 0 0}
+.team-concept-main img{display:block;width:100%;height:auto;aspect-ratio:1600/1062;object-fit:cover}
+.team-concept-main figcaption{font-size:13px;line-height:1.55;color:var(--muted);margin-top:10px}
+.team-swatches{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.team-swatch{display:grid;align-content:start;gap:6px}
+.team-swatch-color{display:block;height:64px;background:var(--chip);border:1px solid var(--line)}
+.team-swatch strong{font:400 20px/1.25 var(--serif)}
+.team-swatch code{font:600 13px/1.4 var(--sans);letter-spacing:.06em;color:var(--muted)}
+.team-swatch-fabric{display:flex;align-items:center;gap:10px;margin-top:4px}
+.team-swatch-fabric img{display:block;width:44px;height:44px;object-fit:cover;flex:none}
+.team-swatch-fabric span{font-size:12px;line-height:1.4;color:var(--muted)}
+.team-swatch-fabric.is-empty{min-height:44px}
+.team-swatch p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.team-picks-head{margin:44px 0 0}
+.team-picks-head h3{font:400 var(--fs-h3)/1.2 var(--serif);margin:0 0 6px}
+.team-picks-head p{font-size:14px;line-height:1.6;color:var(--muted);margin:0;max-width:60ch}
+.team-picks{list-style:none;margin:16px 0 28px;padding:0}
+.team-pick{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr) minmax(0,.9fr);gap:clamp(14px,2vw,32px);padding:18px 0;border-top:1px solid var(--line)}
+.team-pick:last-child{border-bottom:1px solid var(--line)}
+.team-pick-name{display:grid;gap:4px;align-content:start}
+.team-pick-name strong{font:400 20px/1.25 var(--serif)}
+.team-pick-name span{font-size:14px;line-height:1.5;color:var(--muted)}
+.team-pick-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin:0 0 8px}
+.team-pick-shots{display:flex;flex-wrap:wrap;gap:10px}
+.team-pick-shots figure{margin:0;width:104px}
+.team-pick-shots img{display:block;width:104px;height:139px;object-fit:contain;background:var(--paper-raised)}
+.team-pick-shots figcaption{font-size:11px;line-height:1.3;color:var(--muted);margin-top:4px}
+.team-pick-colors{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+.team-pick-concept p:not(.team-pick-label){display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;margin:0}
+.team-chip{display:block;flex:none;width:22px;height:22px;background:var(--chip);border:1px solid var(--line)}
+.team-concept-cta{margin-top:4px}
+@media (max-width:900px){.team-swatches{grid-template-columns:1fr 1fr}.team-pick{grid-template-columns:1fr;gap:12px}.team-concept-cta{width:100%;justify-content:space-between}}
 /* 02.12.2026: решения для бани и демо-проект */
 .space-path{display:flex;flex-wrap:wrap;gap:8px 0;list-style:none;padding:0;margin:8px 0 28px;font-size:14px;color:var(--ink)}
 .space-path li+li::before{content:"→";padding:0 12px;color:var(--gold-text)}
@@ -76,10 +109,10 @@
 .offer-tile{grid-column:span 2;display:flex;flex-direction:column}
 .offer-tile--xl{grid-column:span 4;grid-row:span 2}
 .offer-tile--l{grid-column:span 3}
-.offer-tile figure{margin:0;position:relative;overflow:hidden}
+.offer-tile figure{margin:0;position:relative;overflow:hidden;background:var(--paper-raised,#F0F1EE)}
 .offer-tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .offer-tile--xl img{aspect-ratio:auto;height:clamp(360px,44vw,640px)}
-.offer-tile--l img{aspect-ratio:16/9}
+.offer-tile--l img{aspect-ratio:16/9;height:auto}
 .offer-tile figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;background:rgba(250,250,250,.88);color:var(--ink);padding:3px 8px}
 .offer-tile-copy{padding-top:12px}
 .offer-tile-copy h3{font:400 clamp(20px,1.8vw,26px)/1.2 var(--serif);margin:0 0 6px}
@@ -103,3 +136,19 @@
 .demo-views .demo-view:first-child{grid-column:1/-1}
 @media (max-width:900px){.offer-grid{grid-template-columns:1fr 1fr}.offer-tile,.offer-tile--l{grid-column:span 1}.offer-tile--xl{grid-column:1/-1;grid-row:auto}.offer-tile--xl img{height:auto;aspect-ratio:4/3}.offer-tile-copy p{font-size:14px}.demo-idea,.demo-drawings{grid-template-columns:1fr}.demo-views{grid-template-columns:1fr}}
 @media (max-width:480px){.offer-grid{grid-template-columns:1fr}.offer-tile,.offer-tile--l{grid-column:1/-1}}
+
+/* 02.12.2026: три этапа работы над баней */
+.build-stages{margin-top:clamp(40px,5vw,72px)}
+.build-stages>h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);margin:0 0 clamp(18px,2.4vw,28px)}
+.build-stages-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,28px)}
+.build-stage{display:flex;flex-direction:column;border-top:1px solid var(--gold-line)}
+.build-stage figure{margin:0;position:relative;overflow:hidden;background:var(--paper-raised,#F0F1EE)}
+.build-stage img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.build-stage figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;background:rgba(250,250,250,.88);color:var(--ink);padding:3px 8px}
+.build-stage-copy{padding-top:14px}
+.build-stage-n{font:400 13px/1 var(--sans);letter-spacing:.08em;color:var(--gold-text)}
+.build-stage-copy h3{font:400 clamp(22px,2vw,28px)/1.2 var(--serif);margin:6px 0 8px}
+.build-stage-copy p{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 10px}
+.build-stage-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:900px){.build-stages-list{grid-template-columns:1fr}.build-stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}.build-stage-copy{padding-top:0}}
+@media (max-width:560px){.build-stage{grid-template-columns:1fr}.build-stage-copy{padding-top:12px}}

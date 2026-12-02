@@ -84,3 +84,18 @@
   .commercial-order-list, .project-case-grid { grid-template-columns: 1fr; }
 }
 
+/* Цифровые решения: четыре продуктовые карточки вместо списка проблем. */
+.digital-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px) clamp(18px, 2.4vw, 36px); margin: 28px 0 0; padding: 0; list-style: none; }
+.digital-offer { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid var(--gold-line, #a28c60); }
+.digital-offer-media { margin: 0; }
+.digital-offer-media img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line, #d7d7d3); }
+.digital-offer-media figcaption { margin-top: 8px; font-size: .82rem; color: var(--muted, #5a5d55); }
+.digital-offer-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.digital-offer-copy h3 { margin: 0; }
+.digital-offer-copy h3 span { color: var(--gold-text, #77633b); font-family: var(--font-body, Manrope, sans-serif); font-size: .8em; margin-right: 6px; }
+.digital-offer-copy p { margin: 0; max-width: 58ch; }
+.digital-offer-result strong { font-weight: 650; }
+.digital-offers-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 28px 0 0; max-width: 84ch; }
+@media (max-width: 750px) {
+  .digital-offers { grid-template-columns: 1fr; }
+}

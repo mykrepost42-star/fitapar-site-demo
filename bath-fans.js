@@ -110,7 +110,7 @@
     }
     section.addEventListener('click',event=>{
       const trigger=event.target.closest('[data-fan-open]');if(!trigger||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-      event.preventDefault();open(trigger.dataset.fanOpen,null,trigger);
+      event.preventDefault();open(trigger.dataset.fanOpen,trigger.dataset.fanVariant||null,trigger);
     });
     find('colors').addEventListener('click',event=>{const button=event.target.closest('[data-fan-color]');if(!button||!state)return;const variant=state.model.variants.find(item=>item.id===button.dataset.fanColor);if(!variant)return;state.variant=variant;state.view='all';renderSlides();find('add-status').textContent='';hash();});
     find('views').addEventListener('click',event=>{if(!state)return;const reset=event.target.closest('[data-fan-all-views]'),button=event.target.closest('[data-fan-view]');if(!reset&&(!button||button.disabled))return;state.view=reset?'all':button.dataset.fanView;renderSlides();});

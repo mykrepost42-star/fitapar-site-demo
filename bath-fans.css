@@ -62,3 +62,21 @@
 .bath-fan-swatches button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:var(--swatch);cursor:pointer;padding:0}
 .bath-fan-swatches button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:3px}
 .bath-fan-swatches span{margin-left:6px;font-size:13px;color:var(--muted)}
+
+/* Чёрные веера: отдельный блок под плитками (02.12.2026). */
+.black-fans{margin-top:clamp(40px,6vw,72px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line,#DDD6C9);scroll-margin-top:100px}
+.black-fans-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:28px}
+.black-fans-head h3{font:400 clamp(26px,3vw,40px)/1.15 var(--serif,Georgia,serif);margin:0}
+.black-fans-head>p{margin:0;max-width:52ch;color:var(--muted,#625E55)}
+.black-fans-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.black-fan-card{min-width:0}
+.black-fan-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.black-fan-photo{margin:0;aspect-ratio:3/4;background:var(--product-background,#E8E4DE);overflow:hidden}
+.black-fan-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.black-fan-photo.is-wide{grid-column:1/-1;aspect-ratio:3/2}
+.black-fan-copy{display:grid;gap:6px;padding-top:18px}
+.black-fan-copy h4{font:400 clamp(22px,2.4vw,30px)/1.2 var(--serif,Georgia,serif);margin:0}
+.black-fan-copy p{margin:0;font-size:13px;color:var(--muted,#625E55)}
+.black-fan-actions{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:6px}
+.black-fans a:focus-visible{outline:2px solid var(--pine,#2F3D33);outline-offset:3px}
+@media(max-width:760px){.black-fans-head{display:block}.black-fans-head>p{margin-top:12px}.black-fans-cards{grid-template-columns:1fr;gap:32px}}

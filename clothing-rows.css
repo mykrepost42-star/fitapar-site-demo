@@ -1,0 +1,76 @@
+/* 04.12.2026, «Одежда»: ровные горизонтальные ряды. Кадры в ряду одной высоты, верх и низ на одной линии,
+   подложка каталога #E8E4DE у всех студийных кадров. Подключается только на odezhda.html после clothing-offers.css. */
+:root{--clothing-row-bg:#E8E4DE}
+
+/* Два входа: одинаковая высота, одна подложка, без угловых подписей */
+.clothing-entries-grid{align-items:stretch}
+.clothing-entry{height:100%;min-height:clamp(260px,21vw,300px)}
+.clothing-entry-media{background:var(--clothing-row-bg);align-self:stretch}
+.clothing-entry-media img{object-fit:cover}
+
+/* Образ команды: готовые модели и единственная сцена в одном ряду */
+.team-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2fr);column-gap:clamp(10px,1.2vw,16px);row-gap:12px;margin-top:clamp(18px,2vw,28px);align-items:start}
+.team-row-head{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--gold-line,#9C8250);min-width:0;grid-row:1}
+.team-row-head--models{grid-column:1/5;padding-right:clamp(0px,2vw,32px)}
+.team-row-head--concept{grid-column:5}
+.team-row-head h3{margin:0;font:400 clamp(22px,2vw,30px)/1.15 var(--serif)}
+.team-row-head p{margin:0;font-size:15px;line-height:1.6;color:var(--muted,#5E594F)}
+.team-frame{grid-row:2;margin:0;min-width:0}
+.team-frame-media{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--clothing-row-bg)}
+.team-frame-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.team-frame-media:hover img{transform:scale(1.03)}
+.team-frame figcaption,.team-row .team-concept-main figcaption{display:grid;gap:2px;margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted,#5E594F)}
+.team-frame figcaption strong,.team-row .team-concept-main figcaption strong{font:600 13px/1.3 var(--sans);letter-spacing:.02em;color:var(--ink,#282C29)}
+.team-frame figcaption a{color:var(--ink,#282C29);text-decoration-color:var(--gold-line,#9C8250);text-underline-offset:3px}
+.team-row .team-concept-main{grid-column:5;grid-row:2;margin:0;min-width:0}
+.team-row .team-concept-main img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.team-row-link{grid-row:3;align-self:start}
+.team-row-link--models{grid-column:1/5}
+.team-row-link--concept{grid-column:5}
+.team-row .topic-link{justify-self:start}
+
+/* Примеры сочетаний: сцена и ряд изделий на одной высоте */
+@media(min-width:1001px){.team-looks.clothing-concept-editorial .concept-look-panels .clothing-direction.direction-story{grid-template-rows:clamp(340px,29vw,440px)}}
+.team-looks .direction-story-scene{padding-bottom:0}
+.team-looks .direction-story-scene img{height:100%}
+.team-looks .direction-story-slides{min-height:0}
+.team-looks .direction-story-slides .fade-slides-track{background:var(--clothing-row-bg)}
+.team-looks .fade-slides.is-ready .fade-slides-controls{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 8px 8px;pointer-events:none}
+.team-looks .fade-slides.is-ready .fade-slides-controls>*{pointer-events:auto}
+.team-looks .fade-slides.is-ready .fade-slides-controls button{background:rgba(250,248,243,.92)}
+.team-looks .direction-story-slides [data-slide]>span{bottom:56px}
+
+/* Блоки подарков и заказов: кадры одной высоты */
+.corporate-gifts .corporate-steps figure{aspect-ratio:3/2;background:var(--clothing-row-bg)}
+
+/* «От идеи до вышивки»: крупные миниатюры шагов одной высоты */
+.idea-embroidery .idea-batch-steps li{grid-template-columns:34px minmax(0,1fr) clamp(84px,7vw,100px)}
+.idea-embroidery .idea-batch-steps figure{margin:0}
+.idea-embroidery .idea-batch-steps figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--clothing-row-bg)}
+.idea-embroidery .idea-batch-steps figcaption{font-size:11px;line-height:1.35;color:var(--muted,#5E594F);margin-top:4px}
+
+/* Ткань и образ: эскиз, образцы и студийная пара одной высоты */
+.idea-fabric-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:clamp(12px,1.6vw,24px);align-items:start;margin-top:clamp(14px,1.6vw,22px);padding-top:clamp(14px,1.6vw,20px);border-top:1px solid var(--line)}
+.idea-fabric-copy{align-self:start;display:flex;flex-direction:column;gap:8px;max-width:34ch}
+.idea-fabric-copy h4{margin:0;font:400 clamp(22px,1.9vw,26px)/1.2 var(--serif)}
+.idea-fabric-copy p{margin:0;font-size:14px;line-height:1.6;color:var(--muted,#5E594F)}
+.idea-fabric-copy .topic-link{align-self:flex-start}
+.idea-fabric-row figure{margin:0}
+.idea-fabric-row img{display:block;height:clamp(200px,16vw,240px);width:auto;background:var(--clothing-row-bg)}
+.idea-fabric-row figcaption{font-size:12px;line-height:1.4;color:var(--muted,#5E594F);margin-top:6px;max-width:22ch}
+
+/* Подписи на изображениях и подписи-статусы убраны */
+.fashion-badge,.place-status{display:none}
+
+@media(max-width:760px){.idea-embroidery .idea-batch-steps li{grid-template-columns:30px minmax(0,1fr) 88px}.idea-fabric-row{grid-template-columns:repeat(3,minmax(0,1fr))}.idea-fabric-copy{grid-column:1/-1;max-width:none}.idea-fabric-row img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}.idea-fabric-row figcaption{max-width:none}}
+@media(max-width:900px){
+  .team-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team-row-head,.team-row-link,.team-row .team-concept-main{grid-column:1/-1;grid-row:auto}
+  .team-row-head--models{order:1;padding-right:0}
+  .team-frame{grid-row:auto;order:2}
+  .team-row-link--models{order:3}
+  .team-row-head--concept{order:4;margin-top:clamp(14px,3vw,24px)}
+  .team-row .team-concept-main{order:5}
+  .team-row-link--concept{order:6}
+  .clothing-entry-media{aspect-ratio:auto}
+}

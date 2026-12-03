@@ -110,3 +110,6 @@
 /* Portrait copy wraps within its own column, clear of the photograph. */
 .hero-composition--portrait .editorial-hero-copy{min-width:0}
 .hero-composition--portrait .hero-title-line{white-space:normal}
+
+/* 04.12.2026: подпись кадра первого экрана остаётся для скринридеров, визуально скрыта (правка владельца). */
+.page-hero-caption{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}

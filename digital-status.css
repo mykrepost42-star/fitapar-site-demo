@@ -29,6 +29,22 @@
 .digital-status-media img { display: block; width: 100%; height: auto; border: 1px solid var(--line, #d7d7d3); background: #fff; }
 .digital-status-media figcaption { margin-top: 6px; font-size: .8rem; color: var(--muted, #5a5d55); }
 #current-work { scroll-margin-top: 96px; }
+/* 04.12.2026: карточки кликабельны целиком. Растянутая ссылка заголовка закрывает карточку, «Схема решения» лежит выше. */
+.digital-status-card { position: relative; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.digital-status-item.digital-status-card { padding: 16px 16px 18px; background: #fff; border: 1px solid var(--line, #d7d7d3); }
+.digital-status-item.digital-status-card + .digital-status-item.digital-status-card { padding-top: 16px; border-top: 1px solid var(--line, #d7d7d3); }
+.digital-status-link { color: inherit; text-decoration: none; }
+.digital-status-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.digital-status-link:focus-visible { outline: none; }
+.digital-status-card:has(.digital-status-link:focus-visible) { outline: 2px solid var(--status-gold); outline-offset: 3px; }
+.digital-status-more { margin: 4px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--gold-text, #7A6230); }
+.digital-status-lane--works .digital-status-more { color: var(--status-gold); }
+.digital-status-arrow { display: inline-block; transition: transform .2s ease; }
+.digital-status-scheme { position: relative; z-index: 2; font-size: .9rem; }
+.digital-status-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgba(40, 44, 41, .45); border-color: var(--status-gold); }
+.digital-status-card:hover .digital-status-more .digital-status-arrow { transform: translate(2px, -2px); }
+.digital-status-card:hover h4 .digital-status-link, .digital-status-lane--works:hover h3 { text-decoration: underline; text-decoration-color: var(--status-gold); text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .digital-status-card, .digital-status-arrow { transition: none; } .digital-status-card:hover { transform: none; } }
 @media (max-width: 1100px) {
   .digital-status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -36,4 +52,7 @@
   .digital-status-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .digital-status-lane { gap: 12px; }
   .digital-status-item + .digital-status-item { padding-top: 12px; }
+  .digital-status-item.digital-status-card + .digital-status-item.digital-status-card { padding-top: 14px; }
 }
+/* 04.12.2026: «Пример» про вымышленные данные – строкой в карточке решения, а не плашкой на картинке. */
+.ai-solution-example { margin: 0; font-size: .84rem; line-height: 1.5; color: var(--muted, #5a5d55); }

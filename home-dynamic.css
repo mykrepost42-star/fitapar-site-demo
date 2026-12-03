@@ -1,0 +1,83 @@
+/* Главная, 04.12.2026: «оживающие» карточки «Задачи вашей бани и наши решения» (home-dynamic.js).
+   Движение только transform и opacity; при prefers-reduced-motion карточки стоят. */
+:root { --owner-step: 3600ms; }
+
+.owner-situation-link::before { content: ""; position: absolute; z-index: 2; top: -1px; left: 0; right: 0; height: 3px; background: var(--pine, #35443A); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+.has-owner-cycle .owner-situation.is-active .owner-situation-link { transform: translateY(-8px); }
+.has-owner-cycle .owner-situation.is-active .owner-situation-link::after { opacity: 1; }
+.has-owner-cycle .owner-situation.is-active .owner-situation-media img { transform: scale(1.04); }
+.has-owner-cycle .owner-situation.is-active .owner-situation-go span { transform: translateX(4px); }
+.is-cycling .owner-situation.is-active .owner-situation-link::before { animation: owner-step-progress var(--owner-step) linear forwards; }
+.is-paused .owner-situation.is-active .owner-situation-link::before { animation-play-state: paused; }
+@keyframes owner-step-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Телефон: лента листается сама, карточка не подпрыгивает. */
+@media (max-width: 620px) {
+  .has-owner-cycle .owner-situation.is-active .owner-situation-link { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-situation-link, .owner-situation-link::after, .owner-situation-media img, .owner-situation-go span, .owner-dot::before { transition: none; }
+  .owner-situation-link::before { display: none; }
+  .has-owner-cycle .owner-situation.is-active .owner-situation-link,
+  .has-owner-cycle .owner-situation.is-active .owner-situation-media img,
+  .has-owner-cycle .owner-situation.is-active .owner-situation-go span { transform: none; }
+  .has-owner-cycle .owner-situation.is-active .owner-situation-link::after { opacity: 0; }
+  .owner-situations { scroll-behavior: auto; }
+}
+
+/* Одежда на главной: две пары одной гаммы, одинаковые кадры на общем фоне #EFE8DA. */
+.archive-story--home .home-clothing-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
+.home-clothing-pair { margin: 0; min-width: 0; }
+.home-clothing-pair a { display: block; background: #EFE8DA; aspect-ratio: 3 / 4; overflow: hidden; color: inherit; text-decoration: none; }
+.home-clothing-pair img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; background: #EFE8DA; transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.home-clothing-pair a:hover img, .home-clothing-pair a:focus-visible img { transform: scale(1.03); }
+.home-clothing-pair a:focus-visible { outline: 2px solid var(--pine, #35443A); outline-offset: 3px; }
+.home-clothing-pair figcaption { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.home-clothing-pair figcaption span { font-size: 12px; color: var(--gold-text, #7A6230); letter-spacing: .06em; }
+@media (prefers-reduced-motion: reduce) { .home-clothing-pair img { transition: none; } }
+
+/* Как создаётся одежда: компактная версия «От идеи до вышивки» (функция страницы «Одежда»). */
+.home-clothing-process { padding-top: 0; }
+.home-clothing-process .clothing-development-process { margin-top: 0; padding-top: 0; border-top: 0; }
+.home-clothing-process .idea-batch-steps figcaption { display: none; }
+.home-clothing-process .idea-fabric-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 150px)); gap: clamp(12px, 1.6vw, 22px); align-items: start; margin-top: clamp(20px, 2.4vw, 32px); padding-top: clamp(16px, 2vw, 22px); border-top: 1px solid var(--line); }
+.home-clothing-process .idea-fabric-copy { display: flex; flex-direction: column; gap: 8px; max-width: 40ch; }
+.home-clothing-process .idea-fabric-copy h4 { margin: 0; font: 400 clamp(20px, 1.7vw, 24px)/1.2 Prata, serif; }
+.home-clothing-process .idea-fabric-copy p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted, #5d5d58); }
+.home-clothing-process .idea-fabric-copy .topic-link { align-self: flex-start; }
+.home-clothing-process .idea-fabric-row figure { margin: 0; min-width: 0; }
+.home-clothing-process .idea-fabric-row img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: #EFE8DA; }
+.home-clothing-process .idea-fabric-row figcaption { font-size: 12px; line-height: 1.4; color: var(--muted, #5d5d58); margin-top: 6px; }
+.home-clothing-process-more { margin: 18px 0 0; }
+.home-clothing-process .clothing-development-process-head { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: end; }
+.home-clothing-process .clothing-development-process-head h3 { font: 400 clamp(30px, 3.2vw, 46px)/1.12 Prata, serif; margin: 0; }
+.home-clothing-process .clothing-development-process-head p { font-size: 15px; line-height: 1.7; color: var(--muted, #5d5d58); margin: 0; max-width: 60ch; }
+.home-clothing-process .idea-batch-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3.5vw, 56px); align-items: start; margin-top: 28px; }
+.home-clothing-process .idea-batch-main { margin: 0; }
+.home-clothing-process .idea-batch-main img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #EFE8DA; }
+.home-clothing-process .idea-batch-main figcaption { font-size: 13px; line-height: 1.55; color: var(--muted, #5d5d58); margin-top: 10px; }
+.home-clothing-process .idea-batch-steps { list-style: none; margin: 0; padding: 0; }
+.home-clothing-process .idea-batch-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr) 84px; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+.home-clothing-process .idea-batch-steps li:last-child { border-bottom: 1px solid var(--line); }
+.home-clothing-process .idea-batch-steps li.is-main h4 { color: var(--gold-text, #7A6230); }
+.home-clothing-process .idea-batch-n { font: 400 14px/1.6 Manrope, sans-serif; color: var(--pine, #35443A); letter-spacing: .06em; }
+.home-clothing-process .idea-batch-steps h4 { font: 400 clamp(19px, 1.6vw, 22px)/1.2 Prata, serif; margin: 0 0 6px; }
+.home-clothing-process .idea-batch-steps p { font-size: 14px; line-height: 1.6; color: var(--muted, #5d5d58); margin: 0; }
+.home-clothing-process .idea-batch-steps .topic-link { display: inline-block; margin-top: 8px; }
+.home-clothing-process .idea-batch-steps figure { margin: 0; grid-column: 3; }
+.home-clothing-process .idea-batch-steps figure img { display: block; width: 84px; height: 84px; object-fit: cover; background: #EFE8DA; }
+.home-clothing-process .protected-image-download { display: none; }
+@media (max-width: 900px) {
+  .home-clothing-process .clothing-development-process-head, .home-clothing-process .idea-batch-grid { grid-template-columns: 1fr; gap: 18px; }
+  .home-clothing-process .idea-batch-steps li { grid-template-columns: 30px minmax(0, 1fr) 64px; gap: 12px; }
+  .home-clothing-process .idea-batch-steps figure img { width: 64px; height: 64px; }
+  .home-clothing-process .idea-fabric-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-clothing-process .idea-fabric-copy { grid-column: 1 / -1; max-width: none; }
+}
+@media (max-width: 620px) {
+  .archive-story--home .home-clothing-pairs { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .archive-story--home .home-clothing-pairs::-webkit-scrollbar { display: none; }
+  .home-clothing-pair { flex: 0 0 80%; scroll-snap-align: start; }
+  .home-clothing-pair figcaption { font-size: 14px; }
+}

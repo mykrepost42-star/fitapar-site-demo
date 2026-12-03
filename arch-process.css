@@ -1,0 +1,169 @@
+/* 03.12.2026: «Архитектура и строительство» – два направления, отдельные задачи, шкала из семи шагов,
+   роли участников и образец листа концепции. Подключается только на prostranstva.html. */
+.arch-alias{display:block;height:0;overflow:hidden;scroll-margin-top:96px}
+
+/* Два направления */
+main .arch-directions{padding-block:clamp(40px,5vw,72px)}
+.arch-direction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.arch-direction{position:relative;display:flex;flex-direction:column;background:var(--paper-raised,#F4EFE5);border-top:2px solid var(--gold,#C8AF73);scroll-margin-top:96px}
+.arch-direction figure{margin:0;position:relative;overflow:hidden}
+.arch-direction img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.arch-direction:hover img{transform:scale(1.02)}
+.arch-direction figcaption,.offer-tile figcaption,.arch-step-panel figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;line-height:1.3;background:rgba(250,248,243,.9);color:var(--ink);padding:3px 8px}
+.arch-direction-copy{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:clamp(18px,2vw,28px)}
+.arch-direction-n{grid-row:1/span 3;font:400 13px/1.9 var(--sans);letter-spacing:.08em;color:var(--gold-text,#7A6230)}
+main .arch-direction h3{font:400 clamp(24px,2.3vw,32px)/1.15 var(--serif);margin:0 0 10px}
+.arch-direction p{margin:0 0 18px;font-size:16px;line-height:1.55;color:var(--muted)}
+.arch-direction p b{font-weight:600;color:var(--ink)}
+.arch-direction .button{justify-self:start}
+
+/* Отдельные задачи – плотная сетка 3 × 2 */
+.space-offers--compact .offer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.space-offers--compact .offer-tile{grid-column:auto;grid-row:auto}
+.space-offers--compact .offer-tile img{aspect-ratio:16/10;height:auto}
+.space-offers--compact .offer-tile-copy{padding-top:10px}
+main .space-offers--compact .offer-tile-copy h3{font:400 clamp(19px,1.6vw,23px)/1.2 var(--serif);margin:0 0 4px}
+.space-offers--compact .offer-tile-copy p{font-size:14px;line-height:1.5;margin:0 0 6px}
+
+/* Шкала шагов */
+.arch-steps{list-style:none;margin:0;padding:0;counter-reset:none}
+.arch-steps h3{margin:0;font:inherit;scroll-margin-top:110px}
+.arch-steps>li{scroll-margin-top:96px}
+.arch-step-button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;cursor:pointer;padding:14px 4px 14px 0;color:var(--muted);font:400 15px/1.3 var(--sans)}
+.arch-step-n{font-size:12px;letter-spacing:.08em;color:var(--gold-text,#7A6230)}
+.arch-step-title{font:400 clamp(16px,1.35vw,19px)/1.2 var(--serif);color:var(--ink)}
+.arch-step-button:focus-visible{outline:2px solid var(--gold-line,#9C8250);outline-offset:3px}
+.arch-step-panel{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(18px,3vw,44px);align-items:start;padding:clamp(18px,2.4vw,32px) 0}
+.arch-step-panel[hidden]{display:none}
+.arch-step-panel figure{grid-row:1/span 3;margin:0;position:relative;background:var(--paper-raised,#F4EFE5);overflow:hidden}
+.arch-step-panel img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.arch-step-facts{margin:0;display:grid;gap:0}
+.arch-step-facts>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.arch-step-facts>div:first-child{border-top:0;padding-top:0}
+.arch-step-facts dt{font:600 13px/1.5 var(--sans);color:var(--gold-text,#7A6230)}
+.arch-step-facts dd{margin:0;font-size:16px;line-height:1.55;color:var(--ink)}
+.arch-step-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:4px 0 0}
+.arch-step-count{margin:0;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+
+@media (min-width:761px){
+  .arch-steps.is-enhanced{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:6px}
+  .arch-steps.is-enhanced>li{display:contents}
+  .arch-steps.is-enhanced h3{grid-row:1;border-top:2px solid var(--line);position:relative}
+  .arch-steps.is-enhanced h3::before{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+  .arch-steps.is-enhanced .arch-step-button{flex-direction:column;gap:6px;padding:20px 8px 16px 0}
+  .arch-steps.is-enhanced .arch-step-button:hover .arch-step-title{color:var(--gold-text,#7A6230)}
+  .arch-steps.is-enhanced>li.is-open h3{border-top-color:var(--gold,#C8AF73)}
+  .arch-steps.is-enhanced>li.is-open h3::before{background:var(--gold,#C8AF73);border-color:var(--gold,#C8AF73)}
+  .arch-steps.is-enhanced>li.is-open .arch-step-title{color:var(--ink)}
+  .arch-steps.is-enhanced>li:not(.is-open) .arch-step-title{color:var(--muted)}
+  .arch-steps.is-enhanced .arch-step-panel{grid-row:2;grid-column:1/-1;border-bottom:1px solid var(--line)}
+}
+@media (max-width:760px){
+  .arch-steps{border-left:2px solid var(--line);margin-left:6px}
+  .arch-steps>li{position:relative;padding-left:20px}
+  .arch-steps>li::before{content:"";position:absolute;left:-7px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+  .arch-steps>li.is-open::before{background:var(--gold,#C8AF73);border-color:var(--gold,#C8AF73)}
+  .arch-step-button{padding:12px 0}
+  .arch-step-button::after{content:"+";margin-left:auto;color:var(--gold-text,#7A6230);font-size:18px}
+  .arch-step-button[aria-expanded="true"]::after{content:"–"}
+  .arch-step-panel{grid-template-columns:1fr;gap:12px;padding:4px 0 18px}
+  .arch-step-panel figure{grid-row:auto}
+  .arch-step-panel img{aspect-ratio:16/10}
+  .arch-step-facts>div{grid-template-columns:1fr;gap:2px;padding:10px 0}
+  .arch-step-facts dd{font-size:15px}
+  .arch-step-count{display:none}
+}
+
+/* Кто за что отвечает */
+.arch-roles{margin-top:clamp(28px,3.6vw,48px)}
+main .arch-roles h3{font:400 clamp(22px,2vw,28px)/1.2 var(--serif);margin:0 0 16px}
+.arch-roles-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:0;background:var(--line);border:1px solid var(--line)}
+.arch-role{background:var(--paper);padding:16px 16px 18px}
+.arch-role dt{font:400 18px/1.25 var(--serif);margin:0 0 8px;color:var(--ink)}
+.arch-role dd{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.arch-role--brand{background:var(--paper-raised,#F4EFE5);box-shadow:inset 0 2px 0 var(--gold,#C8AF73)}
+.arch-roles-note{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--muted);max-width:80ch}
+.arch-roles-note strong{color:var(--ink);font-weight:600}
+@media (max-width:1100px){.arch-roles-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.arch-roles-grid{grid-template-columns:1fr 1fr}.arch-role{padding:12px}.arch-role dt{font-size:16px}.arch-role dd{font-size:13px}.arch-role--brand{grid-column:1/-1;order:-1}}
+
+/* Что вы получаете: образец листа концепции */
+.arch-deliverable-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.arch-deliverable-list li{font-size:14px;line-height:1.3;padding:7px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.concept-sheet{margin:clamp(20px,2.4vw,32px) 0 0}
+.concept-sheet-frame{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#fff;border:1px solid var(--ink);box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line),0 18px 40px -28px rgba(40,40,40,.45)}
+.concept-sheet-plan{padding:clamp(12px,2vw,28px);border-right:1px solid var(--ink)}
+.cs-plan{display:block;width:100%;height:auto}
+.cs-plan text{font-family:Manrope,Arial,sans-serif;text-anchor:middle;fill:var(--ink)}
+.cs-room{stroke:none}.cs-rest{fill:#F4EFE5}.cs-steam{fill:#EEDFB9}.cs-wash{fill:#DCE3DC}.cs-store{fill:#ECEBE6}
+.cs-wall{fill:var(--ink)}.cs-window{fill:#fff;stroke:var(--ink);stroke-width:.02}.cs-gap{fill:#fff}
+.cs-bench{fill:#C8AF73;opacity:.55}.cs-stove{fill:var(--ink)}
+.cs-name{font-size:.25px;font-weight:600}.cs-area{font-size:.2px;fill:var(--muted)!important}
+.cs-note{font-size:.17px;fill:var(--ink)}.cs-stove-mark{font-size:.2px;fill:#fff!important;font-weight:700}
+.cs-terrace rect{fill:none;stroke:var(--muted);stroke-width:.025;stroke-dasharray:.1 .08}
+.cs-path{fill:none;stroke:#B0914B;stroke-width:.07;stroke-linecap:round;stroke-linejoin:round}
+.cs-marker circle{fill:var(--pine)}.cs-marker text{font-size:.19px;font-weight:700;fill:#fff!important}
+.cs-dims line{stroke:var(--muted);stroke-width:.015}.cs-dims text{font-size:.2px;fill:var(--muted)!important}
+.cs-legend text{font-size:.18px;text-anchor:start!important;fill:var(--muted)!important}
+.concept-sheet-side{padding:clamp(14px,2vw,26px)}
+main .concept-sheet-side h3{font:600 12px/1.4 var(--sans);letter-spacing:.08em;color:var(--gold-text,#7A6230);margin:0 0 8px}
+.concept-sheet-route{margin:0 0 18px;font-size:14px;line-height:1.9;color:var(--ink)}
+.concept-sheet-route span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pine);color:#fff;font-size:11px;font-weight:700;line-height:1;margin:0 2px 0 6px;vertical-align:1px}
+.concept-sheet-route span:first-child{margin-left:0}
+.concept-sheet-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+.concept-sheet-table th,.concept-sheet-table td{text-align:left;padding:6px 6px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.concept-sheet-table thead th{font-weight:600;color:var(--muted);font-size:12px}
+.concept-sheet-table tbody th,.concept-sheet-table tfoot th{font-weight:600;color:var(--ink)}
+.concept-sheet-table td:first-child{color:var(--pine);font-weight:700;width:22px}
+.concept-sheet-table td:nth-child(3){white-space:nowrap;width:44px}
+.concept-sheet-table td:last-child{color:var(--muted)}
+.concept-sheet-table tfoot th,.concept-sheet-table tfoot td{border-bottom:0;border-top:1px solid var(--ink)}
+.concept-sheet-foot{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.concept-sheet-stamp{grid-column:1/-1;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);font-size:12px;line-height:1.35;color:var(--ink)}
+.concept-sheet-stamp span{padding:8px 12px;border-left:1px solid var(--ink)}
+.concept-sheet-stamp span:first-child{border-left:0}
+.concept-sheet-stamp b{font:400 15px/1.2 var(--serif)}
+.concept-sheet figcaption{margin-top:14px;font-size:13px;line-height:1.55;color:var(--muted);max-width:90ch}
+.concept-sheet figcaption strong{color:var(--ink);font-weight:600}
+@media (max-width:600px){.cs-name{font-size:.34px}.cs-area{font-size:.27px}.cs-note{font-size:.22px}.cs-legend text{font-size:.26px}.cs-dims text{font-size:.28px}}
+@media (max-width:900px){
+  .concept-sheet-frame{grid-template-columns:1fr}
+  .concept-sheet-plan{border-right:0;border-bottom:1px solid var(--ink);padding:8px}
+  .concept-sheet-stamp{grid-template-columns:1fr 1fr}
+  .concept-sheet-stamp span{border-left:0;border-top:1px solid var(--line)}
+  .concept-sheet-stamp span:nth-child(even){border-left:1px solid var(--line)}
+  .concept-sheet-stamp span:first-child{grid-column:1/-1;border-top:0}
+}
+
+.arch-examples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(24px,3vw,40px)}
+.arch-example{display:flex;flex-direction:column;color:inherit;text-decoration:none;border-top:1px solid var(--gold-line,#9C8250)}
+.arch-example figure{margin:10px 0 0;background:var(--paper-raised,#F4EFE5);overflow:hidden;aspect-ratio:16/10}
+.arch-example img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+a.arch-example:hover img{transform:scale(1.03)}
+.arch-example-svg{height:100%;display:grid;place-items:center;background:var(--paper)}
+.arch-example-svg svg{width:100%;height:100%}
+main .arch-example h3{font:400 18px/1.25 var(--serif);margin:10px 0 4px}
+a.arch-example h3::after{content:" ↗";font-size:13px;color:var(--gold-text,#7A6230)}
+.arch-example p{margin:0 0 4px;font-size:14px;line-height:1.45;color:var(--muted)}
+.arch-example small{font-size:12px;color:var(--muted)}
+a.arch-example:focus-visible{outline:2px solid var(--gold-line,#9C8250);outline-offset:4px}
+
+@media (max-width:900px){
+  .space-offers--compact .offer-grid{grid-template-columns:1fr 1fr}
+  .arch-examples{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .arch-direction-grid{grid-template-columns:1fr}
+  .arch-direction-copy{grid-template-columns:1fr}
+  .arch-direction-n{grid-row:auto}
+  .space-offers--compact .offer-tile-copy h3{font-size:18px}
+  .space-offers--compact .offer-tile-copy p{font-size:13px}
+  .arch-deliverable-list{gap:6px}
+  .arch-deliverable-list li{font-size:13px;padding:5px 9px}
+  .concept-sheet-frame{box-shadow:0 18px 40px -28px rgba(40,40,40,.45)}
+}
+/* «Банный комплекс у леса»: три вида одного ряда, чертежи выровнены по верху (текст блока не меняется) */
+.demo-complex .demo-drawings{align-items:start}
+@media (min-width:901px){.demo-complex .demo-views .demo-view:first-child{grid-column:auto}.demo-complex .demo-views img{aspect-ratio:3/2;object-fit:cover}}
+
+@media (prefers-reduced-motion:reduce){.arch-direction img,.arch-example img{transition:none}}

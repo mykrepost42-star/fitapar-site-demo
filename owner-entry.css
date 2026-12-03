@@ -68,6 +68,33 @@
 .owner-situation-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 18px; }
 .owner-situation-links .text-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
 
+/* 03.12.2026: цепочка из четырёх шагов и две аудитории (новый комплекс / действующая баня). */
+.owner-chain { list-style: none; margin: 0 0 clamp(22px, 2.6vw, 34px); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--gold-line); border-bottom: 1px solid var(--line); }
+.owner-chain li { position: relative; min-width: 0; }
+.owner-chain li + li { border-left: 1px solid var(--line); }
+.owner-chain li + li::before { content: "→"; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); width: 18px; text-align: center; background: var(--paper, #FAF8F3); color: var(--gold-text, #7A6230); font-size: 14px; line-height: 1; }
+.owner-chain a { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px clamp(12px, 1.6vw, 22px); color: inherit; text-decoration: none; font-size: clamp(15px, 1.1vw, 17px); }
+.owner-chain a:hover, .owner-chain a:focus-visible { color: var(--pine); background: #f3f1e8; }
+.owner-chain-n { font-family: Prata, serif; font-size: 20px; color: var(--gold, #C8AF73); line-height: 1; }
+.owner-audiences { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: clamp(12px, 1.6vw, 22px); align-items: start; }
+.owner-audience { display: grid; gap: 12px; min-width: 0; }
+/* Карточки обеих групп начинаются на одной линии: шапки групп делят общую строку сетки. */
+@supports (grid-template-rows: subgrid) {
+  .owner-audiences { grid-template-rows: auto auto; row-gap: 12px; }
+  .owner-audience { grid-row: span 2; grid-template-rows: subgrid; gap: 0; row-gap: 12px; }
+  .owner-audience-head { min-height: 0; }
+}
+.owner-chain li + li a { padding-left: clamp(18px, 1.8vw, 26px); }
+.owner-audience-head { min-height: 128px; padding-top: 12px; border-top: 2px solid var(--gold, #C8AF73); display: flex; flex-direction: column; gap: 4px; }
+.owner-audience--running .owner-audience-head { border-top-color: var(--pine, #35443A); }
+.owner-audience-who { margin: 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--pine); font-weight: 600; }
+.owner-audience-line { margin: 0; font-family: Prata, serif; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.3; }
+.owner-audience-links { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 14px; }
+.owner-audience-links .text-link { min-height: 36px; display: inline-flex; align-items: center; gap: 6px; }
+.owner-situations--1 { grid-template-columns: minmax(0, 1fr); }
+.owner-situations--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.owner-solution-group { margin: 0; padding: 14px 0 6px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--pine); font-weight: 600; border-bottom: 1px solid var(--gold-line); }
+
 .owner-solutions .section-head, .owner-projects .section-head { display: block; }
 .owner-solution-table { border-top: 1px solid var(--gold-line); }
 .owner-solution-labels, .owner-solution { display: grid; grid-template-columns: 1.15fr 1fr 1.25fr 1.2fr; gap: 0 clamp(14px, 2vw, 30px); }
@@ -98,19 +125,36 @@
 
 @media (max-width: 1180px) {
   .owner-situations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .owner-audiences { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: clamp(22px, 3vw, 32px); }
+  .owner-audience { grid-row: auto; grid-template-rows: none; }
+  .owner-audience-head { min-height: 0; }
+  .owner-situations--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .owner-situations--1 .owner-situation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .owner-situations--1 .owner-situation-media { aspect-ratio: auto; height: 100%; min-height: 260px; }
   .owner-team-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
   .owner-team-flow li:nth-child(4) { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 900px) {
+  .owner-situations--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .owner-situations--3 .owner-situation:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .owner-situations--3 .owner-situation:last-child .owner-situation-media { aspect-ratio: auto; height: 100%; min-height: 240px; }
+  .owner-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .owner-chain li:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+  .owner-chain li:nth-child(3)::before { display: none; }
+  .owner-chain li:nth-child(4) { border-top: 1px solid var(--line); }
   .owner-solution-labels { display: none; }
   .owner-solution { grid-template-columns: 1fr; gap: 6px; }
   .owner-solution p[data-label]::before { content: attr(data-label) ": "; color: var(--pine); font-size: 13px; }
   .owner-project-columns { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
-  .owner-situations { grid-template-columns: 1fr; gap: 10px; }
-  .owner-situation { display: grid; grid-template-columns: 112px 1fr; align-items: stretch; }
-  .owner-situation-media { aspect-ratio: auto; height: 100%; min-height: 150px; }
+  .owner-situations, .owner-situations--3 { grid-template-columns: 1fr; gap: 10px; }
+  .owner-situation, .owner-situations--1 .owner-situation, .owner-situations--3 .owner-situation:last-child { display: grid; grid-template-columns: 112px 1fr; align-items: stretch; grid-column: auto; }
+  .owner-situation-media, .owner-situations--1 .owner-situation-media, .owner-situations--3 .owner-situation:last-child .owner-situation-media { aspect-ratio: auto; height: 100%; min-height: 150px; }
+  .owner-chain a, .owner-chain li + li a { min-height: 48px; padding: 8px 10px; font-size: 14px; gap: 8px; }
+  .owner-chain li:nth-child(even) a { padding-left: 18px; }
+  .owner-chain-n { font-size: 16px; }
+  .owner-audience-head { padding-top: 10px; }
   .owner-situation-media figcaption { left: 4px; bottom: 4px; padding: 1px 5px; font-size: 10px; }
   .owner-situation-copy { padding: 14px; gap: 7px; }
   .owner-situation-copy h3 { font-size: 18px; }

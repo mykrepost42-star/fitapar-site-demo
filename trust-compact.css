@@ -1,0 +1,8 @@
+/* «Нам доверяют» – компактная композиция главной и «О бренде» (render-trust-compact.mjs, 03.12.2026).
+   Основная раскладка – прежние правила proof.css / reviews.css / review-aside.css; здесь только общие уточнения. */
+.trust-compact .section-intro { max-width: 60ch; }
+/* Светлый оригинал логотипа клуба затемняется, как на «Одежде»; файл логотипа не изменён. */
+.trust-compact .client-logo--zhivye-izby img { filter: brightness(.25); }
+.trust-compact .proof-awards a { color: inherit; text-decoration: none; }
+.trust-compact .proof-awards a:hover,
+.trust-compact .proof-awards a:focus-visible { color: var(--gold-text, #7A6230); text-decoration: underline; text-underline-offset: 4px; }

@@ -6,7 +6,7 @@ for(const root of document.querySelectorAll('[data-ai-workflows]')){
  function reveal(target){const panel=target?.closest('[data-workflow-panel]');if(panel)select(panel.dataset.workflowPanel);for(let n=target?.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true}
  function hash(){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const target=document.getElementById(id);if(target){reveal(target);requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}}
  document.addEventListener('click',e=>{const a=e.target?.closest('a[href^="#"]');if(!a)return;let id;try{id=decodeURIComponent(a.getAttribute('href').slice(1))}catch{return}reveal(document.getElementById(id))});
- root.querySelector('[data-workflow-tabs]').hidden=false;root.classList.add('is-ready');select('guest');window.addEventListener('hashchange',hash);if(location.hash)hash();
+ root.querySelector('[data-workflow-tabs]').hidden=false;root.classList.add('is-ready');select(tabs[0]?.dataset.workflowTab);window.addEventListener('hashchange',hash);if(location.hash)hash();
 }
 for(const root of document.querySelectorAll('[data-visual-journey]')){
  const buttons=[...root.querySelectorAll('[data-visual-step]')],panels=[...root.querySelectorAll('[data-visual-step-panel]')];

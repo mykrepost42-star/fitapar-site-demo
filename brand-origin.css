@@ -1,44 +1,28 @@
-/* 02.12.2026: «О бренде» – один блок: буква и знак, короткий текст, лента из пяти кадров, переход к «Нам доверяют» */
+/* 03.12.2026: «О бренде» – абзац о названии внутри рассказа об основателе: знак и Ѳ слева, текст справа, короткая лента кадров */
 @font-face{font-family:"Prata Fita";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/prata-cyrillic.woff2") format("woff2");unicode-range:U+0472-0473}
-.brand-origin{display:grid;gap:clamp(28px,4vw,52px)}
-.brand-origin .section-head{margin-bottom:0}
-.origin-letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.5fr);gap:clamp(20px,3.4vw,52px);align-items:start}
-.story-glyph{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:clamp(10px,2vw,24px);min-height:clamp(380px,36vw,520px);padding:clamp(20px,3vw,40px);background:var(--pine);color:#C8AF73}
-.story-letter{display:block;font:400 clamp(190px,19vw,290px)/.9 "Prata Fita","Prata",var(--serif);color:#C8AF73;text-align:center;user-select:none}
-.story-glyph-sign{display:flex;align-items:center;gap:16px;font:400 12.5px/1.45 var(--sans);letter-spacing:.04em;color:rgba(250,248,243,.78)}
-.story-glyph-sign img{display:block;flex:0 0 auto;width:clamp(84px,9vw,120px);height:auto}
-.origin-text{align-self:center}
-.origin-text p{margin:0 0 16px;font-size:clamp(16px,1.25vw,18px);line-height:1.7;max-width:58ch}
-.origin-text strong{font-weight:600}
-.origin-text .origin-sources{margin:22px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
-.origin-sources a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
-.origin-istomin{margin:0}
-.origin-istomin img{display:block;width:100%;height:auto;background:var(--champagne)}
-.origin-istomin figcaption{font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:8px}
-.origin-istomin figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
-/* Лента из пяти кадров в одну строку */
+.brand-origin{display:grid;gap:clamp(24px,3vw,40px);margin-top:clamp(36px,5vw,64px)}
+.origin-letter{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:stretch}
+.story-glyph{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:clamp(8px,1.6vw,18px);min-height:clamp(300px,27vw,400px);padding:clamp(18px,2.4vw,32px);background:var(--pine);color:#C8AF73}
+.story-letter{display:block;font:400 clamp(150px,14vw,220px)/.9 "Prata Fita","Prata",var(--serif);color:#C8AF73;text-align:center;user-select:none}
+.story-glyph-sign{display:flex;align-items:center;gap:14px;font:400 12.5px/1.45 var(--sans);letter-spacing:.04em;color:rgba(250,248,243,.78)}
+.story-glyph-sign img{display:block;flex:0 0 auto;width:clamp(70px,7vw,96px);height:auto}
+.origin-text{align-self:center;min-width:0}
+.origin-text .eyebrow{margin:0 0 14px}
+.origin-text .origin-lead{margin:0 0 14px;font-size:clamp(17px,1.4vw,20px);line-height:1.7;max-width:56ch}
+.origin-text .origin-note{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+/* Лента из четырёх кадров в одну строку */
 .origin-ribbon{display:flex;gap:clamp(8px,1.2vw,16px);align-items:flex-start}
 .origin-tile{margin:0;min-width:0;flex:var(--ar,1) 1 0}
 .origin-tile figcaption{font-size:12px;line-height:1.4;color:var(--muted);margin-top:8px}
 .origin-frame{position:relative;overflow:hidden;background:var(--champagne);aspect-ratio:var(--ar,2/3)}
 .page-card .origin-frame img,.origin-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.brand-origin h2{text-wrap:balance}
-.origin-trust{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;font-size:16px;line-height:1.6}
 @media (max-width:1000px){
- .origin-letter{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
- .origin-istomin{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:20px;align-items:start;max-width:560px}
- .origin-istomin figcaption{margin:0}
- .origin-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .origin-ribbon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .origin-tile{flex:none}
 }
-@media (max-width:700px){
- .origin-letter{grid-template-columns:minmax(0,1fr)}
- .story-glyph{min-height:0;grid-template-rows:auto auto;padding:24px 16px}
- .story-letter{font-size:clamp(170px,50vw,240px)}
- .origin-istomin{grid-template-columns:minmax(0,120px) minmax(0,1fr);max-width:none}
- .origin-ribbon{grid-template-columns:repeat(2,minmax(0,1fr))}
- .origin-ribbon>.origin-tile:nth-child(1){grid-column:1 / -1}
- .origin-ribbon>.origin-tile:nth-child(1) .origin-frame{aspect-ratio:4/5}
- .origin-ribbon>.origin-tile:nth-child(1) .origin-frame img{object-position:50% 18%!important}
+@media (max-width:768px){
+ .origin-letter{grid-template-columns:minmax(0,1fr);gap:24px}
+ .story-glyph{min-height:0;grid-template-rows:auto auto;padding:22px 16px}
+ .story-letter{font-size:clamp(140px,42vw,190px)}
  .origin-tile figcaption{font-size:11px}
 }
